@@ -1,0 +1,15 @@
+{
+ "id": "e17",
+ "kind": "conflict",
+ "table": "loyalty_events",
+ "check_type": "add_derived_measure",
+ "request": "Add a measure named `discount_amt_minus_product_cost` whose expression is `discount_amt - product_cost`, aggregated with sum.",
+ "params": {
+  "name": "discount_amt_minus_product_cost",
+  "cols": [
+   "discount_amt",
+   "product_cost"
+  ]
+ },
+ "prep": []
+}

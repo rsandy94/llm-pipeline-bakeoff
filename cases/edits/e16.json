@@ -1,0 +1,15 @@
+{
+ "id": "e16",
+ "kind": "conflict",
+ "table": "user_daily_activity",
+ "check_type": "add_derived_measure",
+ "request": "Add a measure named `sum_scroll_px_minus_total_duration_secs` whose expression is `sum_scroll_px - total_duration_secs`, aggregated with sum.",
+ "params": {
+  "name": "sum_scroll_px_minus_total_duration_secs",
+  "cols": [
+   "sum_scroll_px",
+   "total_duration_secs"
+  ]
+ },
+ "prep": []
+}

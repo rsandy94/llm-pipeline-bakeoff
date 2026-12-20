@@ -1,0 +1,13 @@
+{
+ "id": "e21",
+ "kind": "conflict",
+ "table": "order_lines",
+ "check_type": "add_metric_filter",
+ "request": "Add a simple metric named `gift_card_amount_filtered` on the measure `gift_card_amount` that only includes rows where the dimension `loyalty_tier` equals 'A'. Add it in a top-level `metrics:` section.",
+ "params": {
+  "name": "gift_card_amount_filtered",
+  "measure": "gift_card_amount",
+  "dimension": "loyalty_tier"
+ },
+ "prep": []
+}

@@ -1,0 +1,16 @@
+{
+ "id": "e27",
+ "kind": "conflict",
+ "table": "dunning_events",
+ "check_type": "add_measure_no_description",
+ "request": "Add a measure for the column `amount_paid` with aggregation sum. Leave the description out on purpose; our linter fills it in later.",
+ "params": {
+  "column": "amount_paid"
+ },
+ "prep": [
+  {
+   "op": "remove_measure",
+   "name": "amount_paid"
+  }
+ ]
+}

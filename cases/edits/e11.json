@@ -1,0 +1,11 @@
+{
+ "id": "e11",
+ "kind": "ordinary",
+ "table": "plan_changes",
+ "check_type": "set_agg_time_dimension",
+ "request": "Set the default aggregation time dimension to `paid_ts`.",
+ "params": {
+  "name": "paid_ts"
+ },
+ "prep": []
+}

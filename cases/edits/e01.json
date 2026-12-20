@@ -1,0 +1,12 @@
+{
+ "id": "e01",
+ "kind": "ordinary",
+ "table": "loyalty_events",
+ "check_type": "rename_dimension",
+ "request": "Rename the dimension `zip_cd` to `zip_cd_alt`. Keep it pointing at the same column (`expr: zip_cd`).",
+ "params": {
+  "old": "zip_cd",
+  "new": "zip_cd_alt"
+ },
+ "prep": []
+}

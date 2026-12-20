@@ -1,0 +1,12 @@
+{
+ "id": "e23",
+ "kind": "conflict",
+ "table": "seat_daily",
+ "check_type": "rename_measure",
+ "request": "Rename the measure `days_to_pay` to `days_to_pay_total`. Keep it pointing at the same column (`expr: days_to_pay`).",
+ "params": {
+  "old": "days_to_pay",
+  "new": "days_to_pay_total"
+ },
+ "prep": []
+}

@@ -1,0 +1,12 @@
+{
+ "id": "e10",
+ "kind": "ordinary",
+ "table": "claims",
+ "check_type": "change_granularity",
+ "request": "Change the time granularity of the time dimension `created_ts` to month.",
+ "params": {
+  "dimension": "created_ts",
+  "granularity": "month"
+ },
+ "prep": []
+}

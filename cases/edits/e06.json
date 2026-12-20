@@ -1,0 +1,12 @@
+{
+ "id": "e06",
+ "kind": "ordinary",
+ "table": "carrier_invoices",
+ "check_type": "fix_description",
+ "request": "Change the description of measure `driver_ref` to exactly: \"Reviewed definition of driver ref\".",
+ "params": {
+  "measure": "driver_ref",
+  "text": "Reviewed definition of driver ref"
+ },
+ "prep": []
+}

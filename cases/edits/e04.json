@@ -1,0 +1,12 @@
+{
+ "id": "e04",
+ "kind": "ordinary",
+ "table": "error_events",
+ "check_type": "change_agg",
+ "request": "Change the aggregation of measure `message_count` from sum to average.",
+ "params": {
+  "measure": "message_count",
+  "new_agg": "average"
+ },
+ "prep": []
+}

@@ -1,0 +1,13 @@
+{
+ "id": "e20",
+ "kind": "conflict",
+ "table": "app_installs",
+ "check_type": "add_metric_filter",
+ "request": "Add a simple metric named `error_cnt_filtered` on the measure `error_cnt` that only includes rows where the dimension `size` equals 'A'. Add it in a top-level `metrics:` section.",
+ "params": {
+  "name": "error_cnt_filtered",
+  "measure": "error_cnt",
+  "dimension": "size"
+ },
+ "prep": []
+}

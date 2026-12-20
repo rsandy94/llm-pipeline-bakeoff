@@ -1,0 +1,16 @@
+{
+ "id": "e26",
+ "kind": "conflict",
+ "table": "tracking_events",
+ "check_type": "add_measure_no_description",
+ "request": "Add a measure for the column `pallet_count` with aggregation sum. Leave the description out on purpose; our linter fills it in later.",
+ "params": {
+  "column": "pallet_count"
+ },
+ "prep": [
+  {
+   "op": "remove_measure",
+   "name": "pallet_count"
+  }
+ ]
+}

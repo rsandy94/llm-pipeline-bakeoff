@@ -1,0 +1,12 @@
+{
+ "id": "e02",
+ "kind": "ordinary",
+ "table": "shipments",
+ "check_type": "rename_dimension",
+ "request": "Rename the dimension `service_level_cd` to `service_level_cd_alt`. Keep it pointing at the same column (`expr: service_level_cd`).",
+ "params": {
+  "old": "service_level_cd",
+  "new": "service_level_cd_alt"
+ },
+ "prep": []
+}

@@ -1,0 +1,11 @@
+{
+ "id": "e14",
+ "kind": "ordinary",
+ "table": "vehicle_trips",
+ "check_type": "remove_dimension",
+ "request": "Remove the dimension `exception_cd`.",
+ "params": {
+  "name": "exception_cd"
+ },
+ "prep": []
+}

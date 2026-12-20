@@ -1,0 +1,13 @@
+{
+ "id": "e12",
+ "kind": "ordinary",
+ "table": "events",
+ "check_type": "rename_entity",
+ "request": "Rename the foreign entity `device` to `device_ref`. Keep `expr: device_id`.",
+ "params": {
+  "old": "device",
+  "new": "device_ref",
+  "expr": "device_id"
+ },
+ "prep": []
+}

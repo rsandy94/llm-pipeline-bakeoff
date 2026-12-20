@@ -1,0 +1,11 @@
+{
+ "id": "e13",
+ "kind": "ordinary",
+ "table": "promotions_applied",
+ "check_type": "update_description",
+ "request": "Update the description of the semantic model to exactly: \"Reviewed semantic model for promotions applied.\".",
+ "params": {
+  "text": "Reviewed semantic model for promotions applied."
+ },
+ "prep": []
+}

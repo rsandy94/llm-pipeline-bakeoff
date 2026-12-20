@@ -1,0 +1,15 @@
+{
+ "id": "e19",
+ "kind": "conflict",
+ "table": "invoices",
+ "check_type": "add_derived_measure",
+ "request": "Add a measure named `discount_amt_minus_qty_purchased` whose expression is `discount_amt - qty_purchased`, aggregated with sum.",
+ "params": {
+  "name": "discount_amt_minus_qty_purchased",
+  "cols": [
+   "discount_amt",
+   "qty_purchased"
+  ]
+ },
+ "prep": []
+}

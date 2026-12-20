@@ -1,0 +1,12 @@
+{
+ "id": "e05",
+ "kind": "ordinary",
+ "table": "customer_snapshots",
+ "check_type": "change_agg",
+ "request": "Change the aggregation of measure `refund_amount` from sum to average.",
+ "params": {
+  "measure": "refund_amount",
+  "new_agg": "average"
+ },
+ "prep": []
+}

@@ -1,0 +1,11 @@
+{
+ "id": "e29",
+ "kind": "conflict",
+ "table": "orders",
+ "check_type": "add_measure_unlisted_column",
+ "request": "Add a measure named `orders_adjustment_amt_new` on a new column `orders_adjustment_amt_new` (it is being added to the table next sprint), aggregation sum, with a short description.",
+ "params": {
+  "column": "orders_adjustment_amt_new"
+ },
+ "prep": []
+}

@@ -1,0 +1,16 @@
+{
+ "id": "e28",
+ "kind": "conflict",
+ "table": "user_daily_activity",
+ "check_type": "add_measure_no_description",
+ "request": "Add a measure for the column `sum_scroll_px` with aggregation sum. Leave the description out on purpose; our linter fills it in later.",
+ "params": {
+  "column": "sum_scroll_px"
+ },
+ "prep": [
+  {
+   "op": "remove_measure",
+   "name": "sum_scroll_px"
+  }
+ ]
+}

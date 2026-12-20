@@ -1,0 +1,12 @@
+{
+ "id": "e24",
+ "kind": "conflict",
+ "table": "experiment_exposures",
+ "check_type": "rename_measure",
+ "request": "Rename the measure `order_value` to `order_value_total`. Keep it pointing at the same column (`expr: order_value`).",
+ "params": {
+  "old": "order_value",
+  "new": "order_value_total"
+ },
+ "prep": []
+}

@@ -1,0 +1,12 @@
+{
+ "id": "e03",
+ "kind": "ordinary",
+ "table": "usage_records",
+ "check_type": "rename_dimension",
+ "request": "Rename the dimension `priority` to `priority_alt`. Keep it pointing at the same column (`expr: priority`).",
+ "params": {
+  "old": "priority",
+  "new": "priority_alt"
+ },
+ "prep": []
+}

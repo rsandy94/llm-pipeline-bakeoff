@@ -1,0 +1,108 @@
+# The ONLY place model names, params, prices, caps and the budget live.
+# Verified against vendor docs on 2026-12-19 (see results/verification.md). Re-verify at STOP 2.
+seed: 20261219
+budget_usd: 40
+repeats: 3
+concurrency_per_vendor: 4
+caps:
+  shared: 16384      # the F1 fault: one cap for every config
+  generous: 64000    # <= every contestant's documented max output (Haiku/Luna 128K, DeepSeek 384K)
+headline_extractor: fenced
+est_chars_per_token: 3.6      # offline token estimate for --dry-run (replaced by pilot actuals when available)
+est_haiku_token_inflation: 1.3
+
+vendors:
+  openai:    {env: OPENAI_API_KEY}
+  anthropic: {env: ANTHROPIC_API_KEY}
+  deepseek:  {env: DEEPSEEK_API_KEY, base_url: "https://api.deepseek.com"}
+  # International Model Studio key. New accounts use a workspace host:
+  #   https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+  # Put the full URL in env var DASHSCOPE_BASE_URL (not a secret). Legacy host also accepted by the docs:
+  #   https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+  qwen:      {env: DASHSCOPE_API_KEY, base_url_env: DASHSCOPE_BASE_URL}
+
+# Config ids are filesystem-safe: A, Aplus, B, Bminus, C, Jclaude, Jopenai, Jqwen.
+# batch_discount: fraction off list price when run via --batch (null = no batch API).
+# est_extra_output_tokens: rough thinking overhead for --dry-run only; pilot actuals replace it.
+models:
+  A:
+    label: "A: gpt-5.6-luna, effort none"
+    vendor: openai
+    model: gpt-5.6-luna
+    reasoning_effort: none
+    batch_discount: 0.5          # documented for the Batch API generally; not shown on the gpt-5.6 pages
+    est_extra_output_tokens: 0
+    price: {tiers: [{max_input: 272000, in: 0.20, out: 1.20}, {max_input: null, in: 0.40, out: 1.80}]}
+  Aplus:
+    label: "A+: gpt-5.6-luna, effort medium (F1 replication only)"
+    vendor: openai
+    model: gpt-5.6-luna
+    reasoning_effort: medium
+    batch_discount: 0.5
+    est_extra_output_tokens: 3000
+    price: {tiers: [{max_input: 272000, in: 0.20, out: 1.20}, {max_input: null, in: 0.40, out: 1.80}]}
+  B:
+    label: "B: claude-haiku-5-5, default adaptive thinking"
+    vendor: anthropic
+    model: claude-haiku-5-5
+    thinking: default            # no `thinking` field sent: adaptive; effort default (medium)
+    batch_discount: 0.5
+    est_extra_output_tokens: 3000
+    price: {tiers: [{max_input: 100000, in: 0.10, out: 0.50}, {max_input: null, in: 0.50, out: 2.50}]}
+  Bminus:
+    label: "B-: claude-haiku-5-5, thinking disabled"
+    vendor: anthropic
+    model: claude-haiku-5-5
+    thinking: disabled           # {"type":"disabled"}; accepted by Haiku 5.5 at effort <= high (default medium)
+    batch_discount: 0.5
+    est_extra_output_tokens: 0
+    price: {tiers: [{max_input: 100000, in: 0.10, out: 0.50}, {max_input: null, in: 0.50, out: 2.50}]}
+  C:
+    label: "C: deepseek-v4-pro, default thinking"
+    vendor: deepseek
+    model: deepseek-v4-pro
+    thinking: default            # thinking on, effort high by default; nothing sent
+    batch_discount: null         # no batch API documented
+    est_extra_output_tokens: 4000
+    # PEAK rates (conservative). Off-peak (half) applies outside 01-04 and 06-10 UTC Mon-Fri. Verify live page.
+    price: {tiers: [{max_input: null, in: 1.32, out: 3.96}]}
+  Jclaude:
+    label: "J-Claude: claude-sonnet-5-5, default"
+    vendor: anthropic
+    model: claude-sonnet-5-5
+    thinking: default
+    batch_discount: 0.5
+    est_extra_output_tokens: 1500
+    price: {tiers: [{max_input: null, in: 2.00, out: 10.00}]}
+  Jopenai:
+    label: "J-OpenAI: gpt-5.6-terra, effort low"
+    vendor: openai
+    model: gpt-5.6-terra
+    reasoning_effort: low
+    batch_discount: 0.5
+    est_extra_output_tokens: 600
+    price: {tiers: [{max_input: 272000, in: 2.00, out: 12.00}, {max_input: null, in: 4.00, out: 18.00}]}
+  Jqwen:
+    label: "J-Qwen: qwen-plus-2025-12-01, non-thinking"
+    vendor: qwen
+    model: qwen-plus-2025-12-01
+    enable_thinking: false       # sent via extra_body; docs say thinking is off by default for qwen-plus
+    batch_discount: null         # Qwen has a 50% batch API, but this runner calls Qwen synchronously (judge only)
+    est_extra_output_tokens: 0
+    price: {tiers: [{max_input: 256000, in: 0.40, out: 1.20}, {max_input: null, in: 1.20, out: 3.60}]}
+
+contestants: [A, B, C]            # the three generators judged pairwise (A-B, A-C, B-C)
+gen_configs: [A, B, Bminus, C]
+judges: [Jclaude, Jopenai, Jqwen]
+judge_max_tokens: 8192
+edit_max_tokens: 16384
+edit_repeats: 2
+n_defects: 100
+bootstrap_iters: 2000
+
+# Pilot subset (STOP 3): tables are chosen by name so the pilot is reproducible.
+pilot:
+  normal_tables: [orders, shipments]
+  wide_tables: [saas_account_features]
+  edit_cases: [e01, e02, e16, e17]   # 2 ordinary + 2 conflicting (ids from cases/edits)
+  n_defects: 6

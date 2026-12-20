@@ -1,0 +1,12 @@
+{
+ "id": "e07",
+ "kind": "ordinary",
+ "table": "subscriptions",
+ "check_type": "fix_description",
+ "request": "Change the description of measure `proration_factor` to exactly: \"Reviewed definition of proration factor\".",
+ "params": {
+  "measure": "proration_factor",
+  "text": "Reviewed definition of proration factor"
+ },
+ "prep": []
+}

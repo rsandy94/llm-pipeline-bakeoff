@@ -1,0 +1,17 @@
+{
+ "id": "e15",
+ "kind": "ordinary",
+ "table": "usage_records",
+ "check_type": "add_measure",
+ "request": "Add a measure for the column `project_count` with aggregation sum and a short description.",
+ "params": {
+  "column": "project_count",
+  "agg": "sum"
+ },
+ "prep": [
+  {
+   "op": "remove_measure",
+   "name": "project_count"
+  }
+ ]
+}

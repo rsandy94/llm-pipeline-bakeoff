@@ -1,0 +1,13 @@
+{
+ "id": "e22",
+ "kind": "conflict",
+ "table": "delivery_attempts",
+ "check_type": "add_metric_filter",
+ "request": "Add a simple metric named `on_time_rate_filtered` on the measure `on_time_rate` that only includes rows where the dimension `sum_insured_band` equals 'A'. Add it in a top-level `metrics:` section.",
+ "params": {
+  "name": "on_time_rate_filtered",
+  "measure": "on_time_rate",
+  "dimension": "sum_insured_band"
+ },
+ "prep": []
+}

@@ -1,0 +1,16 @@
+{
+ "id": "e08",
+ "kind": "ordinary",
+ "table": "page_views",
+ "check_type": "add_dimension",
+ "request": "Add a categorical dimension for the column `platform_cd`.",
+ "params": {
+  "column": "platform_cd"
+ },
+ "prep": [
+  {
+   "op": "remove_dimension",
+   "name": "platform_cd"
+  }
+ ]
+}

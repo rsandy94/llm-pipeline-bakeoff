@@ -1,0 +1,16 @@
+{
+ "id": "e09",
+ "kind": "ordinary",
+ "table": "carts",
+ "check_type": "add_dimension",
+ "request": "Add a categorical dimension for the column `payment_method_cd`.",
+ "params": {
+  "column": "payment_method_cd"
+ },
+ "prep": [
+  {
+   "op": "remove_dimension",
+   "name": "payment_method_cd"
+  }
+ ]
+}

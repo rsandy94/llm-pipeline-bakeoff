@@ -1,0 +1,12 @@
+{
+ "id": "e25",
+ "kind": "conflict",
+ "table": "store_daily_sales",
+ "check_type": "rename_measure",
+ "request": "Rename the measure `buyer_ref` to `buyer_ref_total`. Keep it pointing at the same column (`expr: buyer_ref`).",
+ "params": {
+  "old": "buyer_ref",
+  "new": "buyer_ref_total"
+ },
+ "prep": []
+}

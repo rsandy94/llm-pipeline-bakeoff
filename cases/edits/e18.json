@@ -1,0 +1,15 @@
+{
+ "id": "e18",
+ "kind": "conflict",
+ "table": "customs_filings",
+ "check_type": "add_derived_measure",
+ "request": "Add a measure named `handoffs_minus_customs_duty_amt` whose expression is `handoffs - customs_duty_amt`, aggregated with sum.",
+ "params": {
+  "name": "handoffs_minus_customs_duty_amt",
+  "cols": [
+   "handoffs",
+   "customs_duty_amt"
+  ]
+ },
+ "prep": []
+}
