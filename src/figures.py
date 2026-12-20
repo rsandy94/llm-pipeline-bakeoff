@@ -42,21 +42,36 @@ def fig1():
                              gridspec_kw={"width_ratios": [3, 1.3]} if has_f3 else None, squeeze=False)
     ax = axes[0][0]
     if len(acc):
-        conds = acc.drop_duplicates(["fault", "condition"])[["fault", "condition"]].values.tolist()
-        base = acc.drop_duplicates("config").set_index("config")["baseline"]
-        xs = ["baseline"] + [f"{f.split()[0]}: " + c.replace(" (wide tables)", "").replace("post-pass ", "pass: ") for f, c in conds]
-        cfgs = list(base.index)
+        # Each fault row carries its OWN baseline (F1 is wide tables only; the others are all tables), so build one
+        # column per measured situation and never mix baselines.
+        cfgs = list(acc.drop_duplicates("config")["config"])
+        cols = []   # (label, {config: score})
+        allt = acc[~acc.fault.str.startswith("F1")]
+        if len(allt):
+            cols.append(("baseline (all tables)", allt.drop_duplicates("config").set_index("config")["baseline"].to_dict()))
+        for f, c in acc.drop_duplicates(["fault", "condition"])[["fault", "condition"]].values.tolist():
+            sub = acc[(acc.fault == f) & (acc.condition == c)].set_index("config")
+            if f.startswith("F1"):
+                cols.append(("F1: generous cap (wide tables)", sub["baseline"].to_dict()))
+                cols.append(("F1: shared cap (wide tables)", sub["cond_score"].to_dict()))
+            else:
+                cols.append((f"{f.split()[0]}: " + c.replace("post-pass ", "pass: "), sub["cond_score"].to_dict()))
+        xs = [c[0] for c in cols]
         for k, cfg_ in enumerate(cfgs):
-            ys = [base[cfg_]] + [(lambda r: r["cond_score"].iloc[0] if len(r) else np.nan)(
-                acc[(acc.fault == f) & (acc.condition == c) & (acc.config == cfg_)]) for f, c in conds]
+            ys = [c[1].get(cfg_, np.nan) for c in cols]
             mk, ls, col = STYLE.get(cfg_, ("o", "-", "0.5"))
             off = (k - (len(cfgs) - 1) / 2) * 0.09
             ax.plot(np.arange(len(xs)) + off, ys, marker=mk, linestyle="none", color=col, ms=7, mfc=col,
                     mec="black", label=LABEL.get(cfg_, cfg_))
-        nz = acc.drop_duplicates("config").set_index("config")["noise_sd"].dropna()
-        if len(nz) and nz.max() > 0:
-            top = base.max()
-            ax.axhspan(top - 2 * nz.max(), top + 2 * nz.max(), color="0.85", zorder=0, label="±2 SD run-to-run noise (at top baseline)")
+        npth = R / "noise.csv"
+        if npth.exists() and len(allt):
+            nz = pd.read_csv(npth).set_index("config")
+            bs = allt.drop_duplicates("config").set_index("config")["baseline"]
+            top_cfg = bs.idxmax()
+            if top_cfg in nz.index:
+                sd = nz.loc[top_cfg, "noise_sd"]
+                ax.axhspan(bs.max() - 2 * sd, bs.max() + 2 * sd, color="0.85", zorder=0,
+                           label=f"±2 SD run-to-run noise of top model ({LABEL.get(top_cfg, top_cfg).split()[0]})")
         ax.set_xticks(range(len(xs)))
         ax.set_xticklabels(xs, rotation=30, ha="right", fontsize=8)
         ax.set_ylabel("role accuracy (all truth columns)")
@@ -78,7 +93,7 @@ def fig1():
         ax2.set_ylim(0, 1.05)
         ax2.set_ylabel("share of requests applied")
         ax2.set_title("F3: conflicting edit requests")
-        ax2.legend(fontsize=8)
+        ax2.legend(fontsize=8, loc="lower center", framealpha=1)
     fig.suptitle("Ranking under each fault vs run-to-run noise", y=1.0)
     _save(fig, "fig1_ranking_vs_noise")
 
@@ -93,13 +108,13 @@ def fig2():
     for ax, cap in zip(axes[0], caps):
         for cfg_, g in d[d.cap == cap].groupby("config"):
             mk, ls, col = STYLE.get(cfg_, ("o", "-", "0.5"))
-            g = g.sort_values("n_cols")
+            g = g.groupby("n_cols", as_index=False).coverage.mean().sort_values("n_cols")   # mean over tables of equal width
             ax.plot(g.n_cols, g.coverage, marker=mk, linestyle=ls, color=col, label=LABEL.get(cfg_, cfg_), ms=4)
         ax.set_title(f"cap = {cap}")
         ax.set_xlabel("columns in table")
     axes[0][0].set_ylabel("column coverage")
     axes[0][0].legend(fontsize=8)
-    fig.suptitle("Column coverage vs table width by cap mode")
+    fig.suptitle("Column coverage vs table width by cap mode (mean over tables and repeats at each width)")
     _save(fig, "fig2_coverage_vs_width")
 
 

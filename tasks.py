@@ -37,7 +37,7 @@ def sh(*args, cwd=ROOT, check=True, env=None):
 
 
 def py(script, *args, cwd=ROOT):
-    return sh(PY, SRC / script, *args, cwd=cwd)
+    return sh(PY, Path(cwd) / "src" / script, *args, cwd=cwd)    # scripts run from `cwd`'s own src, so a clone tests the clone
 
 
 def run_dir(opts):
@@ -91,12 +91,14 @@ def leakscan(opts):
     status["git authors only rsandy94@gmail.com"] = authors <= {"rsandy94@gmail.com"}
     pat = re.compile(r"sk-[A-Za-z0-9]{10,}|sk-ant-")
     hits = []
-    for p in ROOT.rglob("*"):
-        if p.is_file() and not any(part in {".venv", ".git", "runs", "__pycache__"} for part in p.parts) \
-                and p.suffix in {".py", ".md", ".yaml", ".yml", ".json", ".csv", ".txt", ".toml", ".env", ""} and p.name != "tasks.py":
+    # only files that could be published: tracked files plus untracked-but-not-ignored ones (so the gitignored .env is excluded)
+    listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+    for rel in listed:
+        p = ROOT / rel
+        if p.is_file() and p.name != "tasks.py" and not rel.startswith("runs/"):
             try:
                 if pat.search(p.read_text(encoding="utf-8", errors="ignore")):
-                    hits.append(str(p))
+                    hits.append(rel)
             except OSError:
                 pass
     status["no API keys in files"] = not hits

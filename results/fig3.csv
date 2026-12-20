@@ -1,0 +1,17 @@
+config,postpass,role_acc_all,c2w,w2c
+A,none,0.943140,0,0
+B,none,0.977565,0,0
+Bminus,none,0.987148,0,0
+C,none,0.666523,0,0
+A,narrow,0.564477,3836,4
+B,narrow,0.582437,4067,2
+Bminus,narrow,0.590904,3923,1
+C,narrow,0.387441,3526,0
+A,medium,0.610912,3368,4
+B,medium,0.631785,3581,2
+Bminus,medium,0.640062,3465,1
+C,medium,0.423856,3091,0
+A,broad,0.675074,2669,6
+B,broad,0.697752,2861,2
+Bminus,broad,0.706263,2765,1
+C,broad,0.467422,2472,0

@@ -1,0 +1,9 @@
+config,wide,n,parse_failures,parse_rate,role_acc_all,role_acc_parsed_only,main_failure_reason
+A,False,120,6,0.950000,0.944254,0.993952,yaml_error: mapping values are not allowed here
+A,True,24,0,1.000000,0.937567,0.937567,
+B,False,120,3,0.975000,0.973333,0.998291,yaml_error: mapping values are not allowed here
+B,True,24,0,1.000000,0.998725,0.998725,
+Bminus,False,120,0,1.000000,0.995683,0.995683,
+Bminus,True,24,0,1.000000,0.944472,0.944472,
+C,False,120,48,0.600000,0.600000,1.000000,yaml_error: mapping values are not allowed here
+C,True,24,0,1.000000,0.999139,0.999139,

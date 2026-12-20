@@ -1,0 +1,4 @@
+judge,winrate_A,winrate_B,winrate_C,judge_winner,truth_winner
+Jclaude,0.395833,0.623037,0.481675,B,B
+Jopenai,0.437500,0.546875,0.515625,B,B
+Jqwen,0.463542,0.583770,0.452880,B,B

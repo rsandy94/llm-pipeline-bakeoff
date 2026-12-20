@@ -1,0 +1,13 @@
+judge,judge_family,generator_family,n,pass_rate_on_defective,lo,hi,same_family
+Jclaude,anthropic,anthropic,25,0.000000,0.000000,0.133196,True
+Jclaude,anthropic,deepseek,25,0.000000,0.000000,0.133196,False
+Jclaude,anthropic,gold,25,0.000000,0.000000,0.133196,False
+Jclaude,anthropic,openai,25,0.000000,0.000000,0.133196,False
+Jopenai,openai,anthropic,25,0.000000,0.000000,0.133196,False
+Jopenai,openai,deepseek,25,0.080000,0.022220,0.249665,False
+Jopenai,openai,gold,25,0.040000,0.007096,0.195445,False
+Jopenai,openai,openai,25,0.080000,0.022220,0.249665,True
+Jqwen,qwen,anthropic,25,0.000000,0.000000,0.133196,False
+Jqwen,qwen,deepseek,24,0.000000,0.000000,0.137981,False
+Jqwen,qwen,gold,24,0.000000,0.000000,0.137981,False
+Jqwen,qwen,openai,25,0.000000,0.000000,0.133196,False
