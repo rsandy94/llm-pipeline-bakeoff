@@ -191,6 +191,15 @@ def analyze(G, E, P, D, C, cfg, out=None):
                 f5.append(dict(extractor=mode, config=config, n=len(s), parse_rate=s.parsed.mean(), parse_lo=lo, parse_hi=hi,
                                role_acc_all=s[V].mean()))
     pd.DataFrame(f5).to_csv(out / "f5_extraction.csv", index=False, float_format="%.6f")
+    # ---- parse-failure breakdown (post-run addition, reporting only: no scored number changes)
+    pb = []
+    for (config, wide), s in sel(G, extractor="fenced", postpass="none", tolerant=False, cap="generous", config=cfgs).groupby(["config", "wide"]):
+        ok = s[s.parsed]
+        errs = s[~s.parsed].parse_error.fillna("unknown").value_counts()
+        pb.append(dict(config=config, wide=wide, n=len(s), parse_failures=int((~s.parsed).sum()), parse_rate=s.parsed.mean(),
+                       role_acc_all=s[V].mean(), role_acc_parsed_only=ok[V].mean() if len(ok) else float("nan"),
+                       main_failure_reason=errs.index[0] if len(errs) else ""))
+    pd.DataFrame(pb).to_csv(out / "parse_failures.csv", index=False, float_format="%.6f")
     for mode in ("strict", "lenient"):
         x = sel(G, extractor=mode, postpass="none", tolerant=False, cap="generous", config=cfgs)
         if len(x) and len(base):
@@ -321,7 +330,7 @@ def render_summary(H, nz, nmeta, results_dir, cfg):
     for name, title in (("f1_truncation", "F1 detail: truncation and coverage"), ("f1_replication", "F1 replication pairs"),
                         ("f3_edits", "F3 detail: applied / declined / collateral"), ("f4_pairwise", "F4: pairwise judges"),
                         ("f4_judge_winner", "F4: winner implied by each judge vs ground truth"),
-                        ("f4_defects", "F4: judge pass rate on defective outputs"), ("f5_extraction", "F5 detail"),
+                        ("f4_defects", "F4: judge pass rate on defective outputs"), ("f5_extraction", "F5 detail"), ("parse_failures", "Parse failures: why some outputs score zero"),
                         ("cost_per_correct", "Cost per correct output"), ("sensitivity", "Sensitivity appendix")):
         p = r / f"{name}.csv"
         if p.exists():

@@ -129,6 +129,7 @@ def score_record(rec: dict, truth: dict) -> list[dict]:
     rows = []
     for mode in ex.MODES:
         e = ex.extract(parsed["text"], mode)
+        perr = None if e.ok else (e.error or "unknown").split("\n")[0][:60]   # first line of the failure reason
         pm = role_map_from_yaml(e.data) if e.ok else {}
         for pp in ("none",) + tuple(postpass.LISTS):
             pm2 = pm if pp == "none" else postpass.apply(pm, pp)
@@ -137,7 +138,7 @@ def score_record(rec: dict, truth: dict) -> list[dict]:
                 c2w = w2c = 0
                 if pp != "none":
                     c2w, w2c = flips(pm, pm2, tcols, tol)
-                rows.append(dict(base, extractor=mode, postpass=pp, tolerant=tol, parsed=e.ok,
+                rows.append(dict(base, extractor=mode, postpass=pp, tolerant=tol, parsed=e.ok, parse_error=perr,
                                  parsed_truncated=bool(e.ok and norm.truncated), c2w=c2w, w2c=w2c, **s))
     return rows
 
