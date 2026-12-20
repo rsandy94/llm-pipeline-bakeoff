@@ -1,0 +1,138 @@
+{
+  "table": "vehicle_trips",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: vehicle trips.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "vehicle_trip_id",
+      "type": "string",
+      "comment": "Unique identifier of the vehicle trip row"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Handling priority label"
+    },
+    {
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "freight_cost",
+      "type": "decimal",
+      "comment": "Freight charge billed, USD"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "handoffs",
+      "type": "integer",
+      "comment": "Number of hub handoffs"
+    },
+    {
+      "name": "carrier_id",
+      "type": "string",
+      "comment": "Reference to the carrier moving the shipment"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label"
+    },
+    {
+      "name": "driver_ref",
+      "type": "string",
+      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "container_id",
+      "type": "string",
+      "comment": "Reference to the container carrying the load"
+    },
+    {
+      "name": "pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code"
+    },
+    {
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    },
+    {
+      "name": "temp_max_c",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label"
+    },
+    {
+      "name": "scan_ts",
+      "type": "timestamp",
+      "comment": "When the latest scan happened"
+    }
+  ]
+}

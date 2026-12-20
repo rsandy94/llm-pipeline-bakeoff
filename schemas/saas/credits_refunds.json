@@ -1,0 +1,118 @@
+{
+  "table": "credits_refunds",
+  "domain": "saas",
+  "description": "Synthetic saas table: credits refunds.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "credits_refund_id",
+      "type": "string",
+      "comment": "Unique identifier of the credits refund row"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "proration_factor",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1)"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "churn_rate",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1)"
+    },
+    {
+      "name": "renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "comment": "Reference to the subscription"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account"
+    },
+    {
+      "name": "paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received"
+    },
+    {
+      "name": "plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    },
+    {
+      "name": "discount_pct",
+      "type": "decimal",
+      "comment": "Discount percentage applied"
+    },
+    {
+      "name": "payer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+    },
+    {
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
+    },
+    {
+      "name": "credit_amt",
+      "type": "decimal",
+      "comment": "Credits issued, USD"
+    },
+    {
+      "name": "payment_ref",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
+    }
+  ]
+}

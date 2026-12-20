@@ -1,0 +1,41 @@
+semantic_models:
+- name: invoice_lines
+  description: 'Synthetic saas table: invoice lines.'
+  model: ref('invoice_lines')
+  defaults:
+    agg_time_dimension: cancelled_dt
+  entities:
+  - name: invoice_line
+    type: primary
+    expr: invoice_line_id
+  - name: user
+    type: foreign
+    expr: user_id
+  dimensions:
+  - name: billing_cycle_cd
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: cancelled_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct

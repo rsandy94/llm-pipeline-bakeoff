@@ -1,0 +1,1058 @@
+{
+  "table": "events_session_features",
+  "domain": "events",
+  "description": "Synthetic events feature table, one row per entity.",
+  "wide": true,
+  "columns": [
+    {
+      "name": "session_id",
+      "type": "string",
+      "comment": "Entity key; one row per session"
+    },
+    {
+      "name": "dwell_secs",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen"
+    },
+    {
+      "name": "purchase_amount",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD"
+    },
+    {
+      "name": "prev_screen_name",
+      "type": "string",
+      "comment": "Name of the screen shown (previous)"
+    },
+    {
+      "name": "first_priority",
+      "type": "string",
+      "comment": "Notification priority label (first recorded)"
+    },
+    {
+      "name": "page_views_30d",
+      "type": "integer",
+      "comment": "Pages viewed (trailing 30 days)"
+    },
+    {
+      "name": "prev_utm_source_cd",
+      "type": "string",
+      "comment": "Campaign source code (previous)"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Pricing page tier label shown to the user"
+    },
+    {
+      "name": "first_is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session (first recorded)"
+    },
+    {
+      "name": "dwell_secs_180d",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen (trailing 180 days)"
+    },
+    {
+      "name": "load_ms",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "error_cnt_30d",
+      "type": "integer",
+      "comment": "Errors recorded (trailing 30 days)"
+    },
+    {
+      "name": "parent_experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in (parent)"
+    },
+    {
+      "name": "visitor_ref_30d",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 30 days)"
+    },
+    {
+      "name": "retention_factor_180d",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user (trailing 180 days)"
+    },
+    {
+      "name": "prev_amount_band",
+      "type": "string",
+      "comment": "Purchase size band label (previous)"
+    },
+    {
+      "name": "bytes_sent_90d",
+      "type": "integer",
+      "comment": "Bytes sent by the client (trailing 90 days)"
+    },
+    {
+      "name": "frames_dropped_30d",
+      "type": "integer",
+      "comment": "Frames dropped while rendering (trailing 30 days)"
+    },
+    {
+      "name": "engagement_score_7d",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100) (trailing 7 days)"
+    },
+    {
+      "name": "items_qty_7d",
+      "type": "integer",
+      "comment": "Items in the event (trailing 7 days)"
+    },
+    {
+      "name": "avg_latency_ms_30d",
+      "type": "decimal",
+      "comment": "Mean network latency in ms (trailing 30 days)"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Purchase size band label"
+    },
+    {
+      "name": "crash_cnt",
+      "type": "integer",
+      "comment": "Crashes recorded"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Country code of the user"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who triggered the event"
+    },
+    {
+      "name": "total_events",
+      "type": "integer",
+      "comment": "Events seen in the session"
+    },
+    {
+      "name": "prev_cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code that owns the feature (previous)"
+    },
+    {
+      "name": "error_cnt_7d",
+      "type": "integer",
+      "comment": "Errors recorded (trailing 7 days)"
+    },
+    {
+      "name": "purchase_amount_180d",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD (trailing 180 days)"
+    },
+    {
+      "name": "prev_country_cd",
+      "type": "string",
+      "comment": "Country code of the user (previous)"
+    },
+    {
+      "name": "page_views_90d",
+      "type": "integer",
+      "comment": "Pages viewed (trailing 90 days)"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Ingestion batch label, used only for grouping rows"
+    },
+    {
+      "name": "first_platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web) (first recorded)"
+    },
+    {
+      "name": "retention_factor_90d",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user (trailing 90 days)"
+    },
+    {
+      "name": "signup_dt",
+      "type": "date",
+      "comment": "Date the user signed up"
+    },
+    {
+      "name": "bytes_sent_7d",
+      "type": "integer",
+      "comment": "Bytes sent by the client (trailing 7 days)"
+    },
+    {
+      "name": "first_signup_dt",
+      "type": "date",
+      "comment": "Date the user signed up (first)"
+    },
+    {
+      "name": "utm_medium_cd",
+      "type": "string",
+      "comment": "Campaign medium code"
+    },
+    {
+      "name": "prev_browser_cd",
+      "type": "string",
+      "comment": "Browser code (previous)"
+    },
+    {
+      "name": "battery_pct_7d",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event (trailing 7 days)"
+    },
+    {
+      "name": "first_referrer_cd",
+      "type": "string",
+      "comment": "Referrer code (first recorded)"
+    },
+    {
+      "name": "error_cnt_90d",
+      "type": "integer",
+      "comment": "Errors recorded (trailing 90 days)"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "error_cnt_180d",
+      "type": "integer",
+      "comment": "Errors recorded (trailing 180 days)"
+    },
+    {
+      "name": "cart_value_180d",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD (trailing 180 days)"
+    },
+    {
+      "name": "cart_value_7d",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD (trailing 7 days)"
+    },
+    {
+      "name": "related_session_id",
+      "type": "string",
+      "comment": "Reference to the session the event belongs to (related)"
+    },
+    {
+      "name": "error_ref_7d",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it (trailing 7 days)"
+    },
+    {
+      "name": "min_fps_90d",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed (trailing 90 days)"
+    },
+    {
+      "name": "os_cd",
+      "type": "string",
+      "comment": "Operating system code"
+    },
+    {
+      "name": "related_feature_id",
+      "type": "string",
+      "comment": "Reference to the product feature involved (related)"
+    },
+    {
+      "name": "page_views",
+      "type": "integer",
+      "comment": "Pages viewed"
+    },
+    {
+      "name": "nps_score",
+      "type": "decimal",
+      "comment": "Net promoter score the user gave (0-10)"
+    },
+    {
+      "name": "avg_latency_ms_7d",
+      "type": "decimal",
+      "comment": "Mean network latency in ms (trailing 7 days)"
+    },
+    {
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD"
+    },
+    {
+      "name": "bytes_recv_7d",
+      "type": "integer",
+      "comment": "Bytes received by the client (trailing 7 days)"
+    },
+    {
+      "name": "load_ms_7d",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms (trailing 7 days)"
+    },
+    {
+      "name": "bytes_recv_90d",
+      "type": "integer",
+      "comment": "Bytes received by the client (trailing 90 days)"
+    },
+    {
+      "name": "cart_value_90d",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD (trailing 90 days)"
+    },
+    {
+      "name": "received_ts",
+      "type": "timestamp",
+      "comment": "When the server received the event"
+    },
+    {
+      "name": "first_browser_cd",
+      "type": "string",
+      "comment": "Browser code (first recorded)"
+    },
+    {
+      "name": "first_consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code (first recorded)"
+    },
+    {
+      "name": "frames_dropped_90d",
+      "type": "integer",
+      "comment": "Frames dropped while rendering (trailing 90 days)"
+    },
+    {
+      "name": "scroll_depth_pct_7d",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled (trailing 7 days)"
+    },
+    {
+      "name": "first_install_dt",
+      "type": "date",
+      "comment": "Date the app was installed (first)"
+    },
+    {
+      "name": "frames_dropped_7d",
+      "type": "integer",
+      "comment": "Frames dropped while rendering (trailing 7 days)"
+    },
+    {
+      "name": "prev_size",
+      "type": "string",
+      "comment": "Viewport size label (previous)"
+    },
+    {
+      "name": "prev_value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label (previous)"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "User engagement segment label"
+    },
+    {
+      "name": "experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in"
+    },
+    {
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "items_qty_30d",
+      "type": "integer",
+      "comment": "Items in the event (trailing 30 days)"
+    },
+    {
+      "name": "first_value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label (first recorded)"
+    },
+    {
+      "name": "experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to"
+    },
+    {
+      "name": "platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web)"
+    },
+    {
+      "name": "first_seen_dt",
+      "type": "date",
+      "comment": "Date the user was first seen"
+    },
+    {
+      "name": "scroll_depth_pct_30d",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled (trailing 30 days)"
+    },
+    {
+      "name": "duration_secs_30d",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds (trailing 30 days)"
+    },
+    {
+      "name": "page_id",
+      "type": "string",
+      "comment": "Reference to the page or screen"
+    },
+    {
+      "name": "total_events_30d",
+      "type": "integer",
+      "comment": "Events seen in the session (trailing 30 days)"
+    },
+    {
+      "name": "install_dt",
+      "type": "date",
+      "comment": "Date the app was installed"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "ttfb_ms_7d",
+      "type": "decimal",
+      "comment": "Time to first byte in ms (trailing 7 days)"
+    },
+    {
+      "name": "revenue_usd_90d",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD (trailing 90 days)"
+    },
+    {
+      "name": "load_ms_90d",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms (trailing 90 days)"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Viewport size label"
+    },
+    {
+      "name": "app_version",
+      "type": "string",
+      "comment": "App version string"
+    },
+    {
+      "name": "is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session"
+    },
+    {
+      "name": "utm_source_cd",
+      "type": "string",
+      "comment": "Campaign source code"
+    },
+    {
+      "name": "first_session_end_ts",
+      "type": "timestamp",
+      "comment": "When the session ended (first)"
+    },
+    {
+      "name": "retention_factor_7d",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user (trailing 7 days)"
+    },
+    {
+      "name": "device_id",
+      "type": "string",
+      "comment": "Reference to the device"
+    },
+    {
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
+    },
+    {
+      "name": "event_cnt_90d",
+      "type": "integer",
+      "comment": "Events recorded in the row (trailing 90 days)"
+    },
+    {
+      "name": "engagement_score",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100)"
+    },
+    {
+      "name": "parent_feature_id",
+      "type": "string",
+      "comment": "Reference to the product feature involved (parent)"
+    },
+    {
+      "name": "page_views_7d",
+      "type": "integer",
+      "comment": "Pages viewed (trailing 7 days)"
+    },
+    {
+      "name": "retention_factor_30d",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user (trailing 30 days)"
+    },
+    {
+      "name": "first_first_seen_dt",
+      "type": "date",
+      "comment": "Date the user was first seen (first)"
+    },
+    {
+      "name": "nps_score_30d",
+      "type": "decimal",
+      "comment": "Net promoter score the user gave (0-10) (trailing 30 days)"
+    },
+    {
+      "name": "prev_event_type",
+      "type": "string",
+      "comment": "Type of event (click, view, submit) (previous)"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code that owns the feature"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "click_cnt_30d",
+      "type": "integer",
+      "comment": "Clicks recorded (trailing 30 days)"
+    },
+    {
+      "name": "prev_priority",
+      "type": "string",
+      "comment": "Notification priority label (previous)"
+    },
+    {
+      "name": "first_total_segment",
+      "type": "string",
+      "comment": "User engagement segment label (first recorded)"
+    },
+    {
+      "name": "crash_cnt_90d",
+      "type": "integer",
+      "comment": "Crashes recorded (trailing 90 days)"
+    },
+    {
+      "name": "error_ref",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it"
+    },
+    {
+      "name": "peak_concurrent",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device"
+    },
+    {
+      "name": "first_last_active_dt",
+      "type": "date",
+      "comment": "Most recent date the user was active (first)"
+    },
+    {
+      "name": "engagement_score_90d",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100) (trailing 90 days)"
+    },
+    {
+      "name": "revenue_usd_30d",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD (trailing 30 days)"
+    },
+    {
+      "name": "event_cnt_180d",
+      "type": "integer",
+      "comment": "Events recorded in the row (trailing 180 days)"
+    },
+    {
+      "name": "visitor_ref_7d",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 7 days)"
+    },
+    {
+      "name": "event_ts",
+      "type": "timestamp",
+      "comment": "When the event happened on the device"
+    },
+    {
+      "name": "frames_dropped",
+      "type": "integer",
+      "comment": "Frames dropped while rendering"
+    },
+    {
+      "name": "scroll_depth_pct",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled"
+    },
+    {
+      "name": "peak_concurrent_7d",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device (trailing 7 days)"
+    },
+    {
+      "name": "purchase_amount_7d",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD (trailing 7 days)"
+    },
+    {
+      "name": "feature_id",
+      "type": "string",
+      "comment": "Reference to the product feature involved"
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "comment": "Type of event (click, view, submit)"
+    },
+    {
+      "name": "parent_device_id",
+      "type": "string",
+      "comment": "Reference to the device (parent)"
+    },
+    {
+      "name": "event_cnt_7d",
+      "type": "integer",
+      "comment": "Events recorded in the row (trailing 7 days)"
+    },
+    {
+      "name": "page_views_180d",
+      "type": "integer",
+      "comment": "Pages viewed (trailing 180 days)"
+    },
+    {
+      "name": "ttfb_ms_30d",
+      "type": "decimal",
+      "comment": "Time to first byte in ms (trailing 30 days)"
+    },
+    {
+      "name": "error_ref_90d",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it (trailing 90 days)"
+    },
+    {
+      "name": "battery_pct_90d",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event (trailing 90 days)"
+    },
+    {
+      "name": "prev_app_version",
+      "type": "string",
+      "comment": "App version string (previous)"
+    },
+    {
+      "name": "nps_score_7d",
+      "type": "decimal",
+      "comment": "Net promoter score the user gave (0-10) (trailing 7 days)"
+    },
+    {
+      "name": "click_cnt_90d",
+      "type": "integer",
+      "comment": "Clicks recorded (trailing 90 days)"
+    },
+    {
+      "name": "bytes_sent_30d",
+      "type": "integer",
+      "comment": "Bytes sent by the client (trailing 30 days)"
+    },
+    {
+      "name": "first_utm_medium_cd",
+      "type": "string",
+      "comment": "Campaign medium code (first recorded)"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "prev_is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session (previous)"
+    },
+    {
+      "name": "prev_platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web) (previous)"
+    },
+    {
+      "name": "dwell_secs_30d",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen (trailing 30 days)"
+    },
+    {
+      "name": "first_utm_source_cd",
+      "type": "string",
+      "comment": "Campaign source code (first recorded)"
+    },
+    {
+      "name": "min_fps_30d",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed (trailing 30 days)"
+    },
+    {
+      "name": "scroll_depth_pct_90d",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled (trailing 90 days)"
+    },
+    {
+      "name": "battery_pct_30d",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event (trailing 30 days)"
+    },
+    {
+      "name": "event_cnt_30d",
+      "type": "integer",
+      "comment": "Events recorded in the row (trailing 30 days)"
+    },
+    {
+      "name": "click_cnt",
+      "type": "integer",
+      "comment": "Clicks recorded"
+    },
+    {
+      "name": "parent_campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user (parent)"
+    },
+    {
+      "name": "prev_referrer_cd",
+      "type": "string",
+      "comment": "Referrer code (previous)"
+    },
+    {
+      "name": "purchase_amount_90d",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD (trailing 90 days)"
+    },
+    {
+      "name": "battery_pct",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "revenue_usd_7d",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_utm_medium_cd",
+      "type": "string",
+      "comment": "Campaign medium code (previous)"
+    },
+    {
+      "name": "ttfb_ms_90d",
+      "type": "decimal",
+      "comment": "Time to first byte in ms (trailing 90 days)"
+    },
+    {
+      "name": "cart_value",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD"
+    },
+    {
+      "name": "parent_page_id",
+      "type": "string",
+      "comment": "Reference to the page or screen (parent)"
+    },
+    {
+      "name": "session_start_ts",
+      "type": "timestamp",
+      "comment": "When the session started"
+    },
+    {
+      "name": "items_qty_90d",
+      "type": "integer",
+      "comment": "Items in the event (trailing 90 days)"
+    },
+    {
+      "name": "purchase_amount_30d",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD (trailing 30 days)"
+    },
+    {
+      "name": "visitor_ref_90d",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 90 days)"
+    },
+    {
+      "name": "prev_price_tier",
+      "type": "string",
+      "comment": "Pricing page tier label shown to the user (previous)"
+    },
+    {
+      "name": "peak_concurrent_30d",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device (trailing 30 days)"
+    },
+    {
+      "name": "total_events_7d",
+      "type": "integer",
+      "comment": "Events seen in the session (trailing 7 days)"
+    },
+    {
+      "name": "bounce_rate_7d",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "battery_pct_180d",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event (trailing 180 days)"
+    },
+    {
+      "name": "bounce_rate_180d",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1) (trailing 180 days)"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
+    },
+    {
+      "name": "error_ref_30d",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it (trailing 30 days)"
+    },
+    {
+      "name": "dwell_secs_7d",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen (trailing 7 days)"
+    },
+    {
+      "name": "click_cnt_180d",
+      "type": "integer",
+      "comment": "Clicks recorded (trailing 180 days)"
+    },
+    {
+      "name": "parent_account_id",
+      "type": "string",
+      "comment": "Reference to the customer account (parent)"
+    },
+    {
+      "name": "duration_secs_7d",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds (trailing 7 days)"
+    },
+    {
+      "name": "screen_name",
+      "type": "string",
+      "comment": "Name of the screen shown"
+    },
+    {
+      "name": "prev_experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to (previous)"
+    },
+    {
+      "name": "bounce_rate_90d",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1) (trailing 90 days)"
+    },
+    {
+      "name": "bytes_recv_30d",
+      "type": "integer",
+      "comment": "Bytes received by the client (trailing 30 days)"
+    },
+    {
+      "name": "click_cnt_7d",
+      "type": "integer",
+      "comment": "Clicks recorded (trailing 7 days)"
+    },
+    {
+      "name": "total_events_90d",
+      "type": "integer",
+      "comment": "Events seen in the session (trailing 90 days)"
+    },
+    {
+      "name": "parent_user_id",
+      "type": "string",
+      "comment": "Reference to the user who triggered the event (parent)"
+    },
+    {
+      "name": "prev_batch_num",
+      "type": "string",
+      "comment": "Ingestion batch label, used only for grouping rows (previous)"
+    },
+    {
+      "name": "error_cnt",
+      "type": "integer",
+      "comment": "Errors recorded"
+    },
+    {
+      "name": "session_end_ts",
+      "type": "timestamp",
+      "comment": "When the session ended"
+    },
+    {
+      "name": "min_fps_7d",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed (trailing 7 days)"
+    },
+    {
+      "name": "first_country_cd",
+      "type": "string",
+      "comment": "Country code of the user (first recorded)"
+    },
+    {
+      "name": "load_ms_30d",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms (trailing 30 days)"
+    },
+    {
+      "name": "retention_factor",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user"
+    },
+    {
+      "name": "bytes_recv",
+      "type": "integer",
+      "comment": "Bytes received by the client"
+    },
+    {
+      "name": "avg_latency_ms_90d",
+      "type": "decimal",
+      "comment": "Mean network latency in ms (trailing 90 days)"
+    },
+    {
+      "name": "crash_cnt_7d",
+      "type": "integer",
+      "comment": "Crashes recorded (trailing 7 days)"
+    },
+    {
+      "name": "bounce_rate",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1)"
+    },
+    {
+      "name": "prev_consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code (previous)"
+    },
+    {
+      "name": "prev_total_segment",
+      "type": "string",
+      "comment": "User engagement segment label (previous)"
+    },
+    {
+      "name": "bounce_rate_30d",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1) (trailing 30 days)"
+    },
+    {
+      "name": "first_screen_name",
+      "type": "string",
+      "comment": "Name of the screen shown (first recorded)"
+    },
+    {
+      "name": "parent_session_id",
+      "type": "string",
+      "comment": "Reference to the session the event belongs to (parent)"
+    },
+    {
+      "name": "first_amount_band",
+      "type": "string",
+      "comment": "Purchase size band label (first recorded)"
+    },
+    {
+      "name": "last_active_dt",
+      "type": "date",
+      "comment": "Most recent date the user was active"
+    },
+    {
+      "name": "ttfb_ms_180d",
+      "type": "decimal",
+      "comment": "Time to first byte in ms (trailing 180 days)"
+    },
+    {
+      "name": "duration_secs_90d",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds (trailing 90 days)"
+    },
+    {
+      "name": "visitor_ref",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+    },
+    {
+      "name": "crash_cnt_30d",
+      "type": "integer",
+      "comment": "Crashes recorded (trailing 30 days)"
+    },
+    {
+      "name": "duration_secs",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds"
+    },
+    {
+      "name": "nps_score_90d",
+      "type": "decimal",
+      "comment": "Net promoter score the user gave (0-10) (trailing 90 days)"
+    },
+    {
+      "name": "referrer_cd",
+      "type": "string",
+      "comment": "Referrer code"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "engagement_score_30d",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100) (trailing 30 days)"
+    },
+    {
+      "name": "cart_value_30d",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD (trailing 30 days)"
+    },
+    {
+      "name": "prev_os_cd",
+      "type": "string",
+      "comment": "Operating system code (previous)"
+    },
+    {
+      "name": "dwell_secs_90d",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen (trailing 90 days)"
+    },
+    {
+      "name": "peak_concurrent_90d",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device (trailing 90 days)"
+    },
+    {
+      "name": "items_qty",
+      "type": "integer",
+      "comment": "Items in the event"
+    },
+    {
+      "name": "min_fps_180d",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed (trailing 180 days)"
+    }
+  ]
+}

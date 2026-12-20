@@ -1,0 +1,78 @@
+{
+  "table": "events",
+  "domain": "events",
+  "description": "Synthetic events table: events.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "comment": "Unique identifier of the event row"
+    },
+    {
+      "name": "experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Country code of the user"
+    },
+    {
+      "name": "session_end_ts",
+      "type": "timestamp",
+      "comment": "When the session ended"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Ingestion batch label, used only for grouping rows"
+    },
+    {
+      "name": "error_ref",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it"
+    },
+    {
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "page_id",
+      "type": "string",
+      "comment": "Reference to the page or screen"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "total_events",
+      "type": "integer",
+      "comment": "Events seen in the session"
+    },
+    {
+      "name": "error_cnt",
+      "type": "integer",
+      "comment": "Errors recorded"
+    },
+    {
+      "name": "visitor_ref",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+    },
+    {
+      "name": "frames_dropped",
+      "type": "integer",
+      "comment": "Frames dropped while rendering"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+semantic_models:
+- name: returns
+  description: 'Synthetic retail table: returns.'
+  model: ref('returns')
+  defaults:
+    agg_time_dimension: delivered_dt
+  entities:
+  - name: return
+    type: primary
+    expr: return_id
+  - name: basket
+    type: foreign
+    expr: basket_id
+  dimensions:
+  - name: cost_center_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: delivered_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: peak_basket_size
+    description: Largest basket size seen in the session
+    agg: max
+    expr: peak_basket_size
+  - name: items_cnt
+    description: Number of line items in the order
+    agg: sum
+    expr: items_cnt
+  - name: packaging_wt_kg
+    description: Packaging weight in kg
+    agg: sum
+    expr: packaging_wt_kg
+  - name: discount_factor
+    description: Multiplier applied to list price (1.0 means no discount)
+    agg: average
+    expr: discount_factor

@@ -1,0 +1,107 @@
+semantic_models:
+- name: account_snapshots
+  description: 'Synthetic saas table: account snapshots.'
+  model: ref('account_snapshots')
+  defaults:
+    agg_time_dimension: created_ts
+  entities:
+  - name: account_snapshot
+    type: primary
+    expr: account_snapshot_id
+  - name: org
+    type: foreign
+    expr: org_id
+  - name: sales_rep
+    type: foreign
+    expr: sales_rep_id
+  - name: coupon
+    type: foreign
+    expr: coupon_id
+  dimensions:
+  - name: size
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: tax_cd
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: dunning_stage
+    type: categorical
+  - name: industry_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: created_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: billed_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct
+  - name: peak_seats
+    description: Highest number of seats active in the period
+    agg: max
+    expr: peak_seats
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: payment_attempts
+    description: Payment attempts made
+    agg: sum
+    expr: payment_attempts
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: payer_ref
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
+    agg: count_distinct
+    expr: payer_ref
+  - name: min_commit_units
+    description: Minimum committed usage units in the contract
+    agg: min
+    expr: min_commit_units
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: refund_amt
+    description: Refunds issued, USD
+    agg: sum
+    expr: refund_amt
+  - name: unit_price
+    description: Price per seat per period, USD
+    agg: average
+    expr: unit_price
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay

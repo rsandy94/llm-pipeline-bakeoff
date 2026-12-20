@@ -1,0 +1,126 @@
+semantic_models:
+- name: seat_daily
+  description: 'Synthetic saas table: seat daily.'
+  model: ref('seat_daily')
+  defaults:
+    agg_time_dimension: created_ts
+  entities:
+  - name: seat_daily
+    type: primary
+    expr: seat_daily_id
+  - name: org
+    type: foreign
+    expr: org_id
+  - name: coupon
+    type: foreign
+    expr: coupon_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
+  - name: account
+    type: foreign
+    expr: account_id
+  dimensions:
+  - name: billing_cycle_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: size
+    type: categorical
+  - name: tax_cd
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: dunning_stage
+    type: categorical
+  - name: created_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: paid_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor
+  - name: payer_ref
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
+    agg: count_distinct
+    expr: payer_ref
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: tax_amt
+    description: Tax on the invoice, USD
+    agg: sum
+    expr: tax_amt
+  - name: ltv
+    description: Predicted account lifetime value, USD
+    agg: average
+    expr: ltv
+  - name: payment_attempts
+    description: Payment attempts made
+    agg: sum
+    expr: payment_attempts
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
+    agg: average
+    expr: nrr_pct
+  - name: mrr_amt
+    description: Monthly recurring revenue, USD
+    agg: sum
+    expr: mrr_amt
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: churn_rate
+    description: Account's modelled probability of churning (0-1)
+    agg: average
+    expr: churn_rate
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct
+  - name: unit_price
+    description: Price per seat per period, USD
+    agg: average
+    expr: unit_price

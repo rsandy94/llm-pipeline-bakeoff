@@ -1,0 +1,93 @@
+semantic_models:
+- name: customer_snapshots
+  description: 'Synthetic retail table: customer snapshots.'
+  model: ref('customer_snapshots')
+  defaults:
+    agg_time_dimension: delivered_dt
+  entities:
+  - name: customer_snapshot
+    type: primary
+    expr: customer_snapshot_id
+  - name: basket
+    type: foreign
+    expr: basket_id
+  - name: customer
+    type: foreign
+    expr: customer_id
+  - name: store
+    type: foreign
+    expr: store_id
+  dimensions:
+  - name: cost_center_cd
+    type: categorical
+  - name: size
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: channel_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: loyalty_tier
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: is_gift_flg
+    type: categorical
+  - name: delivered_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: payment_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: line_total
+    description: Extended line value, USD
+    agg: sum
+    expr: line_total
+  - name: return_rate
+    description: Share of the customer's past orders that were returned (0-1)
+    agg: average
+    expr: return_rate
+  - name: item_qty
+    description: Units ordered
+    agg: sum
+    expr: item_qty
+  - name: items_cnt
+    description: Number of line items in the order
+    agg: sum
+    expr: items_cnt
+  - name: gross_amount
+    description: Gross order value before discounts, USD
+    agg: sum
+    expr: gross_amount
+  - name: discount_factor
+    description: Multiplier applied to list price (1.0 means no discount)
+    agg: average
+    expr: discount_factor
+  - name: satisfaction
+    description: Customer satisfaction rating (1-5) given for the order
+    agg: average
+    expr: satisfaction
+  - name: peak_basket_size
+    description: Largest basket size seen in the session
+    agg: max
+    expr: peak_basket_size
+  - name: net_amt
+    description: Order value after discounts, USD
+    agg: sum
+    expr: net_amt
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value
+  - name: earliest_promise_days
+    description: Fastest delivery promise offered, in days
+    agg: min
+    expr: earliest_promise_days
+  - name: buyer_ref
+    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
+    agg: count_distinct
+    expr: buyer_ref

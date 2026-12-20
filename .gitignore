@@ -1,0 +1,7 @@
+.env
+.leakterms
+runs/*/raw/
+.venv/
+__pycache__/
+*.zip
+.pytest_cache/

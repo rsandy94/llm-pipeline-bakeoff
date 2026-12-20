@@ -1,0 +1,78 @@
+{
+  "table": "tracking_events",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: tracking events.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "tracking_event_id",
+      "type": "string",
+      "comment": "Unique identifier of the tracking event row"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label"
+    },
+    {
+      "name": "declared_value",
+      "type": "decimal",
+      "comment": "Customs declared value of the goods, USD"
+    },
+    {
+      "name": "driver_id",
+      "type": "string",
+      "comment": "Reference to the driver assigned"
+    },
+    {
+      "name": "eta_ts",
+      "type": "timestamp",
+      "comment": "Estimated time of arrival"
+    },
+    {
+      "name": "fuel_surcharge_amt",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD"
+    },
+    {
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
+    },
+    {
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    }
+  ]
+}

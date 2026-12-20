@@ -1,0 +1,107 @@
+semantic_models:
+- name: carrier_invoices
+  description: 'Synthetic logistics table: carrier invoices.'
+  model: ref('carrier_invoices')
+  defaults:
+    agg_time_dimension: scan_ts
+  entities:
+  - name: carrier_invoice
+    type: primary
+    expr: carrier_invoice_id
+  - name: dest_hub
+    type: foreign
+    expr: dest_hub_id
+  - name: container
+    type: foreign
+    expr: container_id
+  - name: carrier
+    type: foreign
+    expr: carrier_id
+  dimensions:
+  - name: status_cd
+    type: categorical
+  - name: sum_insured_band
+    type: categorical
+  - name: hazmat_flg
+    type: categorical
+  - name: mode_cd
+    type: categorical
+  - name: dest_country_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: exception_cd
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: scan_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: arrived_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: scan_cnt
+    description: Number of scans recorded
+    agg: sum
+    expr: scan_cnt
+  - name: base_rate_amount
+    description: Base rate charged, USD
+    agg: sum
+    expr: base_rate_amount
+  - name: damage_cnt
+    description: Pieces reported damaged
+    agg: sum
+    expr: damage_cnt
+  - name: temp_max_c
+    description: Highest temperature recorded in transit, Celsius
+    agg: max
+    expr: temp_max_c
+  - name: avg_speed_kmh
+    description: Mean speed over the leg in km/h
+    agg: average
+    expr: avg_speed_kmh
+  - name: cube_m3
+    description: Volume in cubic metres
+    agg: sum
+    expr: cube_m3
+  - name: temp_min_c
+    description: Lowest temperature recorded in transit, Celsius
+    agg: min
+    expr: temp_min_c
+  - name: distance_km
+    description: Distance travelled in km
+    agg: sum
+    expr: distance_km
+  - name: claim_ref
+    description: Populated when a claim was filed; analysts count claims from it
+    agg: count
+    expr: claim_ref
+  - name: transit_days
+    description: Days in transit
+    agg: average
+    expr: transit_days
+  - name: delay_mins
+    description: Minutes late versus the plan
+    agg: average
+    expr: delay_mins
+  - name: stop_cnt
+    description: Number of intermediate stops
+    agg: sum
+    expr: stop_cnt
+  - name: on_time_rate
+    description: Share of the lane's shipments delivered on time (0-1)
+    agg: average
+    expr: on_time_rate
+  - name: revenue_per_km
+    description: Revenue earned per km on the leg, USD
+    agg: average
+    expr: revenue_per_km
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs

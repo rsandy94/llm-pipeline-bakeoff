@@ -1,0 +1,158 @@
+{
+  "table": "carrier_invoices",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: carrier invoices.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "carrier_invoice_id",
+      "type": "string",
+      "comment": "Unique identifier of the carrier invoice row"
+    },
+    {
+      "name": "scan_cnt",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "base_rate_amount",
+      "type": "decimal",
+      "comment": "Base rate charged, USD"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "scan_ts",
+      "type": "timestamp",
+      "comment": "When the latest scan happened"
+    },
+    {
+      "name": "temp_max_c",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
+    },
+    {
+      "name": "avg_speed_kmh",
+      "type": "decimal",
+      "comment": "Mean speed over the leg in km/h"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "container_id",
+      "type": "string",
+      "comment": "Reference to the container carrying the load"
+    },
+    {
+      "name": "hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "distance_km",
+      "type": "decimal",
+      "comment": "Distance travelled in km"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "claim_ref",
+      "type": "string",
+      "comment": "Populated when a claim was filed; analysts count claims from it"
+    },
+    {
+      "name": "carrier_id",
+      "type": "string",
+      "comment": "Reference to the carrier moving the shipment"
+    },
+    {
+      "name": "transit_days",
+      "type": "decimal",
+      "comment": "Days in transit"
+    },
+    {
+      "name": "delay_mins",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "exception_cd",
+      "type": "string",
+      "comment": "Exception code recorded on the leg, if any"
+    },
+    {
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Contract price tier label (bronze, silver, gold)"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "revenue_per_km",
+      "type": "decimal",
+      "comment": "Revenue earned per km on the leg, USD"
+    },
+    {
+      "name": "arrived_dt",
+      "type": "date",
+      "comment": "Date the shipment arrived at the destination hub"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    }
+  ]
+}

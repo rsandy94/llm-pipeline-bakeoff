@@ -1,0 +1,55 @@
+semantic_models:
+- name: promotions_applied
+  description: 'Synthetic retail table: promotions applied.'
+  model: ref('promotions_applied')
+  defaults:
+    agg_time_dimension: payment_ts
+  entities:
+  - name: promotions_applied
+    type: primary
+    expr: promotions_applied_id
+  - name: store
+    type: foreign
+    expr: store_id
+  dimensions:
+  - name: is_gift_flg
+    type: categorical
+  - name: device_type
+    type: categorical
+  - name: zip_cd
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: payment_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: items_cnt
+    description: Number of line items in the order
+    agg: sum
+    expr: items_cnt
+  - name: units_shipped
+    description: Units actually shipped
+    agg: sum
+    expr: units_shipped
+  - name: earliest_promise_days
+    description: Fastest delivery promise offered, in days
+    agg: min
+    expr: earliest_promise_days
+  - name: cart_abandon_pct
+    description: Percentage of the customer's carts abandoned in the last 90 days
+    agg: average
+    expr: cart_abandon_pct
+  - name: aov
+    description: Customer's average order value to date, USD
+    agg: average
+    expr: aov
+  - name: shipping_cost
+    description: Shipping charge billed to the customer, USD
+    agg: sum
+    expr: shipping_cost
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value

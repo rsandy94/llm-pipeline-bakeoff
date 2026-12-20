@@ -1,0 +1,98 @@
+{
+  "table": "orders",
+  "domain": "retail",
+  "description": "Synthetic retail table: orders.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "comment": "Unique identifier of the order row"
+    },
+    {
+      "name": "margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the order"
+    },
+    {
+      "name": "loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "fulfil_hrs",
+      "type": "decimal",
+      "comment": "Hours from payment to pick completion"
+    },
+    {
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the sales associate"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD"
+    },
+    {
+      "name": "item_qty",
+      "type": "integer",
+      "comment": "Units ordered"
+    },
+    {
+      "name": "gross_amount",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD"
+    },
+    {
+      "name": "zip_cd",
+      "type": "string",
+      "comment": "Destination postal code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to"
+    },
+    {
+      "name": "line_total",
+      "type": "decimal",
+      "comment": "Extended line value, USD"
+    },
+    {
+      "name": "packaging_wt_kg",
+      "type": "decimal",
+      "comment": "Packaging weight in kg"
+    },
+    {
+      "name": "updated_ts",
+      "type": "timestamp",
+      "comment": "When the row was last updated"
+    },
+    {
+      "name": "avg_item_value",
+      "type": "decimal",
+      "comment": "Mean value of the items in the order, USD"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
+      "name": "net_amt",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD"
+    },
+    {
+      "name": "product_id",
+      "type": "string",
+      "comment": "Reference to the product sold"
+    }
+  ]
+}

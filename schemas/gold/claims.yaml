@@ -1,0 +1,68 @@
+semantic_models:
+- name: claims
+  description: 'Synthetic logistics table: claims.'
+  model: ref('claims')
+  defaults:
+    agg_time_dimension: scan_ts
+  entities:
+  - name: claim
+    type: primary
+    expr: claim_id
+  - name: route
+    type: foreign
+    expr: route_id
+  - name: vehicle
+    type: foreign
+    expr: vehicle_id
+  dimensions:
+  - name: price_tier
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: dest_country_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: scan_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: fuel_surcharge_amt
+    description: Fuel surcharge billed, USD
+    agg: sum
+    expr: fuel_surcharge_amt
+  - name: utilization_pct
+    description: Percentage of hub capacity used
+    agg: average
+    expr: utilization_pct
+  - name: dwell_hrs
+    description: Hours the shipment waited at a hub
+    agg: average
+    expr: dwell_hrs
+  - name: temp_min_c
+    description: Lowest temperature recorded in transit, Celsius
+    agg: min
+    expr: temp_min_c
+  - name: piece_qty
+    description: Number of pieces in the shipment
+    agg: sum
+    expr: piece_qty
+  - name: co2_kg
+    description: Estimated CO2 emissions in kg
+    agg: sum
+    expr: co2_kg
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs
+  - name: scan_cnt
+    description: Number of scans recorded
+    agg: sum
+    expr: scan_cnt
+  - name: claim_ref
+    description: Populated when a claim was filed; analysts count claims from it
+    agg: count
+    expr: claim_ref

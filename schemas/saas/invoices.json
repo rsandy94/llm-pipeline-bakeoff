@@ -1,0 +1,78 @@
+{
+  "table": "invoices",
+  "domain": "saas",
+  "description": "Synthetic saas table: invoices.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Unique identifier of the invoice row"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "invoice_total",
+      "type": "decimal",
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
+    },
+    {
+      "name": "proration_factor",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1)"
+    },
+    {
+      "name": "trial_start_dt",
+      "type": "date",
+      "comment": "Date the trial began"
+    },
+    {
+      "name": "seat_utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of purchased seats in active use"
+    },
+    {
+      "name": "coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "storage_gb",
+      "type": "decimal",
+      "comment": "Storage used in GB"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "peak_seats",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period"
+    }
+  ]
+}

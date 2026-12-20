@@ -1,0 +1,98 @@
+{
+  "table": "page_views",
+  "domain": "events",
+  "description": "Synthetic events table: page views.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "page_view_id",
+      "type": "string",
+      "comment": "Unique identifier of the page view row"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Purchase size band label"
+    },
+    {
+      "name": "app_version",
+      "type": "string",
+      "comment": "App version string"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
+    },
+    {
+      "name": "event_ts",
+      "type": "timestamp",
+      "comment": "When the event happened on the device"
+    },
+    {
+      "name": "is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "error_ref",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
+    },
+    {
+      "name": "battery_pct",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event"
+    },
+    {
+      "name": "crash_cnt",
+      "type": "integer",
+      "comment": "Crashes recorded"
+    },
+    {
+      "name": "items_qty",
+      "type": "integer",
+      "comment": "Items in the event"
+    },
+    {
+      "name": "bounce_rate",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1)"
+    },
+    {
+      "name": "duration_secs",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds"
+    },
+    {
+      "name": "experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in"
+    }
+  ]
+}

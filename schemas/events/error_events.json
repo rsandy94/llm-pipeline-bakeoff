@@ -1,0 +1,218 @@
+{
+  "table": "error_events",
+  "domain": "events",
+  "description": "Synthetic events table: error events.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "error_event_id",
+      "type": "string",
+      "comment": "Unique identifier of the error event row"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web)"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "engagement_score",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100)"
+    },
+    {
+      "name": "bounce_rate",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1)"
+    },
+    {
+      "name": "utm_source_cd",
+      "type": "string",
+      "comment": "Campaign source code"
+    },
+    {
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD"
+    },
+    {
+      "name": "cart_value",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD"
+    },
+    {
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "peak_concurrent",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device"
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "comment": "Reference to the session the event belongs to"
+    },
+    {
+      "name": "load_ms",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms"
+    },
+    {
+      "name": "utm_medium_cd",
+      "type": "string",
+      "comment": "Campaign medium code"
+    },
+    {
+      "name": "battery_pct",
+      "type": "decimal",
+      "comment": "Battery percentage at the time of the event"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "click_cnt",
+      "type": "integer",
+      "comment": "Clicks recorded"
+    },
+    {
+      "name": "frames_dropped",
+      "type": "integer",
+      "comment": "Frames dropped while rendering"
+    },
+    {
+      "name": "screen_name",
+      "type": "string",
+      "comment": "Name of the screen shown"
+    },
+    {
+      "name": "first_seen_dt",
+      "type": "date",
+      "comment": "Date the user was first seen"
+    },
+    {
+      "name": "visitor_ref",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "total_events",
+      "type": "integer",
+      "comment": "Events seen in the session"
+    },
+    {
+      "name": "os_cd",
+      "type": "string",
+      "comment": "Operating system code"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Viewport size label"
+    },
+    {
+      "name": "is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session"
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "comment": "Type of event (click, view, submit)"
+    },
+    {
+      "name": "bytes_recv",
+      "type": "integer",
+      "comment": "Bytes received by the client"
+    },
+    {
+      "name": "crash_cnt",
+      "type": "integer",
+      "comment": "Crashes recorded"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "User engagement segment label"
+    },
+    {
+      "name": "session_start_ts",
+      "type": "timestamp",
+      "comment": "When the session started"
+    },
+    {
+      "name": "signup_dt",
+      "type": "date",
+      "comment": "Date the user signed up"
+    },
+    {
+      "name": "experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "scroll_depth_pct",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Pricing page tier label shown to the user"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "items_qty",
+      "type": "integer",
+      "comment": "Items in the event"
+    },
+    {
+      "name": "error_ref",
+      "type": "string",
+      "comment": "Populated when an error occurred; analysts count errors from it"
+    },
+    {
+      "name": "duration_secs",
+      "type": "decimal",
+      "comment": "Event or session duration in seconds"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
+    }
+  ]
+}

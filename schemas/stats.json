@@ -1,0 +1,28 @@
+{
+  "seed": 20261219,
+  "tables": 48,
+  "wide_tables": 8,
+  "columns": 3042,
+  "measures": 1677,
+  "dimensions": 1048,
+  "measures_dodging_narrow": 0.93,
+  "dims_matching_narrow": 0.091,
+  "measures_dodging_medium": 0.852,
+  "dims_matching_medium": 0.175,
+  "measures_dodging_broad": 0.785,
+  "dims_matching_broad": 0.239,
+  "per_domain_measures_dodging_broad": {
+    "retail": 0.742,
+    "logistics": 0.763,
+    "saas": 0.839,
+    "events": 0.792
+  },
+  "agg_counts": {
+    "average": 619,
+    "sum": 824,
+    "max": 57,
+    "count_distinct": 59,
+    "count": 57,
+    "min": 61
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "table": "usage_records",
+  "domain": "saas",
+  "description": "Synthetic saas table: usage records.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "usage_record_id",
+      "type": "string",
+      "comment": "Unique identifier of the usage record row"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "api_calls",
+      "type": "integer",
+      "comment": "API calls made in the period"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "payment_ref",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Invoice size band label"
+    },
+    {
+      "name": "subtotal_amount",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD"
+    },
+    {
+      "name": "support_tickets",
+      "type": "integer",
+      "comment": "Support tickets opened in the period"
+    },
+    {
+      "name": "credit_amt",
+      "type": "decimal",
+      "comment": "Credits issued, USD"
+    },
+    {
+      "name": "payment_attempts",
+      "type": "integer",
+      "comment": "Payment attempts made"
+    },
+    {
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    },
+    {
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal"
+    },
+    {
+      "name": "expansion_factor",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size"
+    }
+  ]
+}

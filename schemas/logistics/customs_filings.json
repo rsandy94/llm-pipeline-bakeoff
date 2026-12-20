@@ -1,0 +1,118 @@
+{
+  "table": "customs_filings",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: customs filings.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "customs_filing_id",
+      "type": "string",
+      "comment": "Unique identifier of the customs filing row"
+    },
+    {
+      "name": "hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "scan_ts",
+      "type": "timestamp",
+      "comment": "When the latest scan happened"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "customs_duty_amt",
+      "type": "decimal",
+      "comment": "Customs duty paid, USD"
+    },
+    {
+      "name": "delivery_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was delivered"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label"
+    },
+    {
+      "name": "driver_ref",
+      "type": "string",
+      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+    },
+    {
+      "name": "transit_days",
+      "type": "decimal",
+      "comment": "Days in transit"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "distance_km",
+      "type": "decimal",
+      "comment": "Distance travelled in km"
+    },
+    {
+      "name": "dwell_hrs",
+      "type": "decimal",
+      "comment": "Hours the shipment waited at a hub"
+    },
+    {
+      "name": "handoffs",
+      "type": "integer",
+      "comment": "Number of hub handoffs"
+    },
+    {
+      "name": "origin_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment started"
+    },
+    {
+      "name": "vehicle_id",
+      "type": "string",
+      "comment": "Reference to the vehicle used"
+    },
+    {
+      "name": "utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of hub capacity used"
+    },
+    {
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    }
+  ]
+}

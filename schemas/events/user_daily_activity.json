@@ -1,0 +1,118 @@
+{
+  "table": "user_daily_activity",
+  "domain": "events",
+  "description": "Synthetic events table: user daily activity.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "user_daily_activity_id",
+      "type": "string",
+      "comment": "Unique identifier of the user daily activity row"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Ingestion batch label, used only for grouping rows"
+    },
+    {
+      "name": "total_events",
+      "type": "integer",
+      "comment": "Events seen in the session"
+    },
+    {
+      "name": "received_ts",
+      "type": "timestamp",
+      "comment": "When the server received the event"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "page_views",
+      "type": "integer",
+      "comment": "Pages viewed"
+    },
+    {
+      "name": "retention_factor",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user"
+    },
+    {
+      "name": "is_new_user_flg",
+      "type": "boolean",
+      "comment": "True on the user's first session"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code that owns the feature"
+    },
+    {
+      "name": "bytes_recv",
+      "type": "integer",
+      "comment": "Bytes received by the client"
+    },
+    {
+      "name": "scroll_depth_pct",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled"
+    },
+    {
+      "name": "last_active_dt",
+      "type": "date",
+      "comment": "Most recent date the user was active"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who triggered the event"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "purchase_amount",
+      "type": "decimal",
+      "comment": "Purchase amount in the event, USD"
+    },
+    {
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
+    },
+    {
+      "name": "platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web)"
+    },
+    {
+      "name": "referrer_cd",
+      "type": "string",
+      "comment": "Referrer code"
+    }
+  ]
+}

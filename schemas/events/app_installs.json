@@ -1,0 +1,158 @@
+{
+  "table": "app_installs",
+  "domain": "events",
+  "description": "Synthetic events table: app installs.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "app_install_id",
+      "type": "string",
+      "comment": "Unique identifier of the app install row"
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "comment": "Type of event (click, view, submit)"
+    },
+    {
+      "name": "engagement_score",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100)"
+    },
+    {
+      "name": "visitor_ref",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "min_fps",
+      "type": "decimal",
+      "comment": "Lowest frames per second observed"
+    },
+    {
+      "name": "session_end_ts",
+      "type": "timestamp",
+      "comment": "When the session ended"
+    },
+    {
+      "name": "crash_cnt",
+      "type": "integer",
+      "comment": "Crashes recorded"
+    },
+    {
+      "name": "scroll_depth_pct",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled"
+    },
+    {
+      "name": "peak_concurrent",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "utm_source_cd",
+      "type": "string",
+      "comment": "Campaign source code"
+    },
+    {
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "dwell_secs",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen"
+    },
+    {
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD"
+    },
+    {
+      "name": "event_ts",
+      "type": "timestamp",
+      "comment": "When the event happened on the device"
+    },
+    {
+      "name": "experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Ingestion batch label, used only for grouping rows"
+    },
+    {
+      "name": "nps_score",
+      "type": "decimal",
+      "comment": "Net promoter score the user gave (0-10)"
+    },
+    {
+      "name": "page_views",
+      "type": "integer",
+      "comment": "Pages viewed"
+    },
+    {
+      "name": "frames_dropped",
+      "type": "integer",
+      "comment": "Frames dropped while rendering"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code that owns the feature"
+    },
+    {
+      "name": "experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "os_cd",
+      "type": "string",
+      "comment": "Operating system code"
+    },
+    {
+      "name": "total_events",
+      "type": "integer",
+      "comment": "Events seen in the session"
+    }
+  ]
+}

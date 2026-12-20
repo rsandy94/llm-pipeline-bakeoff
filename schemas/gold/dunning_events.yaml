@@ -1,0 +1,93 @@
+semantic_models:
+- name: dunning_events
+  description: 'Synthetic saas table: dunning events.'
+  model: ref('dunning_events')
+  defaults:
+    agg_time_dimension: renewed_dt
+  entities:
+  - name: dunning_event
+    type: primary
+    expr: dunning_event_id
+  - name: org
+    type: foreign
+    expr: org_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
+  - name: subscription
+    type: foreign
+    expr: subscription_id
+  dimensions:
+  - name: tax_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: dunning_stage
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: churn_reason_cd
+    type: categorical
+  - name: renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: trial_start_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: usage_units
+    description: Metered usage units consumed
+    agg: sum
+    expr: usage_units
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: seat_utilization_pct
+    description: Percentage of purchased seats in active use
+    agg: average
+    expr: seat_utilization_pct
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: storage_gb
+    description: Storage used in GB
+    agg: sum
+    expr: storage_gb
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay
+  - name: ltv
+    description: Predicted account lifetime value, USD
+    agg: average
+    expr: ltv

@@ -1,0 +1,146 @@
+semantic_models:
+- name: plan_changes
+  description: 'Synthetic saas table: plan changes.'
+  model: ref('plan_changes')
+  defaults:
+    agg_time_dimension: paid_ts
+  entities:
+  - name: plan_change
+    type: primary
+    expr: plan_change_id
+  - name: org
+    type: foreign
+    expr: org_id
+  - name: coupon
+    type: foreign
+    expr: coupon_id
+  - name: account
+    type: foreign
+    expr: account_id
+  - name: user
+    type: foreign
+    expr: user_id
+  dimensions:
+  - name: billing_cycle_cd
+    type: categorical
+  - name: tax_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: churn_reason_cd
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: industry_cd
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: paid_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: cancelled_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: billed_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
+    agg: average
+    expr: proration_factor
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct
+  - name: ltv
+    description: Predicted account lifetime value, USD
+    agg: average
+    expr: ltv
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: mrr_amt
+    description: Monthly recurring revenue, USD
+    agg: sum
+    expr: mrr_amt
+  - name: discount_pct
+    description: Discount percentage applied
+    agg: average
+    expr: discount_pct
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay
+  - name: refund_amt
+    description: Refunds issued, USD
+    agg: sum
+    expr: refund_amt
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: peak_seats
+    description: Highest number of seats active in the period
+    agg: max
+    expr: peak_seats
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
+    agg: average
+    expr: nrr_pct
+  - name: tax_amt
+    description: Tax on the invoice, USD
+    agg: sum
+    expr: tax_amt
+  - name: seat_utilization_pct
+    description: Percentage of purchased seats in active use
+    agg: average
+    expr: seat_utilization_pct
+  - name: usage_units
+    description: Metered usage units consumed
+    agg: sum
+    expr: usage_units
+  - name: payment_attempts
+    description: Payment attempts made
+    agg: sum
+    expr: payment_attempts
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt

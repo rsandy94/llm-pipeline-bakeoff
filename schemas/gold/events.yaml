@@ -1,0 +1,55 @@
+semantic_models:
+- name: events
+  description: 'Synthetic events table: events.'
+  model: ref('events')
+  defaults:
+    agg_time_dimension: session_end_ts
+  entities:
+  - name: event
+    type: primary
+    expr: event_id
+  - name: page
+    type: foreign
+    expr: page_id
+  dimensions:
+  - name: experiment_arm
+    type: categorical
+  - name: country_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: consent_cd
+    type: categorical
+  - name: session_end_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: min_fps
+    description: Lowest frames per second observed
+    agg: min
+    expr: min_fps
+  - name: error_ref
+    description: Populated when an error occurred; analysts count errors from it
+    agg: count
+    expr: error_ref
+  - name: avg_latency_ms
+    description: Mean network latency in ms
+    agg: average
+    expr: avg_latency_ms
+  - name: total_events
+    description: Events seen in the session
+    agg: sum
+    expr: total_events
+  - name: error_cnt
+    description: Errors recorded
+    agg: sum
+    expr: error_cnt
+  - name: visitor_ref
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it
+    agg: count_distinct
+    expr: visitor_ref
+  - name: frames_dropped
+    description: Frames dropped while rendering
+    agg: sum
+    expr: frames_dropped

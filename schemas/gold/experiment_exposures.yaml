@@ -1,0 +1,126 @@
+semantic_models:
+- name: experiment_exposures
+  description: 'Synthetic events table: experiment exposures.'
+  model: ref('experiment_exposures')
+  defaults:
+    agg_time_dimension: event_ts
+  entities:
+  - name: experiment_exposure
+    type: primary
+    expr: experiment_exposure_id
+  - name: experiment
+    type: foreign
+    expr: experiment_id
+  - name: device
+    type: foreign
+    expr: device_id
+  - name: feature
+    type: foreign
+    expr: feature_id
+  - name: session
+    type: foreign
+    expr: session_id
+  dimensions:
+  - name: consent_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: value_bucket
+    type: categorical
+  - name: utm_medium_cd
+    type: categorical
+  - name: screen_name
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: experiment_arm
+    type: categorical
+  - name: event_type
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: platform_cd
+    type: categorical
+  - name: is_new_user_flg
+    type: categorical
+  - name: event_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_seen_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: session_end_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: bounce_rate
+    description: Share of the user's recent sessions that bounced (0-1)
+    agg: average
+    expr: bounce_rate
+  - name: bytes_recv
+    description: Bytes received by the client
+    agg: sum
+    expr: bytes_recv
+  - name: total_events
+    description: Events seen in the session
+    agg: sum
+    expr: total_events
+  - name: duration_secs
+    description: Event or session duration in seconds
+    agg: average
+    expr: duration_secs
+  - name: scroll_depth_pct
+    description: Percentage of the page scrolled
+    agg: average
+    expr: scroll_depth_pct
+  - name: nps_score
+    description: Net promoter score the user gave (0-10)
+    agg: average
+    expr: nps_score
+  - name: error_cnt
+    description: Errors recorded
+    agg: sum
+    expr: error_cnt
+  - name: event_cnt
+    description: Events recorded in the row
+    agg: sum
+    expr: event_cnt
+  - name: frames_dropped
+    description: Frames dropped while rendering
+    agg: sum
+    expr: frames_dropped
+  - name: crash_cnt
+    description: Crashes recorded
+    agg: sum
+    expr: crash_cnt
+  - name: dwell_secs
+    description: Seconds the user stayed on the screen
+    agg: average
+    expr: dwell_secs
+  - name: revenue_usd
+    description: Revenue attributed to the event, USD
+    agg: sum
+    expr: revenue_usd
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent
+  - name: load_ms
+    description: Page or screen load time in ms
+    agg: average
+    expr: load_ms
+  - name: ttfb_ms
+    description: Time to first byte in ms
+    agg: average
+    expr: ttfb_ms
+  - name: engagement_score
+    description: Model-based engagement score (0-100)
+    agg: average
+    expr: engagement_score
+  - name: visitor_ref
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it
+    agg: count_distinct
+    expr: visitor_ref

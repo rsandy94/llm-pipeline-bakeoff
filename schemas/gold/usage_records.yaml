@@ -1,0 +1,68 @@
+semantic_models:
+- name: usage_records
+  description: 'Synthetic saas table: usage records.'
+  model: ref('usage_records')
+  defaults:
+    agg_time_dimension: renewed_dt
+  entities:
+  - name: usage_record
+    type: primary
+    expr: usage_record_id
+  - name: account
+    type: foreign
+    expr: account_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
+  dimensions:
+  - name: tax_cd
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: support_tickets
+    description: Support tickets opened in the period
+    agg: sum
+    expr: support_tickets
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: payment_attempts
+    description: Payment attempts made
+    agg: sum
+    expr: payment_attempts
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor

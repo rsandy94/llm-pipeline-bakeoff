@@ -1,0 +1,58 @@
+{
+  "table": "hub_daily_ops",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: hub daily ops.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "hub_daily_op_id",
+      "type": "string",
+      "comment": "Unique identifier of the hub daily op row"
+    },
+    {
+      "name": "shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Operating region code"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "total_weight_kg",
+      "type": "decimal",
+      "comment": "Gross weight in kg"
+    }
+  ]
+}

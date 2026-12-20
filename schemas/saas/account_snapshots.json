@@ -1,0 +1,158 @@
+{
+  "table": "account_snapshots",
+  "domain": "saas",
+  "description": "Synthetic saas table: account snapshots.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "account_snapshot_id",
+      "type": "string",
+      "comment": "Unique identifier of the account snapshot row"
+    },
+    {
+      "name": "payment_ref",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
+    },
+    {
+      "name": "api_calls",
+      "type": "integer",
+      "comment": "API calls made in the period"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "peak_seats",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "payment_attempts",
+      "type": "integer",
+      "comment": "Payment attempts made"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "comment": "Reference to the parent organisation"
+    },
+    {
+      "name": "currency_cd",
+      "type": "string",
+      "comment": "ISO currency code"
+    },
+    {
+      "name": "seat_qty",
+      "type": "integer",
+      "comment": "Seats billed"
+    },
+    {
+      "name": "payer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+    },
+    {
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive"
+    },
+    {
+      "name": "dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label"
+    },
+    {
+      "name": "min_commit_units",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract"
+    },
+    {
+      "name": "overage_cost",
+      "type": "decimal",
+      "comment": "Overage charge, USD"
+    },
+    {
+      "name": "billed_ts",
+      "type": "timestamp",
+      "comment": "When the invoice was issued"
+    },
+    {
+      "name": "refund_amt",
+      "type": "decimal",
+      "comment": "Refunds issued, USD"
+    },
+    {
+      "name": "coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any"
+    },
+    {
+      "name": "industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    }
+  ]
+}

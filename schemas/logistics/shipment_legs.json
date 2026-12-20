@@ -1,0 +1,188 @@
+{
+  "table": "shipment_legs",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: shipment legs.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "shipment_leg_id",
+      "type": "string",
+      "comment": "Unique identifier of the shipment leg row"
+    },
+    {
+      "name": "total_weight_kg",
+      "type": "decimal",
+      "comment": "Gross weight in kg"
+    },
+    {
+      "name": "utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of hub capacity used"
+    },
+    {
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    },
+    {
+      "name": "incoterm_cd",
+      "type": "string",
+      "comment": "Incoterm code of the contract"
+    },
+    {
+      "name": "freight_cost",
+      "type": "decimal",
+      "comment": "Freight charge billed, USD"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "carrier_id",
+      "type": "string",
+      "comment": "Reference to the carrier moving the shipment"
+    },
+    {
+      "name": "pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "customs_cleared_dt",
+      "type": "date",
+      "comment": "Date customs clearance completed"
+    },
+    {
+      "name": "distance_km",
+      "type": "decimal",
+      "comment": "Distance travelled in km"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
+    },
+    {
+      "name": "origin_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment started"
+    },
+    {
+      "name": "container_id",
+      "type": "string",
+      "comment": "Reference to the container carrying the load"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "temp_max_c",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "arrived_dt",
+      "type": "date",
+      "comment": "Date the shipment arrived at the destination hub"
+    },
+    {
+      "name": "scan_cnt",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "eta_ts",
+      "type": "timestamp",
+      "comment": "Estimated time of arrival"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Handling priority label"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label"
+    },
+    {
+      "name": "delay_mins",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "dwell_hrs",
+      "type": "decimal",
+      "comment": "Hours the shipment waited at a hub"
+    }
+  ]
+}

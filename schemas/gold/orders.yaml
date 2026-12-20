@@ -1,0 +1,68 @@
+semantic_models:
+- name: orders
+  description: 'Synthetic retail table: orders.'
+  model: ref('orders')
+  defaults:
+    agg_time_dimension: updated_ts
+  entities:
+  - name: order
+    type: primary
+    expr: order_id
+  - name: sales_rep
+    type: foreign
+    expr: sales_rep_id
+  - name: product
+    type: foreign
+    expr: product_id
+  dimensions:
+  - name: loyalty_tier
+    type: categorical
+  - name: country_cd
+    type: categorical
+  - name: zip_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: updated_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: margin_pct
+    description: Gross margin percentage on the order
+    agg: average
+    expr: margin_pct
+  - name: fulfil_hrs
+    description: Hours from payment to pick completion
+    agg: average
+    expr: fulfil_hrs
+  - name: tax_amt
+    description: Tax charged on the order, USD
+    agg: sum
+    expr: tax_amt
+  - name: item_qty
+    description: Units ordered
+    agg: sum
+    expr: item_qty
+  - name: gross_amount
+    description: Gross order value before discounts, USD
+    agg: sum
+    expr: gross_amount
+  - name: line_total
+    description: Extended line value, USD
+    agg: sum
+    expr: line_total
+  - name: packaging_wt_kg
+    description: Packaging weight in kg
+    agg: sum
+    expr: packaging_wt_kg
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value
+  - name: net_amt
+    description: Order value after discounts, USD
+    agg: sum
+    expr: net_amt

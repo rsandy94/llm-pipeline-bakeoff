@@ -1,0 +1,258 @@
+{
+  "table": "shipments",
+  "domain": "logistics",
+  "description": "Synthetic logistics table: shipments.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "shipment_id",
+      "type": "string",
+      "comment": "Unique identifier of the shipment row"
+    },
+    {
+      "name": "avg_speed_kmh",
+      "type": "decimal",
+      "comment": "Mean speed over the leg in km/h"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "transit_days",
+      "type": "decimal",
+      "comment": "Days in transit"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "base_rate_amount",
+      "type": "decimal",
+      "comment": "Base rate charged, USD"
+    },
+    {
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
+    },
+    {
+      "name": "arrived_dt",
+      "type": "date",
+      "comment": "Date the shipment arrived at the destination hub"
+    },
+    {
+      "name": "temp_max_c",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "delay_mins",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "vehicle_id",
+      "type": "string",
+      "comment": "Reference to the vehicle used"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
+    },
+    {
+      "name": "fuel_surcharge_amt",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD"
+    },
+    {
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
+    },
+    {
+      "name": "route_id",
+      "type": "string",
+      "comment": "Reference to the planned route"
+    },
+    {
+      "name": "distance_km",
+      "type": "decimal",
+      "comment": "Distance travelled in km"
+    },
+    {
+      "name": "origin_country_cd",
+      "type": "string",
+      "comment": "Origin country code"
+    },
+    {
+      "name": "scan_cnt",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "total_weight_kg",
+      "type": "decimal",
+      "comment": "Gross weight in kg"
+    },
+    {
+      "name": "departed_dt",
+      "type": "date",
+      "comment": "Date the shipment departed the origin hub"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Operating region code"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Handling priority label"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "origin_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment started"
+    },
+    {
+      "name": "handoffs",
+      "type": "integer",
+      "comment": "Number of hub handoffs"
+    },
+    {
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    },
+    {
+      "name": "temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "freight_cost",
+      "type": "decimal",
+      "comment": "Freight charge billed, USD"
+    },
+    {
+      "name": "dwell_hrs",
+      "type": "decimal",
+      "comment": "Hours the shipment waited at a hub"
+    },
+    {
+      "name": "declared_value",
+      "type": "decimal",
+      "comment": "Customs declared value of the goods, USD"
+    },
+    {
+      "name": "delivery_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was delivered"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code"
+    },
+    {
+      "name": "shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "exception_cd",
+      "type": "string",
+      "comment": "Exception code recorded on the leg, if any"
+    },
+    {
+      "name": "hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material"
+    },
+    {
+      "name": "driver_ref",
+      "type": "string",
+      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+    },
+    {
+      "name": "pickup_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was picked up"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "claim_ref",
+      "type": "string",
+      "comment": "Populated when a claim was filed; analysts count claims from it"
+    }
+  ]
+}

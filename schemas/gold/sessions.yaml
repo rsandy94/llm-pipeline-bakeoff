@@ -1,0 +1,93 @@
+semantic_models:
+- name: sessions
+  description: 'Synthetic events table: sessions.'
+  model: ref('sessions')
+  defaults:
+    agg_time_dimension: received_ts
+  entities:
+  - name: session
+    type: primary
+    expr: session_id
+  - name: page
+    type: foreign
+    expr: page_id
+  - name: experiment
+    type: foreign
+    expr: experiment_id
+  - name: account
+    type: foreign
+    expr: account_id
+  dimensions:
+  - name: value_bucket
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: referrer_cd
+    type: categorical
+  - name: browser_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: event_type
+    type: categorical
+  - name: platform_cd
+    type: categorical
+  - name: os_cd
+    type: categorical
+  - name: received_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_seen_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: bytes_recv
+    description: Bytes received by the client
+    agg: sum
+    expr: bytes_recv
+  - name: total_events
+    description: Events seen in the session
+    agg: sum
+    expr: total_events
+  - name: frames_dropped
+    description: Frames dropped while rendering
+    agg: sum
+    expr: frames_dropped
+  - name: page_views
+    description: Pages viewed
+    agg: sum
+    expr: page_views
+  - name: crash_cnt
+    description: Crashes recorded
+    agg: sum
+    expr: crash_cnt
+  - name: cart_value
+    description: Value of the cart at the time of the event, USD
+    agg: sum
+    expr: cart_value
+  - name: scroll_depth_pct
+    description: Percentage of the page scrolled
+    agg: average
+    expr: scroll_depth_pct
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent
+  - name: load_ms
+    description: Page or screen load time in ms
+    agg: average
+    expr: load_ms
+  - name: retention_factor
+    description: Modelled retention multiplier for the user
+    agg: average
+    expr: retention_factor
+  - name: ttfb_ms
+    description: Time to first byte in ms
+    agg: average
+    expr: ttfb_ms
+  - name: duration_secs
+    description: Event or session duration in seconds
+    agg: average
+    expr: duration_secs

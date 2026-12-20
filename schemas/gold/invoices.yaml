@@ -1,0 +1,55 @@
+semantic_models:
+- name: invoices
+  description: 'Synthetic saas table: invoices.'
+  model: ref('invoices')
+  defaults:
+    agg_time_dimension: trial_start_dt
+  entities:
+  - name: invoice
+    type: primary
+    expr: invoice_id
+  - name: coupon
+    type: foreign
+    expr: coupon_id
+  dimensions:
+  - name: signup_channel_cd
+    type: categorical
+  - name: size
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: trial_start_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
+    agg: average
+    expr: nrr_pct
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
+    agg: average
+    expr: proration_factor
+  - name: seat_utilization_pct
+    description: Percentage of purchased seats in active use
+    agg: average
+    expr: seat_utilization_pct
+  - name: storage_gb
+    description: Storage used in GB
+    agg: sum
+    expr: storage_gb
+  - name: peak_seats
+    description: Highest number of seats active in the period
+    agg: max
+    expr: peak_seats

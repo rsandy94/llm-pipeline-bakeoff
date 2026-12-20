@@ -1,0 +1,55 @@
+semantic_models:
+- name: tracking_events
+  description: 'Synthetic logistics table: tracking events.'
+  model: ref('tracking_events')
+  defaults:
+    agg_time_dimension: eta_ts
+  entities:
+  - name: tracking_event
+    type: primary
+    expr: tracking_event_id
+  - name: driver
+    type: foreign
+    expr: driver_id
+  dimensions:
+  - name: amount_band
+    type: categorical
+  - name: equip_size
+    type: categorical
+  - name: mode_cd
+    type: categorical
+  - name: service_level_cd
+    type: categorical
+  - name: eta_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs
+  - name: declared_value
+    description: Customs declared value of the goods, USD
+    agg: sum
+    expr: declared_value
+  - name: fuel_surcharge_amt
+    description: Fuel surcharge billed, USD
+    agg: sum
+    expr: fuel_surcharge_amt
+  - name: on_time_rate
+    description: Share of the lane's shipments delivered on time (0-1)
+    agg: average
+    expr: on_time_rate
+  - name: co2_kg
+    description: Estimated CO2 emissions in kg
+    agg: sum
+    expr: co2_kg
+  - name: temp_min_c
+    description: Lowest temperature recorded in transit, Celsius
+    agg: min
+    expr: temp_min_c
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor

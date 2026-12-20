@@ -1,0 +1,118 @@
+{
+  "table": "order_lines",
+  "domain": "retail",
+  "description": "Synthetic retail table: order lines.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "order_line_id",
+      "type": "string",
+      "comment": "Unique identifier of the order line row"
+    },
+    {
+      "name": "packaging_wt_kg",
+      "type": "decimal",
+      "comment": "Packaging weight in kg"
+    },
+    {
+      "name": "zip_cd",
+      "type": "string",
+      "comment": "Destination postal code"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Order size band label (S, M, L, XL)"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the marketing campaign that drove the visit"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
+      "name": "order_revenue",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD"
+    },
+    {
+      "name": "margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the order"
+    },
+    {
+      "name": "order_ts",
+      "type": "timestamp",
+      "comment": "When the order was placed"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Bucketed order value label"
+    },
+    {
+      "name": "return_rate",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1)"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "comment": "Product colour name"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Import batch label, used only for grouping rows"
+    },
+    {
+      "name": "item_qty",
+      "type": "integer",
+      "comment": "Units ordered"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "discount_factor",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount)"
+    },
+    {
+      "name": "promo_id",
+      "type": "string",
+      "comment": "Reference to the promotion applied, if any"
+    },
+    {
+      "name": "net_amt",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD"
+    },
+    {
+      "name": "device_type",
+      "type": "string",
+      "comment": "Device used to place the order"
+    },
+    {
+      "name": "shipping_cost",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD"
+    },
+    {
+      "name": "handling_mins",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse"
+    }
+  ]
+}

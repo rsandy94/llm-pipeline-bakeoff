@@ -1,0 +1,218 @@
+{
+  "table": "plan_changes",
+  "domain": "saas",
+  "description": "Synthetic saas table: plan changes.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "plan_change_id",
+      "type": "string",
+      "comment": "Unique identifier of the plan change row"
+    },
+    {
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
+    },
+    {
+      "name": "expansion_factor",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size"
+    },
+    {
+      "name": "proration_factor",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1)"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Billing region code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "comment": "Reference to the parent organisation"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD"
+    },
+    {
+      "name": "overage_cost",
+      "type": "decimal",
+      "comment": "Overage charge, USD"
+    },
+    {
+      "name": "mrr_amt",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD"
+    },
+    {
+      "name": "discount_pct",
+      "type": "decimal",
+      "comment": "Discount percentage applied"
+    },
+    {
+      "name": "invoice_total",
+      "type": "decimal",
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any"
+    },
+    {
+      "name": "cancelled_dt",
+      "type": "date",
+      "comment": "Date the subscription was cancelled"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation"
+    },
+    {
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows"
+    },
+    {
+      "name": "refund_amt",
+      "type": "decimal",
+      "comment": "Refunds issued, USD"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "seat_qty",
+      "type": "integer",
+      "comment": "Seats billed"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code"
+    },
+    {
+      "name": "industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account"
+    },
+    {
+      "name": "peak_seats",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "billed_ts",
+      "type": "timestamp",
+      "comment": "When the invoice was issued"
+    },
+    {
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "seat_utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of purchased seats in active use"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "usage_units",
+      "type": "decimal",
+      "comment": "Metered usage units consumed"
+    },
+    {
+      "name": "payment_attempts",
+      "type": "integer",
+      "comment": "Payment attempts made"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record"
+    },
+    {
+      "name": "credit_amt",
+      "type": "decimal",
+      "comment": "Credits issued, USD"
+    }
+  ]
+}

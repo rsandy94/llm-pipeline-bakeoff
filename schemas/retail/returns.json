@@ -1,0 +1,58 @@
+{
+  "table": "returns",
+  "domain": "retail",
+  "description": "Synthetic retail table: returns.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "return_id",
+      "type": "string",
+      "comment": "Unique identifier of the return row"
+    },
+    {
+      "name": "peak_basket_size",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session"
+    },
+    {
+      "name": "delivered_dt",
+      "type": "date",
+      "comment": "Date the order was delivered"
+    },
+    {
+      "name": "items_cnt",
+      "type": "integer",
+      "comment": "Number of line items in the order"
+    },
+    {
+      "name": "packaging_wt_kg",
+      "type": "decimal",
+      "comment": "Packaging weight in kg"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to"
+    },
+    {
+      "name": "basket_id",
+      "type": "string",
+      "comment": "Reference to the shopping basket the row came from"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Customer spend segment label"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
+      "name": "discount_factor",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount)"
+    }
+  ]
+}

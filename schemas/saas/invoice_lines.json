@@ -1,0 +1,58 @@
+{
+  "table": "invoice_lines",
+  "domain": "saas",
+  "description": "Synthetic saas table: invoice lines.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "invoice_line_id",
+      "type": "string",
+      "comment": "Unique identifier of the invoice line row"
+    },
+    {
+      "name": "credit_amt",
+      "type": "decimal",
+      "comment": "Credits issued, USD"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
+    },
+    {
+      "name": "cancelled_dt",
+      "type": "date",
+      "comment": "Date the subscription was cancelled"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    }
+  ]
+}

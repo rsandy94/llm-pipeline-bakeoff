@@ -1,0 +1,188 @@
+{
+  "table": "seat_daily",
+  "domain": "saas",
+  "description": "Synthetic saas table: seat daily.",
+  "wide": false,
+  "columns": [
+    {
+      "name": "seat_daily_id",
+      "type": "string",
+      "comment": "Unique identifier of the seat daily row"
+    },
+    {
+      "name": "invoice_total",
+      "type": "decimal",
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "expansion_factor",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "comment": "Reference to the parent organisation"
+    },
+    {
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "payer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+    },
+    {
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any"
+    },
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "payment_attempts",
+      "type": "integer",
+      "comment": "Payment attempts made"
+    },
+    {
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
+    },
+    {
+      "name": "mrr_amt",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "subtotal_amount",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD"
+    },
+    {
+      "name": "credit_amt",
+      "type": "decimal",
+      "comment": "Credits issued, USD"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "overage_cost",
+      "type": "decimal",
+      "comment": "Overage charge, USD"
+    },
+    {
+      "name": "paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received"
+    },
+    {
+      "name": "churn_rate",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1)"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD"
+    },
+    {
+      "name": "renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal"
+    }
+  ]
+}

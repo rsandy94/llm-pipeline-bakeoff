@@ -1,0 +1,173 @@
+semantic_models:
+- name: store_daily_sales
+  description: 'Synthetic retail table: store daily sales.'
+  model: ref('store_daily_sales')
+  defaults:
+    agg_time_dimension: payment_ts
+  entities:
+  - name: store_daily_sale
+    type: primary
+    expr: store_daily_sale_id
+  - name: sales_rep
+    type: foreign
+    expr: sales_rep_id
+  - name: product
+    type: foreign
+    expr: product_id
+  - name: basket
+    type: foreign
+    expr: basket_id
+  - name: warehouse
+    type: foreign
+    expr: warehouse_id
+  - name: store
+    type: foreign
+    expr: store_id
+  dimensions:
+  - name: size
+    type: categorical
+  - name: channel_cd
+    type: categorical
+  - name: ship_method_cd
+    type: categorical
+  - name: value_bucket
+    type: categorical
+  - name: coupon_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: loyalty_tier
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: color
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: device_type
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: payment_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: ship_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: created_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: return_dt
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value
+  - name: unit_price
+    description: List price per unit at order time, USD
+    agg: average
+    expr: unit_price
+  - name: order_revenue
+    description: Recognised revenue for the order, USD
+    agg: sum
+    expr: order_revenue
+  - name: items_cnt
+    description: Number of line items in the order
+    agg: sum
+    expr: items_cnt
+  - name: earliest_promise_days
+    description: Fastest delivery promise offered, in days
+    agg: min
+    expr: earliest_promise_days
+  - name: return_rate
+    description: Share of the customer's past orders that were returned (0-1)
+    agg: average
+    expr: return_rate
+  - name: aov
+    description: Customer's average order value to date, USD
+    agg: average
+    expr: aov
+  - name: margin_pct
+    description: Gross margin percentage on the order
+    agg: average
+    expr: margin_pct
+  - name: shipping_cost
+    description: Shipping charge billed to the customer, USD
+    agg: sum
+    expr: shipping_cost
+  - name: loyalty_pts
+    description: Loyalty points earned on the order
+    agg: sum
+    expr: loyalty_pts
+  - name: handling_mins
+    description: Minutes spent handling the order in the warehouse
+    agg: average
+    expr: handling_mins
+  - name: cart_abandon_pct
+    description: Percentage of the customer's carts abandoned in the last 90 days
+    agg: average
+    expr: cart_abandon_pct
+  - name: discount_factor
+    description: Multiplier applied to list price (1.0 means no discount)
+    agg: average
+    expr: discount_factor
+  - name: satisfaction
+    description: Customer satisfaction rating (1-5) given for the order
+    agg: average
+    expr: satisfaction
+  - name: line_total
+    description: Extended line value, USD
+    agg: sum
+    expr: line_total
+  - name: fulfil_hrs
+    description: Hours from payment to pick completion
+    agg: average
+    expr: fulfil_hrs
+  - name: tax_amt
+    description: Tax charged on the order, USD
+    agg: sum
+    expr: tax_amt
+  - name: units_shipped
+    description: Units actually shipped
+    agg: sum
+    expr: units_shipped
+  - name: buyer_ref
+    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
+    agg: count_distinct
+    expr: buyer_ref
+  - name: net_amt
+    description: Order value after discounts, USD
+    agg: sum
+    expr: net_amt
+  - name: ltv
+    description: Predicted customer lifetime value at order time, USD
+    agg: average
+    expr: ltv
+  - name: peak_basket_size
+    description: Largest basket size seen in the session
+    agg: max
+    expr: peak_basket_size
+  - name: returned_ref
+    description: Populated only when the order was returned; analysts count returns from it
+    agg: count
+    expr: returned_ref
+  - name: discount_amt
+    description: Discount applied to the order, USD
+    agg: sum
+    expr: discount_amt
+  - name: packaging_wt_kg
+    description: Packaging weight in kg
+    agg: sum
+    expr: packaging_wt_kg

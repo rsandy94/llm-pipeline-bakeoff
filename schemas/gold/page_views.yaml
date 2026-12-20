@@ -1,0 +1,68 @@
+semantic_models:
+- name: page_views
+  description: 'Synthetic events table: page views.'
+  model: ref('page_views')
+  defaults:
+    agg_time_dimension: event_ts
+  entities:
+  - name: page_view
+    type: primary
+    expr: page_view_id
+  - name: campaign
+    type: foreign
+    expr: campaign_id
+  - name: experiment
+    type: foreign
+    expr: experiment_id
+  dimensions:
+  - name: amount_band
+    type: categorical
+  - name: app_version
+    type: categorical
+  - name: browser_cd
+    type: categorical
+  - name: is_new_user_flg
+    type: categorical
+  - name: value_bucket
+    type: categorical
+  - name: event_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: ttfb_ms
+    description: Time to first byte in ms
+    agg: average
+    expr: ttfb_ms
+  - name: error_ref
+    description: Populated when an error occurred; analysts count errors from it
+    agg: count
+    expr: error_ref
+  - name: min_fps
+    description: Lowest frames per second observed
+    agg: min
+    expr: min_fps
+  - name: event_cnt
+    description: Events recorded in the row
+    agg: sum
+    expr: event_cnt
+  - name: battery_pct
+    description: Battery percentage at the time of the event
+    agg: average
+    expr: battery_pct
+  - name: crash_cnt
+    description: Crashes recorded
+    agg: sum
+    expr: crash_cnt
+  - name: items_qty
+    description: Items in the event
+    agg: sum
+    expr: items_qty
+  - name: bounce_rate
+    description: Share of the user's recent sessions that bounced (0-1)
+    agg: average
+    expr: bounce_rate
+  - name: duration_secs
+    description: Event or session duration in seconds
+    agg: average
+    expr: duration_secs

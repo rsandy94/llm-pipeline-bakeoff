@@ -1,0 +1,858 @@
+{
+  "table": "retail_product_features",
+  "domain": "retail",
+  "description": "Synthetic retail feature table, one row per entity.",
+  "wide": true,
+  "columns": [
+    {
+      "name": "product_id",
+      "type": "string",
+      "comment": "Entity key; one row per product"
+    },
+    {
+      "name": "prev_is_gift_flg",
+      "type": "boolean",
+      "comment": "True when the order is marked as a gift (previous)"
+    },
+    {
+      "name": "handling_mins_30d",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse (trailing 30 days)"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "comment": "Product colour name"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD"
+    },
+    {
+      "name": "parent_store_id",
+      "type": "string",
+      "comment": "Reference to the store that handled the sale (parent)"
+    },
+    {
+      "name": "return_rate",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1)"
+    },
+    {
+      "name": "channel_cd",
+      "type": "string",
+      "comment": "Sales channel code (web, app, store)"
+    },
+    {
+      "name": "margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the order"
+    },
+    {
+      "name": "gross_amount_7d",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express) (previous)"
+    },
+    {
+      "name": "campaign_id",
+      "type": "string",
+      "comment": "Reference to the marketing campaign that drove the visit"
+    },
+    {
+      "name": "coupon_cd",
+      "type": "string",
+      "comment": "Coupon code entered at checkout"
+    },
+    {
+      "name": "fulfil_hrs",
+      "type": "decimal",
+      "comment": "Hours from payment to pick completion"
+    },
+    {
+      "name": "peak_basket_size_30d",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session (trailing 30 days)"
+    },
+    {
+      "name": "prev_channel_cd",
+      "type": "string",
+      "comment": "Sales channel code (web, app, store) (previous)"
+    },
+    {
+      "name": "parent_campaign_id",
+      "type": "string",
+      "comment": "Reference to the marketing campaign that drove the visit (parent)"
+    },
+    {
+      "name": "gross_amount_30d",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD (trailing 30 days)"
+    },
+    {
+      "name": "is_gift_flg",
+      "type": "boolean",
+      "comment": "True when the order is marked as a gift"
+    },
+    {
+      "name": "loyalty_pts",
+      "type": "integer",
+      "comment": "Loyalty points earned on the order"
+    },
+    {
+      "name": "prev_status_cd",
+      "type": "string",
+      "comment": "Order lifecycle status code (previous)"
+    },
+    {
+      "name": "avg_item_value_90d",
+      "type": "decimal",
+      "comment": "Mean value of the items in the order, USD (trailing 90 days)"
+    },
+    {
+      "name": "aov_30d",
+      "type": "decimal",
+      "comment": "Customer's average order value to date, USD (trailing 30 days)"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "satisfaction_7d",
+      "type": "decimal",
+      "comment": "Customer satisfaction rating (1-5) given for the order (trailing 7 days)"
+    },
+    {
+      "name": "item_qty_30d",
+      "type": "integer",
+      "comment": "Units ordered (trailing 30 days)"
+    },
+    {
+      "name": "first_cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to (first recorded)"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD"
+    },
+    {
+      "name": "handling_mins",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Pricing tier label applied to the item (standard, premium, clearance)"
+    },
+    {
+      "name": "first_price_tier",
+      "type": "string",
+      "comment": "Pricing tier label applied to the item (standard, premium, clearance) (first recorded)"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Import batch label, used only for grouping rows"
+    },
+    {
+      "name": "earliest_promise_days_30d",
+      "type": "integer",
+      "comment": "Fastest delivery promise offered, in days (trailing 30 days)"
+    },
+    {
+      "name": "parent_promo_id",
+      "type": "string",
+      "comment": "Reference to the promotion applied, if any (parent)"
+    },
+    {
+      "name": "earliest_promise_days_90d",
+      "type": "integer",
+      "comment": "Fastest delivery promise offered, in days (trailing 90 days)"
+    },
+    {
+      "name": "line_total_7d",
+      "type": "decimal",
+      "comment": "Extended line value, USD (trailing 7 days)"
+    },
+    {
+      "name": "discount_amt_30d",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD (trailing 30 days)"
+    },
+    {
+      "name": "items_cnt_30d",
+      "type": "integer",
+      "comment": "Number of line items in the order (trailing 30 days)"
+    },
+    {
+      "name": "store_id",
+      "type": "string",
+      "comment": "Reference to the store that handled the sale"
+    },
+    {
+      "name": "loyalty_pts_7d",
+      "type": "integer",
+      "comment": "Loyalty points earned on the order (trailing 7 days)"
+    },
+    {
+      "name": "fulfil_hrs_30d",
+      "type": "decimal",
+      "comment": "Hours from payment to pick completion (trailing 30 days)"
+    },
+    {
+      "name": "item_qty_90d",
+      "type": "integer",
+      "comment": "Units ordered (trailing 90 days)"
+    },
+    {
+      "name": "prev_currency_cd",
+      "type": "string",
+      "comment": "ISO currency code of the order (previous)"
+    },
+    {
+      "name": "cart_abandon_pct",
+      "type": "decimal",
+      "comment": "Percentage of the customer's carts abandoned in the last 90 days"
+    },
+    {
+      "name": "units_shipped_30d",
+      "type": "integer",
+      "comment": "Units actually shipped (trailing 30 days)"
+    },
+    {
+      "name": "delivered_dt",
+      "type": "date",
+      "comment": "Date the order was delivered"
+    },
+    {
+      "name": "promo_id",
+      "type": "string",
+      "comment": "Reference to the promotion applied, if any"
+    },
+    {
+      "name": "currency_cd",
+      "type": "string",
+      "comment": "ISO currency code of the order"
+    },
+    {
+      "name": "aov",
+      "type": "decimal",
+      "comment": "Customer's average order value to date, USD"
+    },
+    {
+      "name": "order_revenue_30d",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD (trailing 30 days)"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "comment": "Reference to the customer who placed the order"
+    },
+    {
+      "name": "zip_cd",
+      "type": "string",
+      "comment": "Destination postal code"
+    },
+    {
+      "name": "line_total_30d",
+      "type": "decimal",
+      "comment": "Extended line value, USD (trailing 30 days)"
+    },
+    {
+      "name": "buyer_ref_7d",
+      "type": "string",
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 7 days)"
+    },
+    {
+      "name": "ship_dt",
+      "type": "date",
+      "comment": "Date the order left the warehouse"
+    },
+    {
+      "name": "net_amt_30d",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD (trailing 30 days)"
+    },
+    {
+      "name": "buyer_ref_30d",
+      "type": "string",
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 30 days)"
+    },
+    {
+      "name": "buyer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it"
+    },
+    {
+      "name": "return_rate_7d",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "packaging_wt_kg",
+      "type": "decimal",
+      "comment": "Packaging weight in kg"
+    },
+    {
+      "name": "avg_item_value_7d",
+      "type": "decimal",
+      "comment": "Mean value of the items in the order, USD (trailing 7 days)"
+    },
+    {
+      "name": "gross_amount_90d",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD (trailing 90 days)"
+    },
+    {
+      "name": "peak_basket_size_7d",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session (trailing 7 days)"
+    },
+    {
+      "name": "parent_basket_id",
+      "type": "string",
+      "comment": "Reference to the shopping basket the row came from (parent)"
+    },
+    {
+      "name": "line_total",
+      "type": "decimal",
+      "comment": "Extended line value, USD"
+    },
+    {
+      "name": "unit_price_90d",
+      "type": "decimal",
+      "comment": "List price per unit at order time, USD (trailing 90 days)"
+    },
+    {
+      "name": "shipping_cost_30d",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD (trailing 30 days)"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "return_rate_90d",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1) (trailing 90 days)"
+    },
+    {
+      "name": "prev_total_segment",
+      "type": "string",
+      "comment": "Customer spend segment label (previous)"
+    },
+    {
+      "name": "loyalty_pts_30d",
+      "type": "integer",
+      "comment": "Loyalty points earned on the order (trailing 30 days)"
+    },
+    {
+      "name": "prev_loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order (previous)"
+    },
+    {
+      "name": "discount_amt_90d",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD (trailing 90 days)"
+    },
+    {
+      "name": "prev_size",
+      "type": "string",
+      "comment": "Product size label (previous)"
+    },
+    {
+      "name": "device_type",
+      "type": "string",
+      "comment": "Device used to place the order"
+    },
+    {
+      "name": "gross_amount",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD"
+    },
+    {
+      "name": "satisfaction",
+      "type": "decimal",
+      "comment": "Customer satisfaction rating (1-5) given for the order"
+    },
+    {
+      "name": "returned_ref",
+      "type": "string",
+      "comment": "Populated only when the order was returned; analysts count returns from it"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
+      "name": "discount_amt_7d",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD (trailing 7 days)"
+    },
+    {
+      "name": "item_qty_7d",
+      "type": "integer",
+      "comment": "Units ordered (trailing 7 days)"
+    },
+    {
+      "name": "prev_price_tier",
+      "type": "string",
+      "comment": "Pricing tier label applied to the item (standard, premium, clearance) (previous)"
+    },
+    {
+      "name": "prev_zip_cd",
+      "type": "string",
+      "comment": "Destination postal code (previous)"
+    },
+    {
+      "name": "parent_customer_id",
+      "type": "string",
+      "comment": "Reference to the customer who placed the order (parent)"
+    },
+    {
+      "name": "discount_factor_7d",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount) (trailing 7 days)"
+    },
+    {
+      "name": "earliest_promise_days_7d",
+      "type": "integer",
+      "comment": "Fastest delivery promise offered, in days (trailing 7 days)"
+    },
+    {
+      "name": "cart_abandon_pct_7d",
+      "type": "decimal",
+      "comment": "Percentage of the customer's carts abandoned in the last 90 days (trailing 7 days)"
+    },
+    {
+      "name": "ltv_90d",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD (trailing 90 days)"
+    },
+    {
+      "name": "prev_value_bucket",
+      "type": "string",
+      "comment": "Bucketed order value label (previous)"
+    },
+    {
+      "name": "return_rate_30d",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1) (trailing 30 days)"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Customer spend segment label"
+    },
+    {
+      "name": "prev_coupon_cd",
+      "type": "string",
+      "comment": "Coupon code entered at checkout (previous)"
+    },
+    {
+      "name": "tax_amt_30d",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD (trailing 30 days)"
+    },
+    {
+      "name": "basket_id",
+      "type": "string",
+      "comment": "Reference to the shopping basket the row came from"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to"
+    },
+    {
+      "name": "item_qty",
+      "type": "integer",
+      "comment": "Units ordered"
+    },
+    {
+      "name": "fulfil_hrs_7d",
+      "type": "decimal",
+      "comment": "Hours from payment to pick completion (trailing 7 days)"
+    },
+    {
+      "name": "ship_method_cd",
+      "type": "string",
+      "comment": "Shipping method code"
+    },
+    {
+      "name": "shipping_cost",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD"
+    },
+    {
+      "name": "earliest_promise_days",
+      "type": "integer",
+      "comment": "Fastest delivery promise offered, in days"
+    },
+    {
+      "name": "peak_basket_size",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session"
+    },
+    {
+      "name": "tax_amt_7d",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD (trailing 7 days)"
+    },
+    {
+      "name": "items_cnt_90d",
+      "type": "integer",
+      "comment": "Number of line items in the order (trailing 90 days)"
+    },
+    {
+      "name": "first_created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created (first)"
+    },
+    {
+      "name": "net_amt_90d",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD (trailing 90 days)"
+    },
+    {
+      "name": "peak_basket_size_90d",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session (trailing 90 days)"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD"
+    },
+    {
+      "name": "prev_cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to (previous)"
+    },
+    {
+      "name": "prev_batch_num",
+      "type": "string",
+      "comment": "Import batch label, used only for grouping rows (previous)"
+    },
+    {
+      "name": "loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order"
+    },
+    {
+      "name": "order_ts",
+      "type": "timestamp",
+      "comment": "When the order was placed"
+    },
+    {
+      "name": "discount_factor_90d",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount) (trailing 90 days)"
+    },
+    {
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the sales associate"
+    },
+    {
+      "name": "first_return_dt",
+      "type": "date",
+      "comment": "Date a return was received (first)"
+    },
+    {
+      "name": "unit_price_30d",
+      "type": "decimal",
+      "comment": "List price per unit at order time, USD (trailing 30 days)"
+    },
+    {
+      "name": "aov_7d",
+      "type": "decimal",
+      "comment": "Customer's average order value to date, USD (trailing 7 days)"
+    },
+    {
+      "name": "parent_warehouse_id",
+      "type": "string",
+      "comment": "Reference to the warehouse that fulfilled the order (parent)"
+    },
+    {
+      "name": "shipping_cost_7d",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD (trailing 7 days)"
+    },
+    {
+      "name": "satisfaction_90d",
+      "type": "decimal",
+      "comment": "Customer satisfaction rating (1-5) given for the order (trailing 90 days)"
+    },
+    {
+      "name": "satisfaction_30d",
+      "type": "decimal",
+      "comment": "Customer satisfaction rating (1-5) given for the order (trailing 30 days)"
+    },
+    {
+      "name": "items_cnt_7d",
+      "type": "integer",
+      "comment": "Number of line items in the order (trailing 7 days)"
+    },
+    {
+      "name": "prev_device_type",
+      "type": "string",
+      "comment": "Device used to place the order (previous)"
+    },
+    {
+      "name": "discount_factor_30d",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount) (trailing 30 days)"
+    },
+    {
+      "name": "unit_price_7d",
+      "type": "decimal",
+      "comment": "List price per unit at order time, USD (trailing 7 days)"
+    },
+    {
+      "name": "avg_item_value",
+      "type": "decimal",
+      "comment": "Mean value of the items in the order, USD"
+    },
+    {
+      "name": "net_amt_7d",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD (trailing 7 days)"
+    },
+    {
+      "name": "buyer_ref_90d",
+      "type": "string",
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 90 days)"
+    },
+    {
+      "name": "prev_payment_method_cd",
+      "type": "string",
+      "comment": "Code of the payment method used (previous)"
+    },
+    {
+      "name": "avg_item_value_30d",
+      "type": "decimal",
+      "comment": "Mean value of the items in the order, USD (trailing 30 days)"
+    },
+    {
+      "name": "packaging_wt_kg_7d",
+      "type": "decimal",
+      "comment": "Packaging weight in kg (trailing 7 days)"
+    },
+    {
+      "name": "prev_amount_band",
+      "type": "string",
+      "comment": "Order size band label (S, M, L, XL) (previous)"
+    },
+    {
+      "name": "line_total_90d",
+      "type": "decimal",
+      "comment": "Extended line value, USD (trailing 90 days)"
+    },
+    {
+      "name": "cancelled_ts",
+      "type": "timestamp",
+      "comment": "When the order was cancelled"
+    },
+    {
+      "name": "units_shipped",
+      "type": "integer",
+      "comment": "Units actually shipped"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Order size band label (S, M, L, XL)"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "comment": "List price per unit at order time, USD"
+    },
+    {
+      "name": "handling_mins_90d",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse (trailing 90 days)"
+    },
+    {
+      "name": "aov_90d",
+      "type": "decimal",
+      "comment": "Customer's average order value to date, USD (trailing 90 days)"
+    },
+    {
+      "name": "first_total_segment",
+      "type": "string",
+      "comment": "Customer spend segment label (first recorded)"
+    },
+    {
+      "name": "margin_pct_7d",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the order (trailing 7 days)"
+    },
+    {
+      "name": "returned_ref_30d",
+      "type": "string",
+      "comment": "Populated only when the order was returned; analysts count returns from it (trailing 30 days)"
+    },
+    {
+      "name": "returned_ref_90d",
+      "type": "string",
+      "comment": "Populated only when the order was returned; analysts count returns from it (trailing 90 days)"
+    },
+    {
+      "name": "prev_country_cd",
+      "type": "string",
+      "comment": "Destination country code (previous)"
+    },
+    {
+      "name": "cart_abandon_pct_30d",
+      "type": "decimal",
+      "comment": "Percentage of the customer's carts abandoned in the last 90 days (trailing 30 days)"
+    },
+    {
+      "name": "order_revenue",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD"
+    },
+    {
+      "name": "units_shipped_7d",
+      "type": "integer",
+      "comment": "Units actually shipped (trailing 7 days)"
+    },
+    {
+      "name": "return_dt",
+      "type": "date",
+      "comment": "Date a return was received"
+    },
+    {
+      "name": "order_revenue_90d",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD (trailing 90 days)"
+    },
+    {
+      "name": "prev_ship_method_cd",
+      "type": "string",
+      "comment": "Shipping method code (previous)"
+    },
+    {
+      "name": "handling_mins_7d",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse (trailing 7 days)"
+    },
+    {
+      "name": "parent_sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the sales associate (parent)"
+    },
+    {
+      "name": "ltv_30d",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD (trailing 30 days)"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Order lifecycle status code"
+    },
+    {
+      "name": "warehouse_id",
+      "type": "string",
+      "comment": "Reference to the warehouse that fulfilled the order"
+    },
+    {
+      "name": "ltv_7d",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD (trailing 7 days)"
+    },
+    {
+      "name": "order_revenue_7d",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_color",
+      "type": "string",
+      "comment": "Product colour name (previous)"
+    },
+    {
+      "name": "net_amt",
+      "type": "decimal",
+      "comment": "Order value after discounts, USD"
+    },
+    {
+      "name": "packaging_wt_kg_30d",
+      "type": "decimal",
+      "comment": "Packaging weight in kg (trailing 30 days)"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Code of the payment method used"
+    },
+    {
+      "name": "returned_ref_7d",
+      "type": "string",
+      "comment": "Populated only when the order was returned; analysts count returns from it (trailing 7 days)"
+    },
+    {
+      "name": "margin_pct_30d",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the order (trailing 30 days)"
+    },
+    {
+      "name": "units_shipped_90d",
+      "type": "integer",
+      "comment": "Units actually shipped (trailing 90 days)"
+    },
+    {
+      "name": "discount_factor",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount)"
+    },
+    {
+      "name": "updated_ts",
+      "type": "timestamp",
+      "comment": "When the row was last updated"
+    },
+    {
+      "name": "first_size",
+      "type": "string",
+      "comment": "Product size label (first recorded)"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Product size label"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Bucketed order value label"
+    },
+    {
+      "name": "items_cnt",
+      "type": "integer",
+      "comment": "Number of line items in the order"
+    },
+    {
+      "name": "payment_ts",
+      "type": "timestamp",
+      "comment": "When payment was captured"
+    }
+  ]
+}

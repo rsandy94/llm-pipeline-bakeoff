@@ -1,0 +1,80 @@
+semantic_models:
+- name: credits_refunds
+  description: 'Synthetic saas table: credits refunds.'
+  model: ref('credits_refunds')
+  defaults:
+    agg_time_dimension: renewed_dt
+  entities:
+  - name: credits_refund
+    type: primary
+    expr: credits_refund_id
+  - name: subscription
+    type: foreign
+    expr: subscription_id
+  - name: plan
+    type: foreign
+    expr: plan_id
+  dimensions:
+  - name: plan_tier
+    type: categorical
+  - name: size
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: industry_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: billing_cycle_cd
+    type: categorical
+  - name: renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: paid_ts
+    type: time
+    type_params:
+      time_granularity: day
+  measures:
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
+    agg: average
+    expr: proration_factor
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: churn_rate
+    description: Account's modelled probability of churning (0-1)
+    agg: average
+    expr: churn_rate
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
+    agg: average
+    expr: nrr_pct
+  - name: discount_pct
+    description: Discount percentage applied
+    agg: average
+    expr: discount_pct
+  - name: payer_ref
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
+    agg: count_distinct
+    expr: payer_ref
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
