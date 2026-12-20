@@ -14,7 +14,6 @@
  "edit_repeats": 2,
  "freeze_commit": "9db3d5eef45198258c0bd0107156f20c993a7977",
  "freeze_tag": "freeze-v1",
- "head_commit": "ae84387e632c772c11a5859e5b89e7024b181d74",
  "headline_extractor": "fenced",
  "models": {
   "A": {

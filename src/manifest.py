@@ -45,7 +45,7 @@ def build(run_dirs):
         calls_by_stage=dict(n_calls), prompt_sha256=prompt_hashes(), config_sha256=sha256_file(ROOT / "config.yaml"),
         truth_sha256=sha256_file(ROOT / "schemas" / "truth.json"),
         freeze_tag=tags or None, freeze_commit=git("rev-list", "-n", "1", "freeze-v1") if tags else None,
-        head_commit=git("rev-parse", "HEAD"), total_cost_usd=round(float(C.cost_usd.sum()), 4) if len(C) else 0.0)
+        total_cost_usd=round(float(C.cost_usd.sum()), 4) if len(C) else 0.0)
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
     (out / "manifest.json").write_text(json.dumps(m, indent=1, sort_keys=True), encoding="utf-8")
