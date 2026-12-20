@@ -118,7 +118,7 @@ def fresh_clone(opts):
     with tempfile.TemporaryDirectory() as td:
         dst = Path(td) / "clone"
         sh("git", "clone", "-q", str(ROOT), str(dst))
-        shutil.copytree(ROOT / "runs" / rid, dst / "runs" / rid)
+        shutil.copytree(ROOT / "runs" / rid, dst / "runs" / rid, dirs_exist_ok=True)
         all_(opts, cwd=dst)
         diffs = []
         for f in sorted((ROOT / "results").rglob("*")):
