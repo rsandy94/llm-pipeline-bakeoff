@@ -39,7 +39,7 @@ def test_deepseek_request_sends_nothing_about_thinking():
 
 def test_qwen_request_disables_thinking_via_extra_body(monkeypatch):
     r = ad("qwen").build_request(M["Jqwen"], "p", 8192)
-    assert r["extra_body"] == {"enable_thinking": False} and r["model"] == "qwen-plus-2025-12-01"
+    assert r["extra_body"] == {"enable_thinking": False} and r["model"] == "qwen3.7-plus-2026-05-26"
 
 
 def test_qwen_needs_base_url_env(monkeypatch):
@@ -104,8 +104,8 @@ def test_deepseek_other_finish_reasons_are_flagged_not_hidden():
 
 
 def test_qwen_parses_like_chat_compat():
-    p = ad("qwen").parse(chat_raw("y", model="qwen-plus-2025-12-01"))
-    assert p.text == "y" and p.model_returned == "qwen-plus-2025-12-01" and p.extra["reasoning_chars"] == 0
+    p = ad("qwen").parse(chat_raw("y", model="qwen3.7-plus-2026-05-26"))
+    assert p.text == "y" and p.model_returned == "qwen3.7-plus-2026-05-26" and p.extra["reasoning_chars"] == 0
 
 
 def test_malformed_raw_does_not_crash_parsers():

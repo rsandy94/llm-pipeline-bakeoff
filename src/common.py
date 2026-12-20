@@ -12,6 +12,26 @@ SCHEMAS = ROOT / "schemas"
 PROMPTS = ROOT / "prompts"
 
 
+def load_env(path=None) -> list:
+    """Load KEY=value lines from the gitignored .env into os.environ. Real environment variables win.
+    Returns the NAMES that were set from the file (never values)."""
+    p = Path(path or ROOT / ".env")
+    if not p.exists():
+        return []
+    loaded = []
+    for line in p.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip().removeprefix("export ").strip()
+        v = v.strip().strip("\"'")
+        if k and v and not os.environ.get(k):
+            os.environ[k] = v
+            loaded.append(k)
+    return loaded
+
+
 def load_config(path=None):
     return yaml.safe_load(Path(path or ROOT / "config.yaml").read_text(encoding="utf-8"))
 

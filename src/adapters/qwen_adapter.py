@@ -1,13 +1,12 @@
-"""Alibaba Model Studio (international) adapter, OpenAI-compatible mode, used only for the neutral Qwen judge.
+"""Qwen Cloud (Singapore) adapter, OpenAI-compatible mode, used only for the neutral Qwen judge.
 
-Verified 2026-12-19 (alibabacloud.com/help/en/model-studio: qwen-plus, deep-thinking, model-pricing):
-  - Model: qwen-plus-2025-12-01 (what `qwen-plus` currently equals). Hybrid model; thinking NOT enabled by default.
-  - We still send enable_thinking=false explicitly via extra_body (docs: "pass it through extra_body" in Python).
-    The `false` form is inferred from the documented `true` example: CONFIRM IN THE PILOT (look for reasoning tokens).
-  - Base URL: new accounts use a workspace host, https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
-    (legacy https://dashscope-intl.aliyuncs.com/compatible-mode/v1). Put the full URL in env var DASHSCOPE_BASE_URL.
-    Keys are region-bound: an international key against another region's host gives 401.
-  - max output 32768 tokens; finish_reason documented values: stop, length.
+Checked 2026-12-19 (alibabacloud.com/help/en/model-studio/qwen3-7-plus):
+  - Model: qwen3.7-plus-2026-05-26 (pinned snapshot of qwen3.7-plus). The page does NOT state the thinking default
+    or an off switch. We send enable_thinking=false via extra_body (documented for older Qwen3 hybrid models).
+    CONFIRM IN THE PILOT: no reasoning content / reasoning tokens may come back.
+  - Base URL: https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1 (the /apps/anthropic URL is not used).
+    Put the full URL in env var DASHSCOPE_BASE_URL. Keys are region-bound.
+  - finish_reason documented values: stop, length.
 """
 import os
 

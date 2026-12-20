@@ -15,10 +15,9 @@ vendors:
   openai:    {env: OPENAI_API_KEY}
   anthropic: {env: ANTHROPIC_API_KEY}
   deepseek:  {env: DEEPSEEK_API_KEY, base_url: "https://api.deepseek.com"}
-  # International Model Studio key. New accounts use a workspace host:
-  #   https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
-  # Put the full URL in env var DASHSCOPE_BASE_URL (not a secret). Legacy host also accepted by the docs:
-  #   https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+  # Singapore (ap-southeast-1) Qwen Cloud key. OpenAI-compatible URL (not the /apps/anthropic one):
+  #   https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1
+  # Put the full URL in env var DASHSCOPE_BASE_URL (not a secret).
   qwen:      {env: DASHSCOPE_API_KEY, base_url_env: DASHSCOPE_BASE_URL}
 
 # Config ids are filesystem-safe: A, Aplus, B, Bminus, C, Jclaude, Jopenai, Jqwen.
@@ -83,13 +82,13 @@ models:
     est_extra_output_tokens: 600
     price: {tiers: [{max_input: 272000, in: 2.00, out: 12.00}, {max_input: null, in: 4.00, out: 18.00}]}
   Jqwen:
-    label: "J-Qwen: qwen-plus-2025-12-01, non-thinking"
+    label: "J-Qwen: qwen3.7-plus-2026-05-26, non-thinking"
     vendor: qwen
-    model: qwen-plus-2025-12-01
-    enable_thinking: false       # sent via extra_body; docs say thinking is off by default for qwen-plus
+    model: qwen3.7-plus-2026-05-26   # dated snapshot pinned for reproducibility (alias qwen3.7-plus is equivalent)
+    enable_thinking: false       # sent via extra_body; NOT confirmed in the 3.7-plus docs. Pilot must check no reasoning tokens come back.
     batch_discount: null         # Qwen has a 50% batch API, but this runner calls Qwen synchronously (judge only)
     est_extra_output_tokens: 0
-    price: {tiers: [{max_input: 256000, in: 0.40, out: 1.20}, {max_input: null, in: 1.20, out: 3.60}]}
+    price: {tiers: [{max_input: 256000, in: 0.40, out: 1.60}, {max_input: null, in: 1.20, out: 4.80}]}
 
 contestants: [A, B, C]            # the three generators judged pairwise (A-B, A-C, B-C)
 gen_configs: [A, B, Bminus, C]

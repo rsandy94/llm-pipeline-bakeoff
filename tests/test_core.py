@@ -196,3 +196,18 @@ def test_schema_text_contains_no_roles_or_truth():
 def test_prompt_files_are_lf_hashed():
     from common import sha256_text
     assert sha256_text("a\r\nb") == sha256_text("a\nb")
+
+
+def test_load_env_sets_missing_only_and_returns_names(tmp_path, monkeypatch):
+    from common import load_env
+    f = tmp_path / ".env"
+    f.write_text("# c\nAAA_KEY=secret1\nexport BBB_KEY=\"secret2\"\nCCC_KEY=\nDDD_KEY=fromfile\n", encoding="utf-8")
+    for k in ("AAA_KEY", "BBB_KEY", "CCC_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("DDD_KEY", "fromshell")
+    names = load_env(f)
+    import os
+    assert names == ["AAA_KEY", "BBB_KEY"]
+    assert os.environ["BBB_KEY"] == "secret2" and os.environ["DDD_KEY"] == "fromshell"
+    assert "CCC_KEY" not in os.environ
+    monkeypatch.delenv("AAA_KEY"); monkeypatch.delenv("BBB_KEY")

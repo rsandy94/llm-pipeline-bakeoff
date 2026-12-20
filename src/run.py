@@ -23,7 +23,7 @@ import pandas as pd
 import jobs as J
 from adapters import get_adapter
 from adapters.base import CallFailed, MissingKey
-from common import ROOT, load_config, read_json, write_json
+from common import ROOT, load_config, load_env, read_json, write_json
 from ledger import BudgetExceeded, Ledger, price_usage
 
 STAGES = ["gen", "edit", "jp", "jd"]
@@ -162,6 +162,9 @@ def main():
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--calibrate", default=None, help="run dir (e.g. runs/pilot) to calibrate token estimates")
     a = ap.parse_args()
+    names = load_env()
+    if names:
+        print("loaded from .env (names only):", ", ".join(names))
     cfg = load_config()
     run_dir = ROOT / "runs" / a.run_id
     run_dirs = [run_dir]

@@ -32,8 +32,8 @@ Items marked **OPEN** could not be confirmed from docs and are tested in the pil
 | C | batch API | n/a | none documented | runs synchronously |
 | J-Claude | `claude-sonnet-5-5`, price | 2 / 10 | `claude-sonnet-5-5`, $2 / $10, adaptive thinking, default effort `high` | same |
 | J-OpenAI | `gpt-5.6-terra`, price | 2 / 12 | `gpt-5.6-terra`, $2 / $12; effort list includes `low` | same |
-| J-Qwen | model | "a qwen-plus snapshot" | `qwen-plus-2025-12-01` (= current `qwen-plus`); $0.40 in / $1.20 out non-thinking (up to 256K input); hybrid model, thinking **not** on by default. Newer `qwen3.7-plus` ($0.4/$1.6) has thinking on by default, so we kept qwen-plus | **chosen** |
-| J-Qwen | endpoint | "confirm" | new accounts: `https://<WorkspaceId>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1`; legacy `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`. Keys are region-bound | **needs your workspace id** (env `DASHSCOPE_BASE_URL`) |
+| J-Qwen | model | "a qwen-plus snapshot" | `qwen3.7-plus-2026-05-26` (pinned snapshot; alias `qwen3.7-plus` is equivalent). User chose 3.7-plus on 2026-12-19. $0.40 in / $1.60 out up to 256K input; $1.20 / $4.80 above; one output price, no thinking surcharge stated. Snapshot rate limit 60 RPM (alias 15000). Doc page states neither the thinking default nor an off switch | **chosen by user**; thinking default **OPEN** |
+| J-Qwen | endpoint | "confirm" | Singapore OpenAI-compatible: `https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1` (supplied by user; `/apps/anthropic` is the Anthropic-style one, not used). Keys are region-bound | env `DASHSCOPE_BASE_URL` |
 | J-Qwen | non-thinking switch | n/a | Python SDK: `extra_body={"enable_thinking": ...}`; the `false` form is inferred from the documented `true` example | **OPEN**: pilot confirms (no reasoning tokens) |
 | Batch | discounts | ~50% | Anthropic 50% (verified); OpenAI 50% documented for the Batch API generally, **not shown on the gpt-5.6 pages**; Qwen 50%; DeepSeek none | OpenAI figure **OPEN** (estimates assume 50%) |
 
