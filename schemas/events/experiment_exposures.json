@@ -10,24 +10,14 @@
       "comment": "Unique identifier of the experiment exposure row"
     },
     {
-      "name": "consent_cd",
+      "name": "utm_source_cd",
       "type": "string",
-      "comment": "Tracking consent code"
+      "comment": "Campaign source code"
     },
     {
-      "name": "event_ts",
-      "type": "timestamp",
-      "comment": "When the event happened on the device"
-    },
-    {
-      "name": "bounce_rate",
-      "type": "decimal",
-      "comment": "Share of the user's recent sessions that bounced (0-1)"
-    },
-    {
-      "name": "bytes_recv",
-      "type": "integer",
-      "comment": "Bytes received by the client"
+      "name": "install_dt",
+      "type": "date",
+      "comment": "Date the app was installed"
     },
     {
       "name": "cost_center_cd",
@@ -35,59 +25,29 @@
       "comment": "Cost center code that owns the feature"
     },
     {
-      "name": "experiment_id",
+      "name": "amount_band",
       "type": "string",
-      "comment": "Reference to the experiment the user is enrolled in"
+      "comment": "Purchase size band label"
     },
     {
-      "name": "value_bucket",
+      "name": "account_id",
       "type": "string",
-      "comment": "Event value bucket label"
+      "comment": "Reference to the customer account"
     },
     {
-      "name": "utm_medium_cd",
-      "type": "string",
-      "comment": "Campaign medium code"
-    },
-    {
-      "name": "screen_name",
-      "type": "string",
-      "comment": "Name of the screen shown"
-    },
-    {
-      "name": "total_events",
+      "name": "sum_scroll_px",
       "type": "integer",
-      "comment": "Events seen in the session"
+      "comment": "Pixels scrolled in the session"
     },
     {
-      "name": "duration_secs",
+      "name": "retention_factor",
       "type": "decimal",
-      "comment": "Event or session duration in seconds"
+      "comment": "Modelled retention multiplier for the user"
     },
     {
-      "name": "scroll_depth_pct",
-      "type": "decimal",
-      "comment": "Percentage of the page scrolled"
-    },
-    {
-      "name": "nps_score",
-      "type": "decimal",
-      "comment": "Net promoter score the user gave (0-10)"
-    },
-    {
-      "name": "error_cnt",
-      "type": "integer",
-      "comment": "Errors recorded"
-    },
-    {
-      "name": "total_segment",
+      "name": "priority",
       "type": "string",
-      "comment": "User engagement segment label"
-    },
-    {
-      "name": "experiment_arm",
-      "type": "string",
-      "comment": "Experiment arm the user was assigned to"
+      "comment": "Notification priority label"
     },
     {
       "name": "event_type",
@@ -95,64 +55,9 @@
       "comment": "Type of event (click, view, submit)"
     },
     {
-      "name": "event_cnt",
+      "name": "view_count",
       "type": "integer",
-      "comment": "Events recorded in the row"
-    },
-    {
-      "name": "first_seen_dt",
-      "type": "date",
-      "comment": "Date the user was first seen"
-    },
-    {
-      "name": "frames_dropped",
-      "type": "integer",
-      "comment": "Frames dropped while rendering"
-    },
-    {
-      "name": "crash_cnt",
-      "type": "integer",
-      "comment": "Crashes recorded"
-    },
-    {
-      "name": "dwell_secs",
-      "type": "decimal",
-      "comment": "Seconds the user stayed on the screen"
-    },
-    {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Purchase size band label"
-    },
-    {
-      "name": "revenue_usd",
-      "type": "decimal",
-      "comment": "Revenue attributed to the event, USD"
-    },
-    {
-      "name": "device_id",
-      "type": "string",
-      "comment": "Reference to the device"
-    },
-    {
-      "name": "bytes_sent",
-      "type": "integer",
-      "comment": "Bytes sent by the client"
-    },
-    {
-      "name": "load_ms",
-      "type": "decimal",
-      "comment": "Page or screen load time in ms"
-    },
-    {
-      "name": "platform_cd",
-      "type": "string",
-      "comment": "Platform code (ios, android, web)"
-    },
-    {
-      "name": "ttfb_ms",
-      "type": "decimal",
-      "comment": "Time to first byte in ms"
+      "comment": "Views recorded"
     },
     {
       "name": "is_new_user_flg",
@@ -160,9 +65,14 @@
       "comment": "True on the user's first session"
     },
     {
-      "name": "feature_id",
+      "name": "country_cd",
       "type": "string",
-      "comment": "Reference to the product feature involved"
+      "comment": "Country code of the user"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
     },
     {
       "name": "session_id",
@@ -170,9 +80,29 @@
       "comment": "Reference to the session the event belongs to"
     },
     {
-      "name": "session_end_ts",
-      "type": "timestamp",
-      "comment": "When the session ended"
+      "name": "order_value",
+      "type": "decimal",
+      "comment": "Value of the order placed, USD"
+    },
+    {
+      "name": "bounce_rate",
+      "type": "decimal",
+      "comment": "Share of the user's recent sessions that bounced (0-1)"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "avg_session_secs",
+      "type": "decimal",
+      "comment": "User's mean session length in seconds"
+    },
+    {
+      "name": "num_searches",
+      "type": "integer",
+      "comment": "Searches in the period"
     },
     {
       "name": "engagement_score",
@@ -180,9 +110,79 @@
       "comment": "Model-based engagement score (0-100)"
     },
     {
-      "name": "visitor_ref",
+      "name": "page_views",
+      "type": "integer",
+      "comment": "Pages viewed"
+    },
+    {
+      "name": "bytes_recv",
+      "type": "integer",
+      "comment": "Bytes received by the client"
+    },
+    {
+      "name": "campaign_id",
       "type": "string",
-      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+      "comment": "Reference to the campaign that brought the user"
+    },
+    {
+      "name": "search_count",
+      "type": "integer",
+      "comment": "Searches run"
+    },
+    {
+      "name": "dwell_secs",
+      "type": "decimal",
+      "comment": "Seconds the user stayed on the screen"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Viewport size label"
+    },
+    {
+      "name": "crash_cnt",
+      "type": "integer",
+      "comment": "Crashes recorded"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "last_active_dt",
+      "type": "date",
+      "comment": "Most recent date the user was active"
+    },
+    {
+      "name": "received_ts",
+      "type": "timestamp",
+      "comment": "When the server received the event"
+    },
+    {
+      "name": "experiment_id",
+      "type": "string",
+      "comment": "Reference to the experiment the user is enrolled in"
+    },
+    {
+      "name": "qty_added",
+      "type": "integer",
+      "comment": "Items added to the cart"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
     }
   ]
 }

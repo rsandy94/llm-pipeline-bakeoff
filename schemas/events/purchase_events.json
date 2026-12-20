@@ -10,49 +10,49 @@
       "comment": "Unique identifier of the purchase event row"
     },
     {
-      "name": "event_cnt",
-      "type": "integer",
-      "comment": "Events recorded in the row"
-    },
-    {
-      "name": "signup_dt",
-      "type": "date",
-      "comment": "Date the user signed up"
-    },
-    {
-      "name": "crash_cnt",
-      "type": "integer",
-      "comment": "Crashes recorded"
-    },
-    {
-      "name": "scroll_depth_pct",
+      "name": "net_revenue",
       "type": "decimal",
-      "comment": "Percentage of the page scrolled"
+      "comment": "Revenue after refunds, USD"
     },
     {
-      "name": "visitor_ref",
+      "name": "experiment_id",
       "type": "string",
-      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+      "comment": "Reference to the experiment the user is enrolled in"
     },
     {
-      "name": "utm_source_cd",
+      "name": "size",
       "type": "string",
-      "comment": "Campaign source code"
+      "comment": "Viewport size label"
     },
     {
-      "name": "priority",
-      "type": "string",
-      "comment": "Notification priority label"
+      "name": "first_seen_dt",
+      "type": "date",
+      "comment": "Date the user was first seen"
     },
     {
-      "name": "feature_id",
-      "type": "string",
-      "comment": "Reference to the product feature involved"
+      "name": "retention_factor",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user"
+    },
+    {
+      "name": "items_qty",
+      "type": "integer",
+      "comment": "Items in the event"
     },
     {
       "name": "referrer_cd",
       "type": "string",
       "comment": "Referrer code"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web)"
     }
   ]
 }

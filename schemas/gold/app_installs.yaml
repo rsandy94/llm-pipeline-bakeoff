@@ -3,105 +3,105 @@ semantic_models:
   description: 'Synthetic events table: app installs.'
   model: ref('app_installs')
   defaults:
-    agg_time_dimension: session_end_ts
+    agg_time_dimension: session_start_ts
   entities:
   - name: app_install
     type: primary
     expr: app_install_id
-  - name: campaign
-    type: foreign
-    expr: campaign_id
   - name: experiment
     type: foreign
     expr: experiment_id
+  - name: session
+    type: foreign
+    expr: session_id
   - name: account
     type: foreign
     expr: account_id
   dimensions:
+  - name: referrer_cd
+    type: categorical
   - name: event_type
-    type: categorical
-  - name: consent_cd
-    type: categorical
-  - name: value_bucket
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: utm_source_cd
-    type: categorical
-  - name: experiment_arm
     type: categorical
   - name: batch_num
     type: categorical
+  - name: screen_name
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: experiment_arm
+    type: categorical
   - name: cost_center_cd
     type: categorical
-  - name: os_cd
+  - name: consent_cd
     type: categorical
-  - name: session_end_ts
+  - name: size
+    type: categorical
+  - name: session_start_ts
     type: time
     type_params:
       time_granularity: day
-  - name: event_ts
+  - name: last_active_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: engagement_score
-    description: Model-based engagement score (0-100)
+  - name: battery_pct
+    description: Battery percentage at the time of the event
     agg: average
-    expr: engagement_score
-  - name: visitor_ref
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it
-    agg: count_distinct
-    expr: visitor_ref
-  - name: avg_latency_ms
-    description: Mean network latency in ms
-    agg: average
-    expr: avg_latency_ms
+    expr: battery_pct
+  - name: num_searches
+    description: Searches in the period
+    agg: sum
+    expr: num_searches
   - name: min_fps
     description: Lowest frames per second observed
     agg: min
     expr: min_fps
-  - name: crash_cnt
-    description: Crashes recorded
+  - name: view_count
+    description: Views recorded
     agg: sum
-    expr: crash_cnt
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
+    expr: view_count
+  - name: duration_secs
+    description: Event or session duration in seconds
     agg: average
-    expr: scroll_depth_pct
+    expr: duration_secs
+  - name: net_revenue
+    description: Revenue after refunds, USD
+    agg: sum
+    expr: net_revenue
+  - name: sum_scroll_px
+    description: Pixels scrolled in the session
+    agg: sum
+    expr: sum_scroll_px
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent
+  - name: total_clicks
+    description: Total clicks in the session
+    agg: sum
+    expr: total_clicks
+  - name: cart_value
+    description: Value of the cart at the time of the event, USD
+    agg: sum
+    expr: cart_value
   - name: peak_concurrent
     description: Peak concurrent sessions on the device
     agg: max
     expr: peak_concurrent
-  - name: event_cnt
-    description: Events recorded in the row
+  - name: compute_cost
+    description: Compute cost of serving the event, USD
     agg: sum
-    expr: event_cnt
-  - name: ttfb_ms
-    description: Time to first byte in ms
+    expr: compute_cost
+  - name: error_cnt
+    description: Errors recorded
+    agg: sum
+    expr: error_cnt
+  - name: engagement_score
+    description: Model-based engagement score (0-100)
     agg: average
-    expr: ttfb_ms
-  - name: dwell_secs
-    description: Seconds the user stayed on the screen
+    expr: engagement_score
+  - name: retention_factor
+    description: Modelled retention multiplier for the user
     agg: average
-    expr: dwell_secs
-  - name: revenue_usd
-    description: Revenue attributed to the event, USD
-    agg: sum
-    expr: revenue_usd
-  - name: nps_score
-    description: Net promoter score the user gave (0-10)
-    agg: average
-    expr: nps_score
-  - name: page_views
-    description: Pages viewed
-    agg: sum
-    expr: page_views
-  - name: frames_dropped
-    description: Frames dropped while rendering
-    agg: sum
-    expr: frames_dropped
-  - name: total_events
-    description: Events seen in the session
-    agg: sum
-    expr: total_events
+    expr: retention_factor

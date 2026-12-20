@@ -10,49 +10,49 @@
       "comment": "Unique identifier of the invoice line row"
     },
     {
-      "name": "credit_amt",
-      "type": "decimal",
-      "comment": "Credits issued, USD"
+      "name": "period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period"
     },
     {
-      "name": "dunning_cnt",
-      "type": "integer",
-      "comment": "Dunning notices sent"
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
     },
     {
-      "name": "cac",
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
+    },
+    {
+      "name": "invoice_total",
       "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD"
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
+    },
+    {
+      "name": "avg_seats",
+      "type": "decimal",
+      "comment": "Mean seats active in the period"
     },
     {
       "name": "gross_margin_pct",
       "type": "decimal",
       "comment": "Gross margin percentage on the account"
-    },
-    {
-      "name": "billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual)"
-    },
-    {
-      "name": "cancelled_dt",
-      "type": "date",
-      "comment": "Date the subscription was cancelled"
-    },
-    {
-      "name": "user_id",
-      "type": "string",
-      "comment": "Reference to the user who owns the record"
-    },
-    {
-      "name": "plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
-    },
-    {
-      "name": "signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up"
     }
   ]
 }

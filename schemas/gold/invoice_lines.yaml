@@ -3,38 +3,38 @@ semantic_models:
   description: 'Synthetic saas table: invoice lines.'
   model: ref('invoice_lines')
   defaults:
-    agg_time_dimension: cancelled_dt
+    agg_time_dimension: period_start_dt
   entities:
   - name: invoice_line
     type: primary
     expr: invoice_line_id
-  - name: user
+  - name: account
     type: foreign
-    expr: user_id
+    expr: account_id
   dimensions:
-  - name: billing_cycle_cd
+  - name: status_cd
     type: categorical
-  - name: plan_tier
+  - name: cost_center_cd
     type: categorical
-  - name: signup_channel_cd
+  - name: priority
     type: categorical
-  - name: cancelled_dt
+  - name: period_start_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: credit_amt
-    description: Credits issued, USD
-    agg: sum
-    expr: credit_amt
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
-  - name: cac
-    description: Customer acquisition cost attributed to the account, USD
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
     agg: average
-    expr: cac
+    expr: nrr_pct
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: avg_seats
+    description: Mean seats active in the period
+    agg: average
+    expr: avg_seats
   - name: gross_margin_pct
     description: Gross margin percentage on the account
     agg: average

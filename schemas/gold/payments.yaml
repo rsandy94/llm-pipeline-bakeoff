@@ -3,123 +3,123 @@ semantic_models:
   description: 'Synthetic retail table: payments.'
   model: ref('payments')
   defaults:
-    agg_time_dimension: cancelled_ts
+    agg_time_dimension: created_ts
   entities:
   - name: payment
     type: primary
     expr: payment_id
-  - name: warehouse
-    type: foreign
-    expr: warehouse_id
-  - name: promo
-    type: foreign
-    expr: promo_id
   - name: store
     type: foreign
     expr: store_id
   - name: product
     type: foreign
     expr: product_id
+  - name: warehouse
+    type: foreign
+    expr: warehouse_id
+  - name: campaign
+    type: foreign
+    expr: campaign_id
   dimensions:
-  - name: currency_cd
-    type: categorical
-  - name: country_cd
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: size
-    type: categorical
-  - name: color
-    type: categorical
   - name: zip_cd
+    type: categorical
+  - name: channel_cd
     type: categorical
   - name: is_gift_flg
     type: categorical
-  - name: loyalty_tier
+  - name: coupon_cd
+    type: categorical
+  - name: value_bucket
     type: categorical
   - name: device_type
     type: categorical
-  - name: coupon_cd
+  - name: batch_num
     type: categorical
-  - name: payment_method_cd
+  - name: size
     type: categorical
-  - name: cancelled_ts
+  - name: priority
+    type: categorical
+  - name: color
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: created_ts
     type: time
     type_params:
       time_granularity: day
-  - name: delivered_dt
+  - name: updated_ts
     type: time
     type_params:
       time_granularity: day
-  - name: payment_ts
+  - name: order_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: discount_factor
-    description: Multiplier applied to list price (1.0 means no discount)
-    agg: average
-    expr: discount_factor
-  - name: discount_amt
-    description: Discount applied to the order, USD
+  - name: items_cnt
+    description: Number of line items in the order
     agg: sum
-    expr: discount_amt
-  - name: buyer_ref
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
-    agg: count_distinct
-    expr: buyer_ref
-  - name: avg_item_value
-    description: Mean value of the items in the order, USD
-    agg: average
-    expr: avg_item_value
-  - name: units_shipped
-    description: Units actually shipped
+    expr: items_cnt
+  - name: qty_backordered
+    description: Units placed on backorder
     agg: sum
-    expr: units_shipped
+    expr: qty_backordered
   - name: satisfaction
     description: Customer satisfaction rating (1-5) given for the order
     agg: average
     expr: satisfaction
-  - name: handling_mins
-    description: Minutes spent handling the order in the warehouse
-    agg: average
-    expr: handling_mins
-  - name: unit_price
-    description: List price per unit at order time, USD
-    agg: average
-    expr: unit_price
   - name: fulfil_hrs
     description: Hours from payment to pick completion
     agg: average
     expr: fulfil_hrs
-  - name: loyalty_pts
-    description: Loyalty points earned on the order
+  - name: product_cost
+    description: Cost of the product to the retailer, USD
     agg: sum
-    expr: loyalty_pts
-  - name: return_rate
-    description: Share of the customer's past orders that were returned (0-1)
-    agg: average
-    expr: return_rate
-  - name: ltv
-    description: Predicted customer lifetime value at order time, USD
-    agg: average
-    expr: ltv
-  - name: returned_ref
-    description: Populated only when the order was returned; analysts count returns from it
-    agg: count
-    expr: returned_ref
-  - name: item_qty
-    description: Units ordered
-    agg: sum
-    expr: item_qty
-  - name: cart_abandon_pct
-    description: Percentage of the customer's carts abandoned in the last 90 days
-    agg: average
-    expr: cart_abandon_pct
+    expr: product_cost
   - name: net_amt
     description: Order value after discounts, USD
     agg: sum
     expr: net_amt
+  - name: total_items
+    description: Total items on the order
+    agg: sum
+    expr: total_items
+  - name: handling_mins
+    description: Minutes spent handling the order in the warehouse
+    agg: average
+    expr: handling_mins
+  - name: discount_factor
+    description: Multiplier applied to list price (1.0 means no discount)
+    agg: average
+    expr: discount_factor
+  - name: gross_revenue
+    description: Revenue before returns, USD
+    agg: sum
+    expr: gross_revenue
+  - name: qty_returned
+    description: Units returned
+    agg: sum
+    expr: qty_returned
+  - name: earliest_promise_days
+    description: Fastest delivery promise offered, in days
+    agg: min
+    expr: earliest_promise_days
+  - name: avg_discount_pct
+    description: Customer's mean discount percentage to date
+    agg: average
+    expr: avg_discount_pct
+  - name: packaging_wt_kg
+    description: Packaging weight in kg
+    agg: sum
+    expr: packaging_wt_kg
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value
+  - name: return_count
+    description: Number of items returned
+    agg: sum
+    expr: return_count
   - name: order_revenue
     description: Recognised revenue for the order, USD
     agg: sum

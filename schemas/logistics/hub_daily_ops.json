@@ -10,49 +10,49 @@
       "comment": "Unique identifier of the hub daily op row"
     },
     {
-      "name": "shipper_id",
-      "type": "string",
-      "comment": "Reference to the shipping customer"
-    },
-    {
-      "name": "temp_min_c",
+      "name": "handling_cost",
       "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius"
+      "comment": "Hub handling cost, USD"
     },
     {
-      "name": "region_cd",
+      "name": "dest_hub_id",
       "type": "string",
-      "comment": "Operating region code"
+      "comment": "Reference to the hub where the shipment ends"
     },
     {
-      "name": "dest_country_cd",
+      "name": "toll_cost",
+      "type": "decimal",
+      "comment": "Road tolls paid, USD"
+    },
+    {
+      "name": "batch_num",
       "type": "string",
-      "comment": "Destination country code"
+      "comment": "Load batch label, used only for grouping rows"
     },
     {
-      "name": "created_ts",
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "storage_amount",
+      "type": "decimal",
+      "comment": "Storage charges billed, USD"
+    },
+    {
+      "name": "pickup_ts",
       "type": "timestamp",
-      "comment": "When the row was created"
+      "comment": "When the shipment was picked up"
     },
     {
-      "name": "damage_cnt",
-      "type": "integer",
-      "comment": "Pieces reported damaged"
-    },
-    {
-      "name": "cost_center_cd",
+      "name": "exception_cd",
       "type": "string",
-      "comment": "Cost center code billed for the shipment"
+      "comment": "Exception code recorded on the leg, if any"
     },
     {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "total_weight_kg",
-      "type": "decimal",
-      "comment": "Gross weight in kg"
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
     }
   ]
 }

@@ -10,49 +10,14 @@
       "comment": "Unique identifier of the page view row"
     },
     {
-      "name": "campaign_id",
+      "name": "items_qty",
+      "type": "integer",
+      "comment": "Items in the event"
+    },
+    {
+      "name": "feature_id",
       "type": "string",
-      "comment": "Reference to the campaign that brought the user"
-    },
-    {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Purchase size band label"
-    },
-    {
-      "name": "app_version",
-      "type": "string",
-      "comment": "App version string"
-    },
-    {
-      "name": "ttfb_ms",
-      "type": "decimal",
-      "comment": "Time to first byte in ms"
-    },
-    {
-      "name": "browser_cd",
-      "type": "string",
-      "comment": "Browser code"
-    },
-    {
-      "name": "event_ts",
-      "type": "timestamp",
-      "comment": "When the event happened on the device"
-    },
-    {
-      "name": "is_new_user_flg",
-      "type": "boolean",
-      "comment": "True on the user's first session"
-    },
-    {
-      "name": "value_bucket",
-      "type": "string",
-      "comment": "Event value bucket label"
-    },
-    {
-      "name": "error_ref",
-      "type": "string",
-      "comment": "Populated when an error occurred; analysts count errors from it"
+      "comment": "Reference to the product feature involved"
     },
     {
       "name": "min_fps",
@@ -60,39 +25,74 @@
       "comment": "Lowest frames per second observed"
     },
     {
-      "name": "event_cnt",
-      "type": "integer",
-      "comment": "Events recorded in the row"
-    },
-    {
-      "name": "battery_pct",
+      "name": "load_ms",
       "type": "decimal",
-      "comment": "Battery percentage at the time of the event"
+      "comment": "Page or screen load time in ms"
     },
     {
-      "name": "crash_cnt",
-      "type": "integer",
-      "comment": "Crashes recorded"
-    },
-    {
-      "name": "items_qty",
-      "type": "integer",
-      "comment": "Items in the event"
-    },
-    {
-      "name": "bounce_rate",
-      "type": "decimal",
-      "comment": "Share of the user's recent sessions that bounced (0-1)"
-    },
-    {
-      "name": "duration_secs",
-      "type": "decimal",
-      "comment": "Event or session duration in seconds"
-    },
-    {
-      "name": "experiment_id",
+      "name": "value_bucket",
       "type": "string",
-      "comment": "Reference to the experiment the user is enrolled in"
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "bytes_recv",
+      "type": "integer",
+      "comment": "Bytes received by the client"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "sum_scroll_px",
+      "type": "integer",
+      "comment": "Pixels scrolled in the session"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Country code of the user"
+    },
+    {
+      "name": "signup_dt",
+      "type": "date",
+      "comment": "Date the user signed up"
+    },
+    {
+      "name": "platform_cd",
+      "type": "string",
+      "comment": "Platform code (ios, android, web)"
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "comment": "Reference to the session the event belongs to"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "User engagement segment label"
+    },
+    {
+      "name": "ttfb_ms",
+      "type": "decimal",
+      "comment": "Time to first byte in ms"
+    },
+    {
+      "name": "session_count",
+      "type": "integer",
+      "comment": "Sessions recorded"
+    },
+    {
+      "name": "avg_scroll_px",
+      "type": "decimal",
+      "comment": "Mean pixels scrolled per page"
+    },
+    {
+      "name": "frames_dropped",
+      "type": "integer",
+      "comment": "Frames dropped while rendering"
     }
   ]
 }

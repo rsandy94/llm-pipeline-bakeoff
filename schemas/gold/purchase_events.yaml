@@ -3,39 +3,39 @@ semantic_models:
   description: 'Synthetic events table: purchase events.'
   model: ref('purchase_events')
   defaults:
-    agg_time_dimension: signup_dt
+    agg_time_dimension: first_seen_dt
   entities:
   - name: purchase_event
     type: primary
     expr: purchase_event_id
-  - name: feature
+  - name: experiment
     type: foreign
-    expr: feature_id
+    expr: experiment_id
   dimensions:
-  - name: utm_source_cd
-    type: categorical
-  - name: priority
+  - name: size
     type: categorical
   - name: referrer_cd
     type: categorical
-  - name: signup_dt
+  - name: platform_cd
+    type: categorical
+  - name: first_seen_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: event_cnt
-    description: Events recorded in the row
+  - name: net_revenue
+    description: Revenue after refunds, USD
     agg: sum
-    expr: event_cnt
-  - name: crash_cnt
-    description: Crashes recorded
-    agg: sum
-    expr: crash_cnt
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
+    expr: net_revenue
+  - name: retention_factor
+    description: Modelled retention multiplier for the user
     agg: average
-    expr: scroll_depth_pct
-  - name: visitor_ref
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it
-    agg: count_distinct
-    expr: visitor_ref
+    expr: retention_factor
+  - name: items_qty
+    description: Items in the event
+    agg: sum
+    expr: items_qty
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent

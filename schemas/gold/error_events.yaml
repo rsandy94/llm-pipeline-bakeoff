@@ -3,144 +3,144 @@ semantic_models:
   description: 'Synthetic events table: error events.'
   model: ref('error_events')
   defaults:
-    agg_time_dimension: first_seen_dt
+    agg_time_dimension: session_start_ts
   entities:
   - name: error_event
     type: primary
     expr: error_event_id
-  - name: session
-    type: foreign
-    expr: session_id
   - name: campaign
     type: foreign
     expr: campaign_id
-  - name: account
+  - name: session
     type: foreign
-    expr: account_id
+    expr: session_id
+  - name: page
+    type: foreign
+    expr: page_id
   - name: experiment
     type: foreign
     expr: experiment_id
   dimensions:
-  - name: platform_cd
+  - name: os_cd
     type: categorical
-  - name: priority
+  - name: consent_cd
     type: categorical
-  - name: utm_source_cd
-    type: categorical
-  - name: utm_medium_cd
+  - name: app_version
     type: categorical
   - name: screen_name
     type: categorical
-  - name: value_bucket
+  - name: amount_band
     type: categorical
-  - name: os_cd
+  - name: country_cd
+    type: categorical
+  - name: experiment_arm
     type: categorical
   - name: size
     type: categorical
-  - name: is_new_user_flg
+  - name: referrer_cd
     type: categorical
-  - name: event_type
-    type: categorical
-  - name: total_segment
+  - name: value_bucket
     type: categorical
   - name: price_tier
     type: categorical
-  - name: browser_cd
+  - name: platform_cd
     type: categorical
-  - name: first_seen_dt
-    type: time
-    type_params:
-      time_granularity: day
+  - name: cost_center_cd
+    type: categorical
   - name: session_start_ts
     type: time
     type_params:
       time_granularity: day
-  - name: signup_dt
+  - name: install_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: received_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: bytes_sent
-    description: Bytes sent by the client
-    agg: sum
-    expr: bytes_sent
   - name: engagement_score
     description: Model-based engagement score (0-100)
     agg: average
     expr: engagement_score
-  - name: bounce_rate
-    description: Share of the user's recent sessions that bounced (0-1)
-    agg: average
-    expr: bounce_rate
-  - name: revenue_usd
-    description: Revenue attributed to the event, USD
-    agg: sum
-    expr: revenue_usd
-  - name: cart_value
-    description: Value of the cart at the time of the event, USD
-    agg: sum
-    expr: cart_value
-  - name: avg_latency_ms
-    description: Mean network latency in ms
-    agg: average
-    expr: avg_latency_ms
-  - name: peak_concurrent
-    description: Peak concurrent sessions on the device
-    agg: max
-    expr: peak_concurrent
-  - name: load_ms
-    description: Page or screen load time in ms
-    agg: average
-    expr: load_ms
-  - name: battery_pct
-    description: Battery percentage at the time of the event
-    agg: average
-    expr: battery_pct
-  - name: click_cnt
-    description: Clicks recorded
-    agg: sum
-    expr: click_cnt
-  - name: frames_dropped
-    description: Frames dropped while rendering
-    agg: sum
-    expr: frames_dropped
-  - name: visitor_ref
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it
-    agg: count_distinct
-    expr: visitor_ref
-  - name: total_events
-    description: Events seen in the session
-    agg: sum
-    expr: total_events
-  - name: bytes_recv
-    description: Bytes received by the client
-    agg: sum
-    expr: bytes_recv
   - name: crash_cnt
     description: Crashes recorded
     agg: sum
     expr: crash_cnt
-  - name: ttfb_ms
-    description: Time to first byte in ms
-    agg: average
-    expr: ttfb_ms
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
-    agg: average
-    expr: scroll_depth_pct
-  - name: min_fps
-    description: Lowest frames per second observed
-    agg: min
-    expr: min_fps
-  - name: items_qty
-    description: Items in the event
+  - name: num_searches
+    description: Searches in the period
     agg: sum
-    expr: items_qty
-  - name: error_ref
-    description: Populated when an error occurred; analysts count errors from it
-    agg: count
-    expr: error_ref
-  - name: duration_secs
-    description: Event or session duration in seconds
+    expr: num_searches
+  - name: dwell_secs
+    description: Seconds the user stayed on the screen
     agg: average
-    expr: duration_secs
+    expr: dwell_secs
+  - name: compute_cost
+    description: Compute cost of serving the event, USD
+    agg: sum
+    expr: compute_cost
+  - name: message_count
+    description: Messages sent
+    agg: sum
+    expr: message_count
+  - name: qty_added
+    description: Items added to the cart
+    agg: sum
+    expr: qty_added
+  - name: num_screens
+    description: Distinct screens visited
+    agg: sum
+    expr: num_screens
+  - name: avg_latency_ms
+    description: Mean network latency in ms
+    agg: average
+    expr: avg_latency_ms
+  - name: cart_value
+    description: Value of the cart at the time of the event, USD
+    agg: sum
+    expr: cart_value
+  - name: battery_pct
+    description: Battery percentage at the time of the event
+    agg: average
+    expr: battery_pct
+  - name: bytes_recv
+    description: Bytes received by the client
+    agg: sum
+    expr: bytes_recv
+  - name: order_value
+    description: Value of the order placed, USD
+    agg: sum
+    expr: order_value
+  - name: purchase_amount
+    description: Purchase amount in the event, USD
+    agg: sum
+    expr: purchase_amount
+  - name: total_bytes
+    description: Total bytes transferred
+    agg: sum
+    expr: total_bytes
+  - name: peak_concurrent
+    description: Peak concurrent sessions on the device
+    agg: max
+    expr: peak_concurrent
+  - name: retention_factor
+    description: Modelled retention multiplier for the user
+    agg: average
+    expr: retention_factor
+  - name: avg_session_secs
+    description: User's mean session length in seconds
+    agg: average
+    expr: avg_session_secs
+  - name: total_sessions
+    description: Total sessions for the user in the period
+    agg: sum
+    expr: total_sessions
+  - name: view_count
+    description: Views recorded
+    agg: sum
+    expr: view_count
+  - name: page_views
+    description: Pages viewed
+    agg: sum
+    expr: page_views

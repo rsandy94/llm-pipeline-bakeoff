@@ -10,59 +10,24 @@
       "comment": "Unique identifier of the subscription row"
     },
     {
-      "name": "invoice_total",
+      "name": "support_cost",
       "type": "decimal",
-      "comment": "Total invoiced, USD"
+      "comment": "Support cost attributed to the account, USD"
     },
     {
-      "name": "api_calls",
-      "type": "integer",
-      "comment": "API calls made in the period"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Billing run label, used only for grouping rows"
-    },
-    {
-      "name": "tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code"
-    },
-    {
-      "name": "org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation"
-    },
-    {
-      "name": "price_tier",
-      "type": "string",
-      "comment": "Price book tier label"
-    },
-    {
-      "name": "paid_ts",
-      "type": "timestamp",
-      "comment": "When payment was received"
-    },
-    {
-      "name": "support_tickets",
-      "type": "integer",
-      "comment": "Support tickets opened in the period"
-    },
-    {
-      "name": "churn_rate",
+      "name": "usage_units",
       "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1)"
+      "comment": "Metered usage units consumed"
     },
     {
-      "name": "gross_margin_pct",
+      "name": "amount_due",
       "type": "decimal",
-      "comment": "Gross margin percentage on the account"
+      "comment": "Amount due on the invoice, USD"
     },
     {
-      "name": "ltv",
+      "name": "seat_utilization_pct",
       "type": "decimal",
-      "comment": "Predicted account lifetime value, USD"
+      "comment": "Percentage of purchased seats in active use"
     },
     {
       "name": "payer_ref",
@@ -70,14 +35,109 @@
       "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
     },
     {
-      "name": "arr_amt",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD"
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
     },
     {
-      "name": "region_cd",
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal"
+    },
+    {
+      "name": "churn_rate",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1)"
+    },
+    {
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "churn_reason_cd",
       "type": "string",
-      "comment": "Billing region code"
+      "comment": "Reason code recorded at cancellation"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "num_licenses",
+      "type": "integer",
+      "comment": "Licenses issued"
+    },
+    {
+      "name": "login_count",
+      "type": "integer",
+      "comment": "Logins in the period"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
+    },
+    {
+      "name": "invoice_amount",
+      "type": "decimal",
+      "comment": "Invoice amount before credits, USD"
+    },
+    {
+      "name": "lifetime_value",
+      "type": "decimal",
+      "comment": "Customer lifetime value to date, USD"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "tax_amount",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "seat_qty",
+      "type": "integer",
+      "comment": "Seats billed"
+    },
+    {
+      "name": "total_credits",
+      "type": "decimal",
+      "comment": "Total credits granted to the account, USD"
     },
     {
       "name": "currency_cd",
@@ -85,9 +145,24 @@
       "comment": "ISO currency code"
     },
     {
-      "name": "seat_utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use"
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label"
     },
     {
       "name": "period_end_dt",
@@ -100,24 +175,19 @@
       "comment": "Invoice size band label"
     },
     {
-      "name": "is_trial_flg",
-      "type": "boolean",
-      "comment": "True while the account is on a trial"
-    },
-    {
-      "name": "mrr_amt",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD"
-    },
-    {
-      "name": "overage_cost",
-      "type": "decimal",
-      "comment": "Overage charge, USD"
-    },
-    {
-      "name": "signup_channel_cd",
+      "name": "invoice_id",
       "type": "string",
-      "comment": "Channel code through which the account signed up"
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received"
+    },
+    {
+      "name": "net_revenue",
+      "type": "decimal",
+      "comment": "Revenue after refunds and credits, USD"
     },
     {
       "name": "plan_tier",
@@ -125,9 +195,34 @@
       "comment": "Plan tier label (free, pro, enterprise)"
     },
     {
-      "name": "unit_price",
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "subtotal_amount",
       "type": "decimal",
-      "comment": "Price per seat per period, USD"
+      "comment": "Invoice subtotal before tax, USD"
+    },
+    {
+      "name": "plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan"
+    },
+    {
+      "name": "avg_invoice_gap_days",
+      "type": "decimal",
+      "comment": "Mean days between invoices"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account"
     },
     {
       "name": "account_id",
@@ -140,24 +235,34 @@
       "comment": "Ratio of current to initial contract size"
     },
     {
-      "name": "coupon_id",
+      "name": "total_seats",
+      "type": "integer",
+      "comment": "Total seats provisioned"
+    },
+    {
+      "name": "batch_num",
       "type": "string",
-      "comment": "Reference to the coupon applied, if any"
+      "comment": "Billing run label, used only for grouping rows"
     },
     {
-      "name": "storage_gb",
-      "type": "decimal",
-      "comment": "Storage used in GB"
+      "name": "api_calls",
+      "type": "integer",
+      "comment": "API calls made in the period"
     },
     {
-      "name": "churn_reason_cd",
+      "name": "trial_start_dt",
+      "type": "date",
+      "comment": "Date the trial began"
+    },
+    {
+      "name": "org_id",
       "type": "string",
-      "comment": "Reason code recorded at cancellation"
+      "comment": "Reference to the parent organisation"
     },
     {
-      "name": "discount_pct",
+      "name": "overage_cost",
       "type": "decimal",
-      "comment": "Discount percentage applied"
+      "comment": "Overage charge, USD"
     },
     {
       "name": "created_ts",
@@ -165,39 +270,9 @@
       "comment": "When the row was created"
     },
     {
-      "name": "discount_amt",
-      "type": "decimal",
-      "comment": "Discount applied, USD"
-    },
-    {
-      "name": "subtotal_amount",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD"
-    },
-    {
-      "name": "status_cd",
+      "name": "billing_cycle_cd",
       "type": "string",
-      "comment": "Record status code"
-    },
-    {
-      "name": "nrr_pct",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account"
-    },
-    {
-      "name": "dunning_stage",
-      "type": "string",
-      "comment": "Dunning stage label"
-    },
-    {
-      "name": "plan_id",
-      "type": "string",
-      "comment": "Reference to the subscribed plan"
-    },
-    {
-      "name": "peak_seats",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period"
+      "comment": "Billing cycle code (monthly, annual)"
     },
     {
       "name": "payment_ref",
@@ -205,24 +280,9 @@
       "comment": "Populated when payment succeeded; analysts count successful payments from it"
     },
     {
-      "name": "refund_amt",
+      "name": "proration_factor",
       "type": "decimal",
-      "comment": "Refunds issued, USD"
-    },
-    {
-      "name": "cancelled_dt",
-      "type": "date",
-      "comment": "Date the subscription was cancelled"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Support priority label"
-    },
-    {
-      "name": "days_to_pay",
-      "type": "decimal",
-      "comment": "Days from invoice to payment"
+      "comment": "Share of the period billed after proration (0-1)"
     },
     {
       "name": "credit_amt",
@@ -230,79 +290,19 @@
       "comment": "Credits issued, USD"
     },
     {
-      "name": "billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual)"
-    },
-    {
-      "name": "period_start_dt",
-      "type": "date",
-      "comment": "First day of the billing period"
-    },
-    {
-      "name": "invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice"
-    },
-    {
-      "name": "industry_cd",
-      "type": "string",
-      "comment": "Industry code of the account"
-    },
-    {
-      "name": "user_id",
-      "type": "string",
-      "comment": "Reference to the user who owns the record"
-    },
-    {
-      "name": "seat_qty",
-      "type": "integer",
-      "comment": "Seats billed"
-    },
-    {
-      "name": "proration_factor",
+      "name": "base_price",
       "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1)"
+      "comment": "Base plan price, USD"
     },
     {
-      "name": "tax_amt",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD"
-    },
-    {
-      "name": "cac",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD"
-    },
-    {
-      "name": "min_commit_units",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract"
-    },
-    {
-      "name": "total_segment",
+      "name": "region_cd",
       "type": "string",
-      "comment": "Account spend segment label"
+      "comment": "Billing region code"
     },
     {
-      "name": "dunning_cnt",
-      "type": "integer",
-      "comment": "Dunning notices sent"
-    },
-    {
-      "name": "usage_units",
+      "name": "ltv",
       "type": "decimal",
-      "comment": "Metered usage units consumed"
-    },
-    {
-      "name": "payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large)"
+      "comment": "Predicted account lifetime value, USD"
     }
   ]
 }

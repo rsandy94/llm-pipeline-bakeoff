@@ -10,164 +10,9 @@
       "comment": "Unique identifier of the seat daily row"
     },
     {
-      "name": "invoice_total",
+      "name": "total_credits",
       "type": "decimal",
-      "comment": "Total invoiced, USD"
-    },
-    {
-      "name": "expansion_factor",
-      "type": "decimal",
-      "comment": "Ratio of current to initial contract size"
-    },
-    {
-      "name": "org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation"
-    },
-    {
-      "name": "billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual)"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice"
-    },
-    {
-      "name": "payer_ref",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
-    },
-    {
-      "name": "is_trial_flg",
-      "type": "boolean",
-      "comment": "True while the account is on a trial"
-    },
-    {
-      "name": "arr_amt",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD"
-    },
-    {
-      "name": "plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
-    },
-    {
-      "name": "coupon_id",
-      "type": "string",
-      "comment": "Reference to the coupon applied, if any"
-    },
-    {
-      "name": "invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice"
-    },
-    {
-      "name": "cac",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD"
-    },
-    {
-      "name": "tax_amt",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD"
-    },
-    {
-      "name": "ltv",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large)"
-    },
-    {
-      "name": "payment_attempts",
-      "type": "integer",
-      "comment": "Payment attempts made"
-    },
-    {
-      "name": "nrr_pct",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account"
-    },
-    {
-      "name": "mrr_amt",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD"
-    },
-    {
-      "name": "days_to_pay",
-      "type": "decimal",
-      "comment": "Days from invoice to payment"
-    },
-    {
-      "name": "subtotal_amount",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD"
-    },
-    {
-      "name": "credit_amt",
-      "type": "decimal",
-      "comment": "Credits issued, USD"
-    },
-    {
-      "name": "created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created"
-    },
-    {
-      "name": "account_id",
-      "type": "string",
-      "comment": "Reference to the customer account"
-    },
-    {
-      "name": "tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code"
-    },
-    {
-      "name": "overage_cost",
-      "type": "decimal",
-      "comment": "Overage charge, USD"
-    },
-    {
-      "name": "paid_ts",
-      "type": "timestamp",
-      "comment": "When payment was received"
-    },
-    {
-      "name": "churn_rate",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1)"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Support priority label"
-    },
-    {
-      "name": "payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code"
-    },
-    {
-      "name": "gross_margin_pct",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account"
-    },
-    {
-      "name": "signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Record status code"
+      "comment": "Total credits granted to the account, USD"
     },
     {
       "name": "dunning_stage",
@@ -175,14 +20,169 @@
       "comment": "Dunning stage label"
     },
     {
-      "name": "unit_price",
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive"
+    },
+    {
+      "name": "support_cost",
       "type": "decimal",
-      "comment": "Price per seat per period, USD"
+      "comment": "Support cost attributed to the account, USD"
+    },
+    {
+      "name": "refund_amt",
+      "type": "decimal",
+      "comment": "Refunds issued, USD"
+    },
+    {
+      "name": "period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period"
+    },
+    {
+      "name": "currency_cd",
+      "type": "string",
+      "comment": "ISO currency code"
+    },
+    {
+      "name": "num_integrations",
+      "type": "integer",
+      "comment": "Integrations enabled"
+    },
+    {
+      "name": "amount_paid",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Invoice size band label"
+    },
+    {
+      "name": "subtotal_amount",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD"
     },
     {
       "name": "renewed_dt",
       "type": "date",
       "comment": "Date of the latest renewal"
+    },
+    {
+      "name": "discount_pct",
+      "type": "decimal",
+      "comment": "Discount percentage applied"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation"
+    },
+    {
+      "name": "avg_invoice_gap_days",
+      "type": "decimal",
+      "comment": "Mean days between invoices"
+    },
+    {
+      "name": "amount_due",
+      "type": "decimal",
+      "comment": "Amount due on the invoice, USD"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows"
+    },
+    {
+      "name": "billed_ts",
+      "type": "timestamp",
+      "comment": "When the invoice was issued"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "comment": "Reference to the subscription"
+    },
+    {
+      "name": "support_tickets",
+      "type": "integer",
+      "comment": "Support tickets opened in the period"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "min_commit_units",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "hosting_cost",
+      "type": "decimal",
+      "comment": "Hosting cost attributed to the account, USD"
+    },
+    {
+      "name": "list_price",
+      "type": "decimal",
+      "comment": "List price per seat, USD"
+    },
+    {
+      "name": "plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan"
+    },
+    {
+      "name": "payer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+    },
+    {
+      "name": "industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account"
+    },
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
     }
   ]
 }

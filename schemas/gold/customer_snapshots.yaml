@@ -3,7 +3,7 @@ semantic_models:
   description: 'Synthetic retail table: customer snapshots.'
   model: ref('customer_snapshots')
   defaults:
-    agg_time_dimension: delivered_dt
+    agg_time_dimension: cancelled_ts
   entities:
   - name: customer_snapshot
     type: primary
@@ -11,83 +11,83 @@ semantic_models:
   - name: basket
     type: foreign
     expr: basket_id
-  - name: customer
+  - name: promo
     type: foreign
-    expr: customer_id
-  - name: store
+    expr: promo_id
+  - name: product
     type: foreign
-    expr: store_id
+    expr: product_id
   dimensions:
-  - name: cost_center_cd
-    type: categorical
-  - name: size
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: channel_cd
-    type: categorical
   - name: total_segment
     type: categorical
-  - name: loyalty_tier
+  - name: device_type
     type: categorical
-  - name: price_tier
+  - name: value_bucket
     type: categorical
-  - name: is_gift_flg
+  - name: coupon_cd
     type: categorical
-  - name: delivered_dt
+  - name: color
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: cancelled_ts
     type: time
     type_params:
       time_granularity: day
-  - name: payment_ts
+  - name: order_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: line_total
-    description: Extended line value, USD
-    agg: sum
-    expr: line_total
-  - name: return_rate
-    description: Share of the customer's past orders that were returned (0-1)
-    agg: average
-    expr: return_rate
   - name: item_qty
     description: Units ordered
     agg: sum
     expr: item_qty
-  - name: items_cnt
-    description: Number of line items in the order
-    agg: sum
-    expr: items_cnt
-  - name: gross_amount
-    description: Gross order value before discounts, USD
-    agg: sum
-    expr: gross_amount
-  - name: discount_factor
-    description: Multiplier applied to list price (1.0 means no discount)
+  - name: returned_ref
+    description: Populated only when the order was returned; analysts count returns from it
+    agg: count
+    expr: returned_ref
+  - name: avg_discount_pct
+    description: Customer's mean discount percentage to date
     agg: average
-    expr: discount_factor
-  - name: satisfaction
-    description: Customer satisfaction rating (1-5) given for the order
+    expr: avg_discount_pct
+  - name: ltv
+    description: Predicted customer lifetime value at order time, USD
     agg: average
-    expr: satisfaction
-  - name: peak_basket_size
-    description: Largest basket size seen in the session
-    agg: max
-    expr: peak_basket_size
-  - name: net_amt
-    description: Order value after discounts, USD
+    expr: ltv
+  - name: total_discount
+    description: Sum of all discounts given on the order, USD
     agg: sum
-    expr: net_amt
+    expr: total_discount
+  - name: payment_amount
+    description: Amount captured at payment, USD
+    agg: sum
+    expr: payment_amount
+  - name: refund_amount
+    description: Refund issued for the order, USD
+    agg: sum
+    expr: refund_amount
+  - name: num_items
+    description: Number of distinct items in the order
+    agg: sum
+    expr: num_items
+  - name: sum_points_redeemed
+    description: Loyalty points redeemed on the order
+    agg: sum
+    expr: sum_points_redeemed
+  - name: cart_abandon_pct
+    description: Percentage of the customer's carts abandoned in the last 90 days
+    agg: average
+    expr: cart_abandon_pct
+  - name: order_value
+    description: Value of the order, USD
+    agg: sum
+    expr: order_value
   - name: avg_item_value
     description: Mean value of the items in the order, USD
     agg: average
     expr: avg_item_value
-  - name: earliest_promise_days
-    description: Fastest delivery promise offered, in days
-    agg: min
-    expr: earliest_promise_days
-  - name: buyer_ref
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
-    agg: count_distinct
-    expr: buyer_ref

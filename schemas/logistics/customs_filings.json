@@ -10,64 +10,9 @@
       "comment": "Unique identifier of the customs filing row"
     },
     {
-      "name": "hazmat_flg",
-      "type": "boolean",
-      "comment": "True when the shipment carries hazardous material"
-    },
-    {
-      "name": "load_factor",
-      "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1)"
-    },
-    {
-      "name": "sum_insured_band",
+      "name": "incoterm_cd",
       "type": "string",
-      "comment": "Insured sum band label"
-    },
-    {
-      "name": "scan_ts",
-      "type": "timestamp",
-      "comment": "When the latest scan happened"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows"
-    },
-    {
-      "name": "customs_duty_amt",
-      "type": "decimal",
-      "comment": "Customs duty paid, USD"
-    },
-    {
-      "name": "delivery_ts",
-      "type": "timestamp",
-      "comment": "When the shipment was delivered"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Shipper volume segment label"
-    },
-    {
-      "name": "driver_ref",
-      "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
-    },
-    {
-      "name": "transit_days",
-      "type": "decimal",
-      "comment": "Days in transit"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code billed for the shipment"
-    },
-    {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Declared shipment size band label"
+      "comment": "Incoterm code of the contract"
     },
     {
       "name": "dest_country_cd",
@@ -75,19 +20,24 @@
       "comment": "Destination country code"
     },
     {
-      "name": "piece_qty",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment"
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
     },
     {
-      "name": "distance_km",
-      "type": "decimal",
-      "comment": "Distance travelled in km"
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
     },
     {
-      "name": "dwell_hrs",
+      "name": "revenue_per_km",
       "type": "decimal",
-      "comment": "Hours the shipment waited at a hub"
+      "comment": "Revenue earned per km on the leg, USD"
+    },
+    {
+      "name": "customs_cleared_dt",
+      "type": "date",
+      "comment": "Date customs clearance completed"
     },
     {
       "name": "handoffs",
@@ -95,24 +45,74 @@
       "comment": "Number of hub handoffs"
     },
     {
-      "name": "origin_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment started"
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
     },
     {
-      "name": "vehicle_id",
-      "type": "string",
-      "comment": "Reference to the vehicle used"
-    },
-    {
-      "name": "utilization_pct",
+      "name": "lead_time_hrs",
       "type": "decimal",
-      "comment": "Percentage of hub capacity used"
+      "comment": "Hours between booking and pickup"
     },
     {
-      "name": "fuel_l",
+      "name": "hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material"
+    },
+    {
+      "name": "customs_duty_amt",
       "type": "decimal",
-      "comment": "Fuel used in litres"
+      "comment": "Customs duty paid, USD"
+    },
+    {
+      "name": "net_revenue",
+      "type": "decimal",
+      "comment": "Revenue after carrier payout, USD"
+    },
+    {
+      "name": "transit_days",
+      "type": "decimal",
+      "comment": "Days in transit"
+    },
+    {
+      "name": "cargo_value",
+      "type": "decimal",
+      "comment": "Value of the cargo, USD"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Operating region code"
+    },
+    {
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue earned on the shipment, USD"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "route_id",
+      "type": "string",
+      "comment": "Reference to the planned route"
+    },
+    {
+      "name": "pickup_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was picked up"
+    },
+    {
+      "name": "carrier_id",
+      "type": "string",
+      "comment": "Reference to the carrier moving the shipment"
     }
   ]
 }

@@ -10,99 +10,39 @@
       "comment": "Unique identifier of the user daily activity row"
     },
     {
-      "name": "batch_num",
+      "name": "os_cd",
       "type": "string",
-      "comment": "Ingestion batch label, used only for grouping rows"
+      "comment": "Operating system code"
     },
     {
-      "name": "total_events",
+      "name": "view_count",
       "type": "integer",
-      "comment": "Events seen in the session"
+      "comment": "Views recorded"
     },
     {
-      "name": "received_ts",
+      "name": "avg_scroll_px",
+      "type": "decimal",
+      "comment": "Mean pixels scrolled per page"
+    },
+    {
+      "name": "experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "event_ts",
       "type": "timestamp",
-      "comment": "When the server received the event"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Notification priority label"
-    },
-    {
-      "name": "bytes_sent",
-      "type": "integer",
-      "comment": "Bytes sent by the client"
-    },
-    {
-      "name": "min_fps",
-      "type": "decimal",
-      "comment": "Lowest frames per second observed"
-    },
-    {
-      "name": "page_views",
-      "type": "integer",
-      "comment": "Pages viewed"
-    },
-    {
-      "name": "retention_factor",
-      "type": "decimal",
-      "comment": "Modelled retention multiplier for the user"
-    },
-    {
-      "name": "is_new_user_flg",
-      "type": "boolean",
-      "comment": "True on the user's first session"
-    },
-    {
-      "name": "campaign_id",
-      "type": "string",
-      "comment": "Reference to the campaign that brought the user"
-    },
-    {
-      "name": "browser_cd",
-      "type": "string",
-      "comment": "Browser code"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code that owns the feature"
-    },
-    {
-      "name": "bytes_recv",
-      "type": "integer",
-      "comment": "Bytes received by the client"
-    },
-    {
-      "name": "scroll_depth_pct",
-      "type": "decimal",
-      "comment": "Percentage of the page scrolled"
-    },
-    {
-      "name": "last_active_dt",
-      "type": "date",
-      "comment": "Most recent date the user was active"
-    },
-    {
-      "name": "user_id",
-      "type": "string",
-      "comment": "Reference to the user who triggered the event"
-    },
-    {
-      "name": "ttfb_ms",
-      "type": "decimal",
-      "comment": "Time to first byte in ms"
-    },
-    {
-      "name": "purchase_amount",
-      "type": "decimal",
-      "comment": "Purchase amount in the event, USD"
-    },
-    {
-      "name": "event_cnt",
-      "type": "integer",
-      "comment": "Events recorded in the row"
+      "comment": "When the event happened on the device"
     },
     {
       "name": "platform_cd",
@@ -110,9 +50,69 @@
       "comment": "Platform code (ios, android, web)"
     },
     {
-      "name": "referrer_cd",
+      "name": "refund_amount",
+      "type": "decimal",
+      "comment": "Refund tied to the event, USD"
+    },
+    {
+      "name": "total_clicks",
+      "type": "integer",
+      "comment": "Total clicks in the session"
+    },
+    {
+      "name": "batch_num",
       "type": "string",
-      "comment": "Referrer code"
+      "comment": "Ingestion batch label, used only for grouping rows"
+    },
+    {
+      "name": "app_version",
+      "type": "string",
+      "comment": "App version string"
+    },
+    {
+      "name": "qty_removed",
+      "type": "integer",
+      "comment": "Items removed from the cart"
+    },
+    {
+      "name": "sum_scroll_px",
+      "type": "integer",
+      "comment": "Pixels scrolled in the session"
+    },
+    {
+      "name": "total_duration_secs",
+      "type": "decimal",
+      "comment": "Total time spent in seconds"
+    },
+    {
+      "name": "feature_id",
+      "type": "string",
+      "comment": "Reference to the product feature involved"
+    },
+    {
+      "name": "visitor_ref",
+      "type": "string",
+      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
+    },
+    {
+      "name": "lifetime_value",
+      "type": "decimal",
+      "comment": "User lifetime value to date, USD"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "session_start_ts",
+      "type": "timestamp",
+      "comment": "When the session started"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who triggered the event"
     }
   ]
 }

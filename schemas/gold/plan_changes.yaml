@@ -3,144 +3,144 @@ semantic_models:
   description: 'Synthetic saas table: plan changes.'
   model: ref('plan_changes')
   defaults:
-    agg_time_dimension: paid_ts
+    agg_time_dimension: trial_start_dt
   entities:
   - name: plan_change
     type: primary
     expr: plan_change_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
+  - name: subscription
+    type: foreign
+    expr: subscription_id
+  - name: plan
+    type: foreign
+    expr: plan_id
   - name: org
     type: foreign
     expr: org_id
-  - name: coupon
-    type: foreign
-    expr: coupon_id
-  - name: account
-    type: foreign
-    expr: account_id
-  - name: user
-    type: foreign
-    expr: user_id
   dimensions:
-  - name: billing_cycle_cd
-    type: categorical
-  - name: tax_cd
-    type: categorical
-  - name: region_cd
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: plan_tier
-    type: categorical
-  - name: churn_reason_cd
-    type: categorical
-  - name: is_trial_flg
-    type: categorical
-  - name: batch_num
-    type: categorical
-  - name: total_segment
-    type: categorical
-  - name: signup_channel_cd
-    type: categorical
-  - name: payment_method_cd
-    type: categorical
   - name: industry_cd
+    type: categorical
+  - name: amount_band
     type: categorical
   - name: status_cd
     type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: size
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: billing_cycle_cd
+    type: categorical
+  - name: trial_start_dt
+    type: time
+    type_params:
+      time_granularity: day
   - name: paid_ts
     type: time
     type_params:
       time_granularity: day
-  - name: cancelled_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: billed_ts
+  - name: period_end_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: expansion_factor
-    description: Ratio of current to initial contract size
-    agg: average
-    expr: expansion_factor
-  - name: proration_factor
-    description: Share of the period billed after proration (0-1)
-    agg: average
-    expr: proration_factor
-  - name: arr_amt
-    description: Annualised recurring revenue, USD
+  - name: total_seats
+    description: Total seats provisioned
     agg: sum
-    expr: arr_amt
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
-  - name: gross_margin_pct
-    description: Gross margin percentage on the account
-    agg: average
-    expr: gross_margin_pct
-  - name: ltv
-    description: Predicted account lifetime value, USD
-    agg: average
-    expr: ltv
-  - name: overage_cost
-    description: Overage charge, USD
-    agg: sum
-    expr: overage_cost
-  - name: mrr_amt
-    description: Monthly recurring revenue, USD
-    agg: sum
-    expr: mrr_amt
-  - name: discount_pct
-    description: Discount percentage applied
-    agg: average
-    expr: discount_pct
+    expr: total_seats
   - name: invoice_total
     description: Total invoiced, USD
     agg: sum
     expr: invoice_total
-  - name: days_to_pay
-    description: Days from invoice to payment
+  - name: invoice_amount
+    description: Invoice amount before credits, USD
+    agg: sum
+    expr: invoice_amount
+  - name: storage_gb
+    description: Storage used in GB
+    agg: sum
+    expr: storage_gb
+  - name: list_price
+    description: List price per seat, USD
     agg: average
-    expr: days_to_pay
-  - name: refund_amt
-    description: Refunds issued, USD
-    agg: sum
-    expr: refund_amt
-  - name: discount_amt
-    description: Discount applied, USD
-    agg: sum
-    expr: discount_amt
+    expr: list_price
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor
   - name: seat_qty
     description: Seats billed
     agg: sum
     expr: seat_qty
-  - name: peak_seats
-    description: Highest number of seats active in the period
-    agg: max
-    expr: peak_seats
-  - name: nrr_pct
-    description: Net revenue retention percentage for the account
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: ltv
+    description: Predicted account lifetime value, USD
     agg: average
-    expr: nrr_pct
-  - name: tax_amt
-    description: Tax on the invoice, USD
+    expr: ltv
+  - name: num_licenses
+    description: Licenses issued
     agg: sum
-    expr: tax_amt
-  - name: seat_utilization_pct
-    description: Percentage of purchased seats in active use
+    expr: num_licenses
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: days_to_pay
+    description: Days from invoice to payment
     agg: average
-    expr: seat_utilization_pct
-  - name: usage_units
-    description: Metered usage units consumed
-    agg: sum
-    expr: usage_units
-  - name: payment_attempts
-    description: Payment attempts made
-    agg: sum
-    expr: payment_attempts
+    expr: days_to_pay
   - name: credit_amt
     description: Credits issued, USD
     agg: sum
     expr: credit_amt
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: login_count
+    description: Logins in the period
+    agg: sum
+    expr: login_count
+  - name: amount_due
+    description: Amount due on the invoice, USD
+    agg: sum
+    expr: amount_due
+  - name: usage_units
+    description: Metered usage units consumed
+    agg: sum
+    expr: usage_units
+  - name: support_cost
+    description: Support cost attributed to the account, USD
+    agg: sum
+    expr: support_cost
+  - name: min_commit_units
+    description: Minimum committed usage units in the contract
+    agg: min
+    expr: min_commit_units
+  - name: qty_purchased
+    description: Add-on units purchased
+    agg: sum
+    expr: qty_purchased
+  - name: support_tickets
+    description: Support tickets opened in the period
+    agg: sum
+    expr: support_tickets

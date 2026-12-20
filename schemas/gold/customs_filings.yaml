@@ -3,78 +3,78 @@ semantic_models:
   description: 'Synthetic logistics table: customs filings.'
   model: ref('customs_filings')
   defaults:
-    agg_time_dimension: scan_ts
+    agg_time_dimension: customs_cleared_dt
   entities:
   - name: customs_filing
     type: primary
     expr: customs_filing_id
-  - name: origin_hub
+  - name: route
     type: foreign
-    expr: origin_hub_id
-  - name: vehicle
+    expr: route_id
+  - name: carrier
     type: foreign
-    expr: vehicle_id
+    expr: carrier_id
   dimensions:
-  - name: hazmat_flg
-    type: categorical
-  - name: sum_insured_band
-    type: categorical
-  - name: batch_num
-    type: categorical
-  - name: total_segment
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: amount_band
+  - name: incoterm_cd
     type: categorical
   - name: dest_country_cd
     type: categorical
-  - name: scan_ts
+  - name: mode_cd
+    type: categorical
+  - name: equip_size
+    type: categorical
+  - name: hazmat_flg
+    type: categorical
+  - name: service_level_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: customs_cleared_dt
     type: time
     type_params:
       time_granularity: day
-  - name: delivery_ts
+  - name: pickup_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
+  - name: revenue_per_km
+    description: Revenue earned per km on the leg, USD
     agg: average
-    expr: load_factor
-  - name: customs_duty_amt
-    description: Customs duty paid, USD
-    agg: sum
-    expr: customs_duty_amt
-  - name: driver_ref
-    description: Driver on the leg, always populated; analysts count distinct drivers from it
-    agg: count_distinct
-    expr: driver_ref
-  - name: transit_days
-    description: Days in transit
-    agg: average
-    expr: transit_days
-  - name: piece_qty
-    description: Number of pieces in the shipment
-    agg: sum
-    expr: piece_qty
-  - name: distance_km
-    description: Distance travelled in km
-    agg: sum
-    expr: distance_km
-  - name: dwell_hrs
-    description: Hours the shipment waited at a hub
-    agg: average
-    expr: dwell_hrs
+    expr: revenue_per_km
   - name: handoffs
     description: Number of hub handoffs
     agg: sum
     expr: handoffs
-  - name: utilization_pct
-    description: Percentage of hub capacity used
-    agg: average
-    expr: utilization_pct
-  - name: fuel_l
-    description: Fuel used in litres
+  - name: stop_cnt
+    description: Number of intermediate stops
     agg: sum
-    expr: fuel_l
+    expr: stop_cnt
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
+    agg: sum
+    expr: customs_duty_amt
+  - name: net_revenue
+    description: Revenue after carrier payout, USD
+    agg: sum
+    expr: net_revenue
+  - name: transit_days
+    description: Days in transit
+    agg: average
+    expr: transit_days
+  - name: cargo_value
+    description: Value of the cargo, USD
+    agg: sum
+    expr: cargo_value
+  - name: revenue_usd
+    description: Revenue earned on the shipment, USD
+    agg: sum
+    expr: revenue_usd
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor

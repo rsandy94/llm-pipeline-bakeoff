@@ -10,9 +10,44 @@
       "comment": "Unique identifier of the order line row"
     },
     {
-      "name": "packaging_wt_kg",
+      "name": "channel_cd",
+      "type": "string",
+      "comment": "Sales channel code (web, app, store)"
+    },
+    {
+      "name": "loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Product size label"
+    },
+    {
+      "name": "return_dt",
+      "type": "date",
+      "comment": "Date a return was received"
+    },
+    {
+      "name": "warehouse_id",
+      "type": "string",
+      "comment": "Reference to the warehouse that fulfilled the order"
+    },
+    {
+      "name": "order_value",
       "type": "decimal",
-      "comment": "Packaging weight in kg"
+      "comment": "Value of the order, USD"
+    },
+    {
+      "name": "order_total",
+      "type": "decimal",
+      "comment": "Total charged for the order, USD"
+    },
+    {
+      "name": "refund_amount",
+      "type": "decimal",
+      "comment": "Refund issued for the order, USD"
     },
     {
       "name": "zip_cd",
@@ -20,29 +55,9 @@
       "comment": "Destination postal code"
     },
     {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Order size band label (S, M, L, XL)"
-    },
-    {
-      "name": "campaign_id",
-      "type": "string",
-      "comment": "Reference to the marketing campaign that drove the visit"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Fulfilment priority label (standard, express)"
-    },
-    {
-      "name": "order_revenue",
-      "type": "decimal",
-      "comment": "Recognised revenue for the order, USD"
-    },
-    {
-      "name": "margin_pct",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the order"
+      "name": "peak_basket_size",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session"
     },
     {
       "name": "order_ts",
@@ -55,9 +70,19 @@
       "comment": "Bucketed order value label"
     },
     {
-      "name": "return_rate",
+      "name": "gift_card_amount",
       "type": "decimal",
-      "comment": "Share of the customer's past orders that were returned (0-1)"
+      "comment": "Gift card value applied to the order, USD"
+    },
+    {
+      "name": "units_shipped",
+      "type": "integer",
+      "comment": "Units actually shipped"
+    },
+    {
+      "name": "item_price",
+      "type": "decimal",
+      "comment": "Price of the item at order time, USD"
     },
     {
       "name": "color",
@@ -65,54 +90,29 @@
       "comment": "Product colour name"
     },
     {
-      "name": "batch_num",
+      "name": "price_tier",
       "type": "string",
-      "comment": "Import batch label, used only for grouping rows"
+      "comment": "Pricing tier label applied to the item (standard, premium, clearance)"
     },
     {
-      "name": "item_qty",
-      "type": "integer",
-      "comment": "Units ordered"
-    },
-    {
-      "name": "created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created"
-    },
-    {
-      "name": "discount_factor",
+      "name": "product_cost",
       "type": "decimal",
-      "comment": "Multiplier applied to list price (1.0 means no discount)"
+      "comment": "Cost of the product to the retailer, USD"
     },
     {
-      "name": "promo_id",
+      "name": "cart_abandon_pct",
+      "type": "decimal",
+      "comment": "Percentage of the customer's carts abandoned in the last 90 days"
+    },
+    {
+      "name": "tax_amount",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD"
+    },
+    {
+      "name": "customer_id",
       "type": "string",
-      "comment": "Reference to the promotion applied, if any"
-    },
-    {
-      "name": "net_amt",
-      "type": "decimal",
-      "comment": "Order value after discounts, USD"
-    },
-    {
-      "name": "device_type",
-      "type": "string",
-      "comment": "Device used to place the order"
-    },
-    {
-      "name": "shipping_cost",
-      "type": "decimal",
-      "comment": "Shipping charge billed to the customer, USD"
-    },
-    {
-      "name": "ltv",
-      "type": "decimal",
-      "comment": "Predicted customer lifetime value at order time, USD"
-    },
-    {
-      "name": "handling_mins",
-      "type": "decimal",
-      "comment": "Minutes spent handling the order in the warehouse"
+      "comment": "Reference to the customer who placed the order"
     }
   ]
 }

@@ -10,39 +10,14 @@
       "comment": "Unique identifier of the session row"
     },
     {
-      "name": "bytes_recv",
-      "type": "integer",
-      "comment": "Bytes received by the client"
+      "name": "compute_cost",
+      "type": "decimal",
+      "comment": "Compute cost of serving the event, USD"
     },
     {
-      "name": "value_bucket",
+      "name": "campaign_id",
       "type": "string",
-      "comment": "Event value bucket label"
-    },
-    {
-      "name": "page_id",
-      "type": "string",
-      "comment": "Reference to the page or screen"
-    },
-    {
-      "name": "total_events",
-      "type": "integer",
-      "comment": "Events seen in the session"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Notification priority label"
-    },
-    {
-      "name": "frames_dropped",
-      "type": "integer",
-      "comment": "Frames dropped while rendering"
-    },
-    {
-      "name": "referrer_cd",
-      "type": "string",
-      "comment": "Referrer code"
+      "comment": "Reference to the campaign that brought the user"
     },
     {
       "name": "page_views",
@@ -50,19 +25,29 @@
       "comment": "Pages viewed"
     },
     {
-      "name": "received_ts",
-      "type": "timestamp",
-      "comment": "When the server received the event"
-    },
-    {
-      "name": "browser_cd",
+      "name": "country_cd",
       "type": "string",
-      "comment": "Browser code"
+      "comment": "Country code of the user"
     },
     {
-      "name": "crash_cnt",
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue attributed to the event, USD"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Pricing page tier label shown to the user"
+    },
+    {
+      "name": "search_count",
       "type": "integer",
-      "comment": "Crashes recorded"
+      "comment": "Searches run"
+    },
+    {
+      "name": "session_count",
+      "type": "integer",
+      "comment": "Sessions recorded"
     },
     {
       "name": "cost_center_cd",
@@ -70,24 +55,9 @@
       "comment": "Cost center code that owns the feature"
     },
     {
-      "name": "event_type",
-      "type": "string",
-      "comment": "Type of event (click, view, submit)"
-    },
-    {
-      "name": "cart_value",
+      "name": "refund_amount",
       "type": "decimal",
-      "comment": "Value of the cart at the time of the event, USD"
-    },
-    {
-      "name": "scroll_depth_pct",
-      "type": "decimal",
-      "comment": "Percentage of the page scrolled"
-    },
-    {
-      "name": "bytes_sent",
-      "type": "integer",
-      "comment": "Bytes sent by the client"
+      "comment": "Refund tied to the event, USD"
     },
     {
       "name": "experiment_id",
@@ -95,44 +65,74 @@
       "comment": "Reference to the experiment the user is enrolled in"
     },
     {
-      "name": "first_seen_dt",
-      "type": "date",
-      "comment": "Date the user was first seen"
+      "name": "event_cnt",
+      "type": "integer",
+      "comment": "Events recorded in the row"
     },
     {
-      "name": "load_ms",
+      "name": "session_start_ts",
+      "type": "timestamp",
+      "comment": "When the session started"
+    },
+    {
+      "name": "cart_value",
       "type": "decimal",
-      "comment": "Page or screen load time in ms"
+      "comment": "Value of the cart at the time of the event, USD"
     },
     {
-      "name": "platform_cd",
+      "name": "batch_num",
       "type": "string",
-      "comment": "Platform code (ios, android, web)"
+      "comment": "Ingestion batch label, used only for grouping rows"
     },
     {
-      "name": "retention_factor",
-      "type": "decimal",
-      "comment": "Modelled retention multiplier for the user"
-    },
-    {
-      "name": "ttfb_ms",
-      "type": "decimal",
-      "comment": "Time to first byte in ms"
-    },
-    {
-      "name": "account_id",
+      "name": "priority",
       "type": "string",
-      "comment": "Reference to the customer account"
+      "comment": "Notification priority label"
     },
     {
-      "name": "duration_secs",
+      "name": "ad_cost",
       "type": "decimal",
-      "comment": "Event or session duration in seconds"
+      "comment": "Advertising cost attributed to the event, USD"
     },
     {
-      "name": "os_cd",
+      "name": "avg_latency_ms",
+      "type": "decimal",
+      "comment": "Mean network latency in ms"
+    },
+    {
+      "name": "referrer_cd",
       "type": "string",
-      "comment": "Operating system code"
+      "comment": "Referrer code"
+    },
+    {
+      "name": "event_ts",
+      "type": "timestamp",
+      "comment": "When the event happened on the device"
+    },
+    {
+      "name": "page_id",
+      "type": "string",
+      "comment": "Reference to the page or screen"
+    },
+    {
+      "name": "item_price",
+      "type": "decimal",
+      "comment": "Price of the item in the event, USD"
+    },
+    {
+      "name": "error_cnt",
+      "type": "integer",
+      "comment": "Errors recorded"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "browser_cd",
+      "type": "string",
+      "comment": "Browser code"
     }
   ]
 }

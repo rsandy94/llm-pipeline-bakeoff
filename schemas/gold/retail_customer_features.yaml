@@ -3,198 +3,202 @@ semantic_models:
   description: Synthetic retail feature table, one row per entity.
   model: ref('retail_customer_features')
   defaults:
-    agg_time_dimension: order_ts
+    agg_time_dimension: first_return_dt
   entities:
   - name: customer
     type: primary
     expr: customer_id
-  - name: campaign
-    type: foreign
-    expr: campaign_id
-  - name: parent_customer
-    type: foreign
-    expr: parent_customer_id
-  - name: parent_product
-    type: foreign
-    expr: parent_product_id
-  - name: related_store
-    type: foreign
-    expr: related_store_id
-  - name: parent_warehouse
-    type: foreign
-    expr: parent_warehouse_id
-  - name: parent_promo
-    type: foreign
-    expr: parent_promo_id
   - name: warehouse
     type: foreign
     expr: warehouse_id
-  - name: related_warehouse
+  - name: parent_product
     type: foreign
-    expr: related_warehouse_id
+    expr: parent_product_id
+  - name: store
+    type: foreign
+    expr: store_id
+  - name: related_promo
+    type: foreign
+    expr: related_promo_id
   - name: sales_rep
     type: foreign
     expr: sales_rep_id
+  - name: related_warehouse
+    type: foreign
+    expr: related_warehouse_id
+  - name: related_campaign
+    type: foreign
+    expr: related_campaign_id
+  - name: parent_warehouse
+    type: foreign
+    expr: parent_warehouse_id
+  - name: campaign
+    type: foreign
+    expr: campaign_id
   - name: parent_sales_rep
     type: foreign
     expr: parent_sales_rep_id
-  - name: basket
+  - name: parent_promo
     type: foreign
-    expr: basket_id
+    expr: parent_promo_id
+  - name: parent_customer
+    type: foreign
+    expr: parent_customer_id
   - name: product
     type: foreign
     expr: product_id
   - name: parent_store
     type: foreign
     expr: parent_store_id
-  - name: related_promo
+  - name: basket
     type: foreign
-    expr: related_promo_id
+    expr: basket_id
   - name: promo
     type: foreign
     expr: promo_id
-  - name: related_campaign
-    type: foreign
-    expr: related_campaign_id
-  - name: parent_campaign
-    type: foreign
-    expr: parent_campaign_id
-  - name: store
-    type: foreign
-    expr: store_id
   - name: parent_basket
     type: foreign
     expr: parent_basket_id
+  - name: parent_campaign
+    type: foreign
+    expr: parent_campaign_id
+  - name: related_customer
+    type: foreign
+    expr: related_customer_id
   dimensions:
-  - name: last_price_tier
+  - name: channel_cd
     type: categorical
-  - name: first_ship_method_cd
+  - name: prev_size
     type: categorical
-  - name: is_gift_flg
+  - name: first_device_type
     type: categorical
   - name: country_cd
     type: categorical
-  - name: total_segment
+  - name: device_type
     type: categorical
-  - name: first_priority
+  - name: prev_channel_cd
     type: categorical
-  - name: prev_amount_band
+  - name: first_payment_method_cd
+    type: categorical
+  - name: prev_currency_cd
+    type: categorical
+  - name: prev_is_gift_flg
+    type: categorical
+  - name: first_price_tier
+    type: categorical
+  - name: first_zip_cd
+    type: categorical
+  - name: first_country_cd
+    type: categorical
+  - name: first_is_gift_flg
+    type: categorical
+  - name: value_bucket
+    type: categorical
+  - name: prev_ship_method_cd
+    type: categorical
+  - name: first_total_segment
+    type: categorical
+  - name: first_amount_band
+    type: categorical
+  - name: last_ship_method_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: prev_color
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: first_size
+    type: categorical
+  - name: first_status_cd
+    type: categorical
+  - name: first_channel_cd
     type: categorical
   - name: prev_batch_num
     type: categorical
-  - name: first_coupon_cd
+  - name: prev_payment_method_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: prev_coupon_cd
+    type: categorical
+  - name: loyalty_tier
+    type: categorical
+  - name: last_cost_center_cd
+    type: categorical
+  - name: total_segment
     type: categorical
   - name: prev_loyalty_tier
     type: categorical
   - name: first_loyalty_tier
     type: categorical
-  - name: price_tier
-    type: categorical
-  - name: first_amount_band
-    type: categorical
-  - name: loyalty_tier
-    type: categorical
-  - name: amount_band
-    type: categorical
-  - name: device_type
-    type: categorical
-  - name: prev_coupon_cd
-    type: categorical
-  - name: prev_zip_cd
-    type: categorical
-  - name: payment_method_cd
-    type: categorical
-  - name: prev_value_bucket
-    type: categorical
-  - name: prev_ship_method_cd
-    type: categorical
-  - name: prev_size
-    type: categorical
-  - name: size
-    type: categorical
-  - name: prev_color
-    type: categorical
-  - name: currency_cd
-    type: categorical
-  - name: prev_is_gift_flg
-    type: categorical
-  - name: color
-    type: categorical
-  - name: first_value_bucket
-    type: categorical
-  - name: first_cost_center_cd
-    type: categorical
-  - name: prev_cost_center_cd
-    type: categorical
-  - name: prev_channel_cd
-    type: categorical
-  - name: first_zip_cd
-    type: categorical
-  - name: zip_cd
-    type: categorical
-  - name: first_payment_method_cd
-    type: categorical
-  - name: first_device_type
-    type: categorical
-  - name: first_country_cd
-    type: categorical
-  - name: first_color
-    type: categorical
-  - name: prev_status_cd
-    type: categorical
-  - name: channel_cd
+  - name: first_coupon_cd
     type: categorical
   - name: prev_price_tier
     type: categorical
-  - name: prev_country_cd
+  - name: prev_cost_center_cd
     type: categorical
-  - name: prev_payment_method_cd
+  - name: first_priority
     type: categorical
-  - name: status_cd
+  - name: size
     type: categorical
-  - name: cost_center_cd
+  - name: zip_cd
     type: categorical
-  - name: first_currency_cd
+  - name: first_ship_method_cd
     type: categorical
-  - name: prev_priority
-    type: categorical
-  - name: first_price_tier
-    type: categorical
-  - name: prev_total_segment
-    type: categorical
-  - name: first_size
-    type: categorical
-  - name: coupon_cd
-    type: categorical
-  - name: first_channel_cd
-    type: categorical
-  - name: last_currency_cd
-    type: categorical
-  - name: ship_method_cd
+  - name: first_cost_center_cd
     type: categorical
   - name: first_batch_num
     type: categorical
-  - name: first_status_cd
+  - name: coupon_cd
     type: categorical
-  - name: priority
+  - name: prev_status_cd
     type: categorical
-  - name: batch_num
+  - name: first_value_bucket
     type: categorical
-  - name: first_is_gift_flg
+  - name: prev_priority
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: first_currency_cd
+    type: categorical
+  - name: prev_amount_band
+    type: categorical
+  - name: ship_method_cd
+    type: categorical
+  - name: prev_value_bucket
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: prev_zip_cd
+    type: categorical
+  - name: prev_total_segment
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: prev_country_cd
+    type: categorical
+  - name: first_color
+    type: categorical
+  - name: cost_center_cd
     type: categorical
   - name: prev_device_type
     type: categorical
-  - name: first_total_segment
+  - name: is_gift_flg
     type: categorical
-  - name: value_bucket
+  - name: color
     type: categorical
-  - name: prev_currency_cd
-    type: categorical
-  - name: order_ts
+  - name: first_return_dt
     type: time
     type_params:
       time_granularity: day
-  - name: first_updated_ts
+  - name: cancelled_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_ship_dt
     type: time
     type_params:
       time_granularity: day
@@ -202,7 +206,31 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: first_payment_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_updated_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: order_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_delivered_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: return_dt
+    type: time
+    type_params:
+      time_granularity: day
   - name: first_order_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: created_ts
     type: time
     type_params:
       time_granularity: day
@@ -214,612 +242,584 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: first_return_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_cancelled_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: return_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: created_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_delivered_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: cancelled_ts
-    type: time
-    type_params:
-      time_granularity: day
   - name: delivered_dt
     type: time
     type_params:
       time_granularity: day
-  - name: first_payment_ts
-    type: time
-    type_params:
-      time_granularity: day
   measures:
-  - name: earliest_promise_days_90d
-    description: Fastest delivery promise offered, in days (trailing 90 days)
-    agg: min
-    expr: earliest_promise_days_90d
-  - name: loyalty_pts_7d
-    description: Loyalty points earned on the order (trailing 7 days)
-    agg: sum
-    expr: loyalty_pts_7d
-  - name: line_total_7d
-    description: Extended line value, USD (trailing 7 days)
-    agg: sum
-    expr: line_total_7d
-  - name: ltv_90d
-    description: Predicted customer lifetime value at order time, USD (trailing 90 days)
+  - name: avg_basket_size_7d
+    description: Customer's mean basket size to date (trailing 7 days)
     agg: average
-    expr: ltv_90d
-  - name: unit_price
-    description: List price per unit at order time, USD
-    agg: average
-    expr: unit_price
-  - name: margin_pct_7d
-    description: Gross margin percentage on the order (trailing 7 days)
-    agg: average
-    expr: margin_pct_7d
-  - name: unit_price_30d
-    description: List price per unit at order time, USD (trailing 30 days)
-    agg: average
-    expr: unit_price_30d
+    expr: avg_basket_size_7d
   - name: fulfil_hrs_7d
     description: Hours from payment to pick completion (trailing 7 days)
     agg: average
     expr: fulfil_hrs_7d
-  - name: fulfil_hrs
-    description: Hours from payment to pick completion
-    agg: average
-    expr: fulfil_hrs
-  - name: buyer_ref_90d
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 90 days)
-    agg: count_distinct
-    expr: buyer_ref_90d
-  - name: tax_amt_30d
-    description: Tax charged on the order, USD (trailing 30 days)
+  - name: tax_amount
+    description: Tax charged on the order, USD
     agg: sum
-    expr: tax_amt_30d
-  - name: line_total_90d
-    description: Extended line value, USD (trailing 90 days)
-    agg: sum
-    expr: line_total_90d
-  - name: gross_amount
-    description: Gross order value before discounts, USD
-    agg: sum
-    expr: gross_amount
-  - name: buyer_ref_7d
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 7 days)
-    agg: count_distinct
-    expr: buyer_ref_7d
-  - name: item_qty_180d
-    description: Units ordered (trailing 180 days)
-    agg: sum
-    expr: item_qty_180d
-  - name: satisfaction
-    description: Customer satisfaction rating (1-5) given for the order
-    agg: average
-    expr: satisfaction
-  - name: satisfaction_30d
-    description: Customer satisfaction rating (1-5) given for the order (trailing 30 days)
-    agg: average
-    expr: satisfaction_30d
-  - name: returned_ref_180d
-    description: Populated only when the order was returned; analysts count returns from it (trailing 180 days)
-    agg: count
-    expr: returned_ref_180d
-  - name: cart_abandon_pct_7d
-    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 7 days)
-    agg: average
-    expr: cart_abandon_pct_7d
-  - name: aov_365d
-    description: Customer's average order value to date, USD (trailing 365 days)
-    agg: average
-    expr: aov_365d
-  - name: avg_item_value_30d
-    description: Mean value of the items in the order, USD (trailing 30 days)
-    agg: average
-    expr: avg_item_value_30d
-  - name: loyalty_pts
-    description: Loyalty points earned on the order
-    agg: sum
-    expr: loyalty_pts
-  - name: satisfaction_180d
-    description: Customer satisfaction rating (1-5) given for the order (trailing 180 days)
-    agg: average
-    expr: satisfaction_180d
-  - name: items_cnt
-    description: Number of line items in the order
-    agg: sum
-    expr: items_cnt
-  - name: discount_amt_7d
-    description: Discount applied to the order, USD (trailing 7 days)
-    agg: sum
-    expr: discount_amt_7d
-  - name: items_cnt_7d
-    description: Number of line items in the order (trailing 7 days)
-    agg: sum
-    expr: items_cnt_7d
-  - name: return_rate_90d
-    description: Share of the customer's past orders that were returned (0-1) (trailing 90 days)
-    agg: average
-    expr: return_rate_90d
-  - name: aov
-    description: Customer's average order value to date, USD
-    agg: average
-    expr: aov
-  - name: aov_7d
-    description: Customer's average order value to date, USD (trailing 7 days)
-    agg: average
-    expr: aov_7d
-  - name: margin_pct_90d
-    description: Gross margin percentage on the order (trailing 90 days)
-    agg: average
-    expr: margin_pct_90d
-  - name: units_shipped_90d
-    description: Units actually shipped (trailing 90 days)
-    agg: sum
-    expr: units_shipped_90d
-  - name: item_qty_7d
-    description: Units ordered (trailing 7 days)
-    agg: sum
-    expr: item_qty_7d
-  - name: gross_amount_7d
-    description: Gross order value before discounts, USD (trailing 7 days)
-    agg: sum
-    expr: gross_amount_7d
-  - name: buyer_ref
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
-    agg: count_distinct
-    expr: buyer_ref
-  - name: net_amt_90d
-    description: Order value after discounts, USD (trailing 90 days)
-    agg: sum
-    expr: net_amt_90d
-  - name: net_amt_7d
-    description: Order value after discounts, USD (trailing 7 days)
-    agg: sum
-    expr: net_amt_7d
-  - name: item_qty_90d
-    description: Units ordered (trailing 90 days)
-    agg: sum
-    expr: item_qty_90d
-  - name: peak_basket_size_180d
-    description: Largest basket size seen in the session (trailing 180 days)
-    agg: max
-    expr: peak_basket_size_180d
-  - name: aov_90d
-    description: Customer's average order value to date, USD (trailing 90 days)
-    agg: average
-    expr: aov_90d
-  - name: ltv_30d
-    description: Predicted customer lifetime value at order time, USD (trailing 30 days)
-    agg: average
-    expr: ltv_30d
-  - name: earliest_promise_days_7d
-    description: Fastest delivery promise offered, in days (trailing 7 days)
-    agg: min
-    expr: earliest_promise_days_7d
-  - name: peak_basket_size_30d
-    description: Largest basket size seen in the session (trailing 30 days)
-    agg: max
-    expr: peak_basket_size_30d
-  - name: avg_item_value_90d
-    description: Mean value of the items in the order, USD (trailing 90 days)
-    agg: average
-    expr: avg_item_value_90d
-  - name: line_total_180d
-    description: Extended line value, USD (trailing 180 days)
-    agg: sum
-    expr: line_total_180d
-  - name: loyalty_pts_180d
-    description: Loyalty points earned on the order (trailing 180 days)
-    agg: sum
-    expr: loyalty_pts_180d
-  - name: avg_item_value_180d
-    description: Mean value of the items in the order, USD (trailing 180 days)
-    agg: average
-    expr: avg_item_value_180d
-  - name: earliest_promise_days
-    description: Fastest delivery promise offered, in days
-    agg: min
-    expr: earliest_promise_days
-  - name: units_shipped_7d
-    description: Units actually shipped (trailing 7 days)
-    agg: sum
-    expr: units_shipped_7d
-  - name: peak_basket_size_90d
-    description: Largest basket size seen in the session (trailing 90 days)
-    agg: max
-    expr: peak_basket_size_90d
-  - name: gross_amount_180d
-    description: Gross order value before discounts, USD (trailing 180 days)
-    agg: sum
-    expr: gross_amount_180d
-  - name: packaging_wt_kg_30d
-    description: Packaging weight in kg (trailing 30 days)
-    agg: sum
-    expr: packaging_wt_kg_30d
-  - name: discount_amt_90d
-    description: Discount applied to the order, USD (trailing 90 days)
-    agg: sum
-    expr: discount_amt_90d
-  - name: handling_mins_90d
-    description: Minutes spent handling the order in the warehouse (trailing 90 days)
-    agg: average
-    expr: handling_mins_90d
-  - name: peak_basket_size
-    description: Largest basket size seen in the session
-    agg: max
-    expr: peak_basket_size
-  - name: aov_30d
-    description: Customer's average order value to date, USD (trailing 30 days)
-    agg: average
-    expr: aov_30d
-  - name: handling_mins_365d
-    description: Minutes spent handling the order in the warehouse (trailing 365 days)
-    agg: average
-    expr: handling_mins_365d
-  - name: net_amt_365d
-    description: Order value after discounts, USD (trailing 365 days)
-    agg: sum
-    expr: net_amt_365d
-  - name: aov_180d
-    description: Customer's average order value to date, USD (trailing 180 days)
-    agg: average
-    expr: aov_180d
-  - name: tax_amt_90d
-    description: Tax charged on the order, USD (trailing 90 days)
-    agg: sum
-    expr: tax_amt_90d
-  - name: net_amt_180d
-    description: Order value after discounts, USD (trailing 180 days)
-    agg: sum
-    expr: net_amt_180d
-  - name: tax_amt_180d
-    description: Tax charged on the order, USD (trailing 180 days)
-    agg: sum
-    expr: tax_amt_180d
-  - name: cart_abandon_pct_30d
-    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 30 days)
-    agg: average
-    expr: cart_abandon_pct_30d
-  - name: return_rate_30d
-    description: Share of the customer's past orders that were returned (0-1) (trailing 30 days)
-    agg: average
-    expr: return_rate_30d
-  - name: item_qty
-    description: Units ordered
-    agg: sum
-    expr: item_qty
-  - name: gross_amount_90d
-    description: Gross order value before discounts, USD (trailing 90 days)
-    agg: sum
-    expr: gross_amount_90d
-  - name: discount_factor_30d
-    description: Multiplier applied to list price (1.0 means no discount) (trailing 30 days)
-    agg: average
-    expr: discount_factor_30d
-  - name: return_rate
-    description: Share of the customer's past orders that were returned (0-1)
-    agg: average
-    expr: return_rate
-  - name: peak_basket_size_7d
-    description: Largest basket size seen in the session (trailing 7 days)
-    agg: max
-    expr: peak_basket_size_7d
+    expr: tax_amount
   - name: packaging_wt_kg
     description: Packaging weight in kg
     agg: sum
     expr: packaging_wt_kg
-  - name: cart_abandon_pct_180d
-    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 180 days)
-    agg: average
-    expr: cart_abandon_pct_180d
-  - name: order_revenue_7d
-    description: Recognised revenue for the order, USD (trailing 7 days)
+  - name: order_value_30d
+    description: Value of the order, USD (trailing 30 days)
     agg: sum
-    expr: order_revenue_7d
-  - name: item_qty_365d
-    description: Units ordered (trailing 365 days)
+    expr: order_value_30d
+  - name: ltv_30d
+    description: Predicted customer lifetime value at order time, USD (trailing 30 days)
+    agg: average
+    expr: ltv_30d
+  - name: return_count_7d
+    description: Number of items returned (trailing 7 days)
     agg: sum
-    expr: item_qty_365d
-  - name: buyer_ref_30d
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 30 days)
-    agg: count_distinct
-    expr: buyer_ref_30d
-  - name: handling_mins
-    description: Minutes spent handling the order in the warehouse
-    agg: average
-    expr: handling_mins
-  - name: handling_mins_30d
-    description: Minutes spent handling the order in the warehouse (trailing 30 days)
-    agg: average
-    expr: handling_mins_30d
-  - name: packaging_wt_kg_180d
-    description: Packaging weight in kg (trailing 180 days)
+    expr: return_count_7d
+  - name: gift_card_amount_7d
+    description: Gift card value applied to the order, USD (trailing 7 days)
     agg: sum
-    expr: packaging_wt_kg_180d
-  - name: fulfil_hrs_30d
-    description: Hours from payment to pick completion (trailing 30 days)
+    expr: gift_card_amount_7d
+  - name: avg_discount_pct_7d
+    description: Customer's mean discount percentage to date (trailing 7 days)
     agg: average
-    expr: fulfil_hrs_30d
-  - name: margin_pct
-    description: Gross margin percentage on the order
-    agg: average
-    expr: margin_pct
-  - name: margin_pct_180d
-    description: Gross margin percentage on the order (trailing 180 days)
-    agg: average
-    expr: margin_pct_180d
-  - name: earliest_promise_days_180d
-    description: Fastest delivery promise offered, in days (trailing 180 days)
-    agg: min
-    expr: earliest_promise_days_180d
-  - name: units_shipped
-    description: Units actually shipped
-    agg: sum
-    expr: units_shipped
-  - name: avg_item_value_7d
-    description: Mean value of the items in the order, USD (trailing 7 days)
-    agg: average
-    expr: avg_item_value_7d
-  - name: fulfil_hrs_180d
-    description: Hours from payment to pick completion (trailing 180 days)
-    agg: average
-    expr: fulfil_hrs_180d
-  - name: discount_factor_180d
-    description: Multiplier applied to list price (1.0 means no discount) (trailing 180 days)
-    agg: average
-    expr: discount_factor_180d
-  - name: order_revenue_30d
-    description: Recognised revenue for the order, USD (trailing 30 days)
-    agg: sum
-    expr: order_revenue_30d
-  - name: ltv_7d
-    description: Predicted customer lifetime value at order time, USD (trailing 7 days)
-    agg: average
-    expr: ltv_7d
-  - name: cart_abandon_pct_365d
-    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 365 days)
-    agg: average
-    expr: cart_abandon_pct_365d
-  - name: loyalty_pts_30d
-    description: Loyalty points earned on the order (trailing 30 days)
-    agg: sum
-    expr: loyalty_pts_30d
-  - name: return_rate_7d
-    description: Share of the customer's past orders that were returned (0-1) (trailing 7 days)
-    agg: average
-    expr: return_rate_7d
-  - name: items_cnt_90d
-    description: Number of line items in the order (trailing 90 days)
-    agg: sum
-    expr: items_cnt_90d
-  - name: returned_ref_90d
-    description: Populated only when the order was returned; analysts count returns from it (trailing 90 days)
-    agg: count
-    expr: returned_ref_90d
-  - name: discount_factor_365d
-    description: Multiplier applied to list price (1.0 means no discount) (trailing 365 days)
-    agg: average
-    expr: discount_factor_365d
-  - name: shipping_cost_90d
-    description: Shipping charge billed to the customer, USD (trailing 90 days)
-    agg: sum
-    expr: shipping_cost_90d
-  - name: fulfil_hrs_90d
-    description: Hours from payment to pick completion (trailing 90 days)
-    agg: average
-    expr: fulfil_hrs_90d
-  - name: item_qty_30d
-    description: Units ordered (trailing 30 days)
-    agg: sum
-    expr: item_qty_30d
-  - name: returned_ref_7d
-    description: Populated only when the order was returned; analysts count returns from it (trailing 7 days)
-    agg: count
-    expr: returned_ref_7d
-  - name: unit_price_180d
-    description: List price per unit at order time, USD (trailing 180 days)
-    agg: average
-    expr: unit_price_180d
-  - name: tax_amt
-    description: Tax charged on the order, USD
-    agg: sum
-    expr: tax_amt
-  - name: tax_amt_7d
-    description: Tax charged on the order, USD (trailing 7 days)
-    agg: sum
-    expr: tax_amt_7d
-  - name: net_amt
-    description: Order value after discounts, USD
-    agg: sum
-    expr: net_amt
-  - name: cart_abandon_pct_90d
-    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 90 days)
-    agg: average
-    expr: cart_abandon_pct_90d
-  - name: buyer_ref_180d
-    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 180 days)
-    agg: count_distinct
-    expr: buyer_ref_180d
-  - name: shipping_cost_7d
-    description: Shipping charge billed to the customer, USD (trailing 7 days)
-    agg: sum
-    expr: shipping_cost_7d
-  - name: line_total
-    description: Extended line value, USD
-    agg: sum
-    expr: line_total
-  - name: handling_mins_7d
-    description: Minutes spent handling the order in the warehouse (trailing 7 days)
-    agg: average
-    expr: handling_mins_7d
-  - name: discount_amt
-    description: Discount applied to the order, USD
-    agg: sum
-    expr: discount_amt
-  - name: returned_ref_30d
-    description: Populated only when the order was returned; analysts count returns from it (trailing 30 days)
-    agg: count
-    expr: returned_ref_30d
-  - name: discount_factor
-    description: Multiplier applied to list price (1.0 means no discount)
-    agg: average
-    expr: discount_factor
-  - name: earliest_promise_days_30d
-    description: Fastest delivery promise offered, in days (trailing 30 days)
-    agg: min
-    expr: earliest_promise_days_30d
-  - name: discount_factor_7d
-    description: Multiplier applied to list price (1.0 means no discount) (trailing 7 days)
-    agg: average
-    expr: discount_factor_7d
-  - name: order_revenue_90d
-    description: Recognised revenue for the order, USD (trailing 90 days)
-    agg: sum
-    expr: order_revenue_90d
-  - name: margin_pct_30d
-    description: Gross margin percentage on the order (trailing 30 days)
-    agg: average
-    expr: margin_pct_30d
-  - name: return_rate_180d
-    description: Share of the customer's past orders that were returned (0-1) (trailing 180 days)
-    agg: average
-    expr: return_rate_180d
-  - name: order_revenue_180d
-    description: Recognised revenue for the order, USD (trailing 180 days)
-    agg: sum
-    expr: order_revenue_180d
-  - name: gross_amount_30d
-    description: Gross order value before discounts, USD (trailing 30 days)
-    agg: sum
-    expr: gross_amount_30d
-  - name: ltv_180d
-    description: Predicted customer lifetime value at order time, USD (trailing 180 days)
-    agg: average
-    expr: ltv_180d
-  - name: avg_item_value
-    description: Mean value of the items in the order, USD
-    agg: average
-    expr: avg_item_value
-  - name: units_shipped_180d
-    description: Units actually shipped (trailing 180 days)
-    agg: sum
-    expr: units_shipped_180d
-  - name: handling_mins_180d
-    description: Minutes spent handling the order in the warehouse (trailing 180 days)
-    agg: average
-    expr: handling_mins_180d
-  - name: discount_amt_180d
-    description: Discount applied to the order, USD (trailing 180 days)
-    agg: sum
-    expr: discount_amt_180d
-  - name: shipping_cost_30d
-    description: Shipping charge billed to the customer, USD (trailing 30 days)
-    agg: sum
-    expr: shipping_cost_30d
-  - name: units_shipped_365d
-    description: Units actually shipped (trailing 365 days)
-    agg: sum
-    expr: units_shipped_365d
+    expr: avg_discount_pct_7d
   - name: discount_amt_30d
     description: Discount applied to the order, USD (trailing 30 days)
     agg: sum
     expr: discount_amt_30d
-  - name: shipping_cost
-    description: Shipping charge billed to the customer, USD
-    agg: sum
-    expr: shipping_cost
-  - name: items_cnt_180d
-    description: Number of line items in the order (trailing 180 days)
-    agg: sum
-    expr: items_cnt_180d
-  - name: cart_abandon_pct
-    description: Percentage of the customer's carts abandoned in the last 90 days
+  - name: return_rate
+    description: Share of the customer's past orders that were returned (0-1)
     agg: average
-    expr: cart_abandon_pct
-  - name: order_revenue
-    description: Recognised revenue for the order, USD
+    expr: return_rate
+  - name: margin_pct
+    description: Gross margin percentage on the order
+    agg: average
+    expr: margin_pct
+  - name: discount_amt
+    description: Discount applied to the order, USD
     agg: sum
-    expr: order_revenue
-  - name: line_total_30d
-    description: Extended line value, USD (trailing 30 days)
+    expr: discount_amt
+  - name: items_cnt
+    description: Number of line items in the order
     agg: sum
-    expr: line_total_30d
-  - name: earliest_promise_days_365d
-    description: Fastest delivery promise offered, in days (trailing 365 days)
+    expr: items_cnt
+  - name: earliest_promise_days_7d
+    description: Fastest delivery promise offered, in days (trailing 7 days)
     agg: min
-    expr: earliest_promise_days_365d
-  - name: net_amt_30d
-    description: Order value after discounts, USD (trailing 30 days)
+    expr: earliest_promise_days_7d
+  - name: payment_amount_30d
+    description: Amount captured at payment, USD (trailing 30 days)
     agg: sum
-    expr: net_amt_30d
-  - name: loyalty_pts_90d
-    description: Loyalty points earned on the order (trailing 90 days)
+    expr: payment_amount_30d
+  - name: handling_cost
+    description: Warehouse handling cost for the order, USD
     agg: sum
-    expr: loyalty_pts_90d
-  - name: satisfaction_90d
-    description: Customer satisfaction rating (1-5) given for the order (trailing 90 days)
+    expr: handling_cost
+  - name: margin_pct_7d
+    description: Gross margin percentage on the order (trailing 7 days)
     agg: average
-    expr: satisfaction_90d
-  - name: satisfaction_7d
-    description: Customer satisfaction rating (1-5) given for the order (trailing 7 days)
-    agg: average
-    expr: satisfaction_7d
-  - name: discount_factor_90d
-    description: Multiplier applied to list price (1.0 means no discount) (trailing 90 days)
-    agg: average
-    expr: discount_factor_90d
-  - name: units_shipped_30d
-    description: Units actually shipped (trailing 30 days)
+    expr: margin_pct_7d
+  - name: shipping_cost_30d
+    description: Shipping charge billed to the customer, USD (trailing 30 days)
     agg: sum
-    expr: units_shipped_30d
-  - name: packaging_wt_kg_7d
-    description: Packaging weight in kg (trailing 7 days)
-    agg: sum
-    expr: packaging_wt_kg_7d
-  - name: margin_pct_365d
-    description: Gross margin percentage on the order (trailing 365 days)
+    expr: shipping_cost_30d
+  - name: avg_item_value_30d
+    description: Mean value of the items in the order, USD (trailing 30 days)
     agg: average
-    expr: margin_pct_365d
-  - name: packaging_wt_kg_90d
-    description: Packaging weight in kg (trailing 90 days)
-    agg: sum
-    expr: packaging_wt_kg_90d
-  - name: unit_price_90d
-    description: List price per unit at order time, USD (trailing 90 days)
+    expr: avg_item_value_30d
+  - name: avg_discount_pct_30d
+    description: Customer's mean discount percentage to date (trailing 30 days)
     agg: average
-    expr: unit_price_90d
-  - name: returned_ref
-    description: Populated only when the order was returned; analysts count returns from it
-    agg: count
-    expr: returned_ref
+    expr: avg_discount_pct_30d
+  - name: lifetime_value_7d
+    description: Customer lifetime value to date, USD (trailing 7 days)
+    agg: average
+    expr: lifetime_value_7d
   - name: items_cnt_30d
     description: Number of line items in the order (trailing 30 days)
     agg: sum
     expr: items_cnt_30d
-  - name: shipping_cost_180d
-    description: Shipping charge billed to the customer, USD (trailing 180 days)
+  - name: payment_amount_7d
+    description: Amount captured at payment, USD (trailing 7 days)
     agg: sum
-    expr: shipping_cost_180d
-  - name: unit_price_7d
-    description: List price per unit at order time, USD (trailing 7 days)
+    expr: payment_amount_7d
+  - name: buyer_ref
+    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it
+    agg: count_distinct
+    expr: buyer_ref
+  - name: avg_basket_size
+    description: Customer's mean basket size to date
     agg: average
-    expr: unit_price_7d
+    expr: avg_basket_size
+  - name: return_count
+    description: Number of items returned
+    agg: sum
+    expr: return_count
+  - name: margin_pct_30d
+    description: Gross margin percentage on the order (trailing 30 days)
+    agg: average
+    expr: margin_pct_30d
+  - name: order_total
+    description: Total charged for the order, USD
+    agg: sum
+    expr: order_total
+  - name: total_discount
+    description: Sum of all discounts given on the order, USD
+    agg: sum
+    expr: total_discount
+  - name: loyalty_pts_7d
+    description: Loyalty points earned on the order (trailing 7 days)
+    agg: sum
+    expr: loyalty_pts_7d
+  - name: ltv_7d
+    description: Predicted customer lifetime value at order time, USD (trailing 7 days)
+    agg: average
+    expr: ltv_7d
+  - name: shipping_cost
+    description: Shipping charge billed to the customer, USD
+    agg: sum
+    expr: shipping_cost
+  - name: total_discount_30d
+    description: Sum of all discounts given on the order, USD (trailing 30 days)
+    agg: sum
+    expr: total_discount_30d
+  - name: refund_amount
+    description: Refund issued for the order, USD
+    agg: sum
+    expr: refund_amount
+  - name: net_amt_30d
+    description: Order value after discounts, USD (trailing 30 days)
+    agg: sum
+    expr: net_amt_30d
+  - name: product_cost_7d
+    description: Cost of the product to the retailer, USD (trailing 7 days)
+    agg: sum
+    expr: product_cost_7d
+  - name: buyer_ref_7d
+    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 7 days)
+    agg: count_distinct
+    expr: buyer_ref_7d
+  - name: sum_points_redeemed
+    description: Loyalty points redeemed on the order
+    agg: sum
+    expr: sum_points_redeemed
+  - name: unit_price
+    description: List price per unit at order time, USD
+    agg: average
+    expr: unit_price
+  - name: aov
+    description: Customer's average order value to date, USD
+    agg: average
+    expr: aov
+  - name: tax_amt_7d
+    description: Tax charged on the order, USD (trailing 7 days)
+    agg: sum
+    expr: tax_amt_7d
+  - name: net_amt_7d
+    description: Order value after discounts, USD (trailing 7 days)
+    agg: sum
+    expr: net_amt_7d
+  - name: tax_amount_7d
+    description: Tax charged on the order, USD (trailing 7 days)
+    agg: sum
+    expr: tax_amount_7d
+  - name: order_total_7d
+    description: Total charged for the order, USD (trailing 7 days)
+    agg: sum
+    expr: order_total_7d
+  - name: gross_amount_7d
+    description: Gross order value before discounts, USD (trailing 7 days)
+    agg: sum
+    expr: gross_amount_7d
+  - name: fulfil_hrs_30d
+    description: Hours from payment to pick completion (trailing 30 days)
+    agg: average
+    expr: fulfil_hrs_30d
+  - name: lifetime_value_30d
+    description: Customer lifetime value to date, USD (trailing 30 days)
+    agg: average
+    expr: lifetime_value_30d
+  - name: coupon_amount
+    description: Coupon value redeemed on the order, USD
+    agg: sum
+    expr: coupon_amount
+  - name: order_revenue_7d
+    description: Recognised revenue for the order, USD (trailing 7 days)
+    agg: sum
+    expr: order_revenue_7d
+  - name: num_items
+    description: Number of distinct items in the order
+    agg: sum
+    expr: num_items
+  - name: loyalty_pts_30d
+    description: Loyalty points earned on the order (trailing 30 days)
+    agg: sum
+    expr: loyalty_pts_30d
+  - name: item_price_7d
+    description: Price of the item at order time, USD (trailing 7 days)
+    agg: average
+    expr: item_price_7d
+  - name: packaging_wt_kg_30d
+    description: Packaging weight in kg (trailing 30 days)
+    agg: sum
+    expr: packaging_wt_kg_30d
+  - name: return_count_30d
+    description: Number of items returned (trailing 30 days)
+    agg: sum
+    expr: return_count_30d
+  - name: returned_ref_30d
+    description: Populated only when the order was returned; analysts count returns from it (trailing 30 days)
+    agg: count
+    expr: returned_ref_30d
+  - name: returned_ref_7d
+    description: Populated only when the order was returned; analysts count returns from it (trailing 7 days)
+    agg: count
+    expr: returned_ref_7d
+  - name: product_cost_30d
+    description: Cost of the product to the retailer, USD (trailing 30 days)
+    agg: sum
+    expr: product_cost_30d
+  - name: line_total
+    description: Extended line value, USD
+    agg: sum
+    expr: line_total
+  - name: fulfil_hrs
+    description: Hours from payment to pick completion
+    agg: average
+    expr: fulfil_hrs
+  - name: gift_card_amount
+    description: Gift card value applied to the order, USD
+    agg: sum
+    expr: gift_card_amount
+  - name: discount_factor_7d
+    description: Multiplier applied to list price (1.0 means no discount) (trailing 7 days)
+    agg: average
+    expr: discount_factor_7d
+  - name: returned_ref
+    description: Populated only when the order was returned; analysts count returns from it
+    agg: count
+    expr: returned_ref
+  - name: num_items_30d
+    description: Number of distinct items in the order (trailing 30 days)
+    agg: sum
+    expr: num_items_30d
+  - name: refund_amount_30d
+    description: Refund issued for the order, USD (trailing 30 days)
+    agg: sum
+    expr: refund_amount_30d
+  - name: cart_abandon_pct
+    description: Percentage of the customer's carts abandoned in the last 90 days
+    agg: average
+    expr: cart_abandon_pct
+  - name: order_revenue_30d
+    description: Recognised revenue for the order, USD (trailing 30 days)
+    agg: sum
+    expr: order_revenue_30d
+  - name: num_items_7d
+    description: Number of distinct items in the order (trailing 7 days)
+    agg: sum
+    expr: num_items_7d
   - name: ltv
     description: Predicted customer lifetime value at order time, USD
     agg: average
     expr: ltv
+  - name: handling_cost_7d
+    description: Warehouse handling cost for the order, USD (trailing 7 days)
+    agg: sum
+    expr: handling_cost_7d
+  - name: peak_basket_size_30d
+    description: Largest basket size seen in the session (trailing 30 days)
+    agg: max
+    expr: peak_basket_size_30d
+  - name: units_shipped_30d
+    description: Units actually shipped (trailing 30 days)
+    agg: sum
+    expr: units_shipped_30d
+  - name: lifetime_value
+    description: Customer lifetime value to date, USD
+    agg: average
+    expr: lifetime_value
+  - name: refund_amount_7d
+    description: Refund issued for the order, USD (trailing 7 days)
+    agg: sum
+    expr: refund_amount_7d
+  - name: aov_30d
+    description: Customer's average order value to date, USD (trailing 30 days)
+    agg: average
+    expr: aov_30d
+  - name: coupon_amount_30d
+    description: Coupon value redeemed on the order, USD (trailing 30 days)
+    agg: sum
+    expr: coupon_amount_30d
+  - name: avg_item_value
+    description: Mean value of the items in the order, USD
+    agg: average
+    expr: avg_item_value
+  - name: sum_points_redeemed_7d
+    description: Loyalty points redeemed on the order (trailing 7 days)
+    agg: sum
+    expr: sum_points_redeemed_7d
+  - name: packaging_wt_kg_7d
+    description: Packaging weight in kg (trailing 7 days)
+    agg: sum
+    expr: packaging_wt_kg_7d
+  - name: item_price
+    description: Price of the item at order time, USD
+    agg: average
+    expr: item_price
+  - name: unit_price_30d
+    description: List price per unit at order time, USD (trailing 30 days)
+    agg: average
+    expr: unit_price_30d
+  - name: gross_revenue
+    description: Revenue before returns, USD
+    agg: sum
+    expr: gross_revenue
+  - name: coupon_amount_7d
+    description: Coupon value redeemed on the order, USD (trailing 7 days)
+    agg: sum
+    expr: coupon_amount_7d
+  - name: units_shipped
+    description: Units actually shipped
+    agg: sum
+    expr: units_shipped
+  - name: gross_amount
+    description: Gross order value before discounts, USD
+    agg: sum
+    expr: gross_amount
+  - name: qty_returned_30d
+    description: Units returned (trailing 30 days)
+    agg: sum
+    expr: qty_returned_30d
+  - name: qty_backordered_7d
+    description: Units placed on backorder (trailing 7 days)
+    agg: sum
+    expr: qty_backordered_7d
+  - name: handling_mins_7d
+    description: Minutes spent handling the order in the warehouse (trailing 7 days)
+    agg: average
+    expr: handling_mins_7d
+  - name: satisfaction_7d
+    description: Customer satisfaction rating (1-5) given for the order (trailing 7 days)
+    agg: average
+    expr: satisfaction_7d
+  - name: earliest_promise_days
+    description: Fastest delivery promise offered, in days
+    agg: min
+    expr: earliest_promise_days
+  - name: satisfaction
+    description: Customer satisfaction rating (1-5) given for the order
+    agg: average
+    expr: satisfaction
+  - name: order_value_7d
+    description: Value of the order, USD (trailing 7 days)
+    agg: sum
+    expr: order_value_7d
+  - name: line_total_7d
+    description: Extended line value, USD (trailing 7 days)
+    agg: sum
+    expr: line_total_7d
+  - name: avg_item_value_7d
+    description: Mean value of the items in the order, USD (trailing 7 days)
+    agg: average
+    expr: avg_item_value_7d
+  - name: total_discount_7d
+    description: Sum of all discounts given on the order, USD (trailing 7 days)
+    agg: sum
+    expr: total_discount_7d
+  - name: gross_revenue_7d
+    description: Revenue before returns, USD (trailing 7 days)
+    agg: sum
+    expr: gross_revenue_7d
+  - name: avg_discount_pct
+    description: Customer's mean discount percentage to date
+    agg: average
+    expr: avg_discount_pct
+  - name: total_items_30d
+    description: Total items on the order (trailing 30 days)
+    agg: sum
+    expr: total_items_30d
+  - name: peak_basket_size
+    description: Largest basket size seen in the session
+    agg: max
+    expr: peak_basket_size
+  - name: discount_factor
+    description: Multiplier applied to list price (1.0 means no discount)
+    agg: average
+    expr: discount_factor
+  - name: satisfaction_30d
+    description: Customer satisfaction rating (1-5) given for the order (trailing 30 days)
+    agg: average
+    expr: satisfaction_30d
+  - name: qty_backordered
+    description: Units placed on backorder
+    agg: sum
+    expr: qty_backordered
+  - name: item_price_30d
+    description: Price of the item at order time, USD (trailing 30 days)
+    agg: average
+    expr: item_price_30d
+  - name: qty_returned_7d
+    description: Units returned (trailing 7 days)
+    agg: sum
+    expr: qty_returned_7d
+  - name: handling_mins
+    description: Minutes spent handling the order in the warehouse
+    agg: average
+    expr: handling_mins
+  - name: handling_cost_30d
+    description: Warehouse handling cost for the order, USD (trailing 30 days)
+    agg: sum
+    expr: handling_cost_30d
+  - name: discount_factor_30d
+    description: Multiplier applied to list price (1.0 means no discount) (trailing 30 days)
+    agg: average
+    expr: discount_factor_30d
+  - name: tax_amount_30d
+    description: Tax charged on the order, USD (trailing 30 days)
+    agg: sum
+    expr: tax_amount_30d
+  - name: item_qty_7d
+    description: Units ordered (trailing 7 days)
+    agg: sum
+    expr: item_qty_7d
+  - name: units_shipped_7d
+    description: Units actually shipped (trailing 7 days)
+    agg: sum
+    expr: units_shipped_7d
+  - name: payment_amount
+    description: Amount captured at payment, USD
+    agg: sum
+    expr: payment_amount
+  - name: order_revenue
+    description: Recognised revenue for the order, USD
+    agg: sum
+    expr: order_revenue
+  - name: qty_returned
+    description: Units returned
+    agg: sum
+    expr: qty_returned
+  - name: gross_amount_30d
+    description: Gross order value before discounts, USD (trailing 30 days)
+    agg: sum
+    expr: gross_amount_30d
+  - name: net_revenue_30d
+    description: Revenue after returns, USD (trailing 30 days)
+    agg: sum
+    expr: net_revenue_30d
+  - name: items_cnt_7d
+    description: Number of line items in the order (trailing 7 days)
+    agg: sum
+    expr: items_cnt_7d
+  - name: return_rate_7d
+    description: Share of the customer's past orders that were returned (0-1) (trailing 7 days)
+    agg: average
+    expr: return_rate_7d
+  - name: cart_abandon_pct_7d
+    description: Percentage of the customer's carts abandoned in the last 90 days (trailing 7 days)
+    agg: average
+    expr: cart_abandon_pct_7d
+  - name: total_items_7d
+    description: Total items on the order (trailing 7 days)
+    agg: sum
+    expr: total_items_7d
+  - name: order_total_30d
+    description: Total charged for the order, USD (trailing 30 days)
+    agg: sum
+    expr: order_total_30d
+  - name: aov_7d
+    description: Customer's average order value to date, USD (trailing 7 days)
+    agg: average
+    expr: aov_7d
+  - name: net_revenue_7d
+    description: Revenue after returns, USD (trailing 7 days)
+    agg: sum
+    expr: net_revenue_7d
+  - name: shipping_cost_7d
+    description: Shipping charge billed to the customer, USD (trailing 7 days)
+    agg: sum
+    expr: shipping_cost_7d
+  - name: sum_points_redeemed_30d
+    description: Loyalty points redeemed on the order (trailing 30 days)
+    agg: sum
+    expr: sum_points_redeemed_30d
+  - name: product_cost
+    description: Cost of the product to the retailer, USD
+    agg: sum
+    expr: product_cost
+  - name: discount_amt_7d
+    description: Discount applied to the order, USD (trailing 7 days)
+    agg: sum
+    expr: discount_amt_7d
+  - name: tax_amt_30d
+    description: Tax charged on the order, USD (trailing 30 days)
+    agg: sum
+    expr: tax_amt_30d
+  - name: total_items
+    description: Total items on the order
+    agg: sum
+    expr: total_items
+  - name: gross_revenue_30d
+    description: Revenue before returns, USD (trailing 30 days)
+    agg: sum
+    expr: gross_revenue_30d
+  - name: item_qty_30d
+    description: Units ordered (trailing 30 days)
+    agg: sum
+    expr: item_qty_30d
+  - name: gift_card_amount_30d
+    description: Gift card value applied to the order, USD (trailing 30 days)
+    agg: sum
+    expr: gift_card_amount_30d
+  - name: buyer_ref_30d
+    description: Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it (trailing 30 days)
+    agg: count_distinct
+    expr: buyer_ref_30d
+  - name: order_value
+    description: Value of the order, USD
+    agg: sum
+    expr: order_value
+  - name: item_qty
+    description: Units ordered
+    agg: sum
+    expr: item_qty
+  - name: net_amt
+    description: Order value after discounts, USD
+    agg: sum
+    expr: net_amt
+  - name: tax_amt
+    description: Tax charged on the order, USD
+    agg: sum
+    expr: tax_amt
+  - name: qty_backordered_30d
+    description: Units placed on backorder (trailing 30 days)
+    agg: sum
+    expr: qty_backordered_30d
+  - name: loyalty_pts
+    description: Loyalty points earned on the order
+    agg: sum
+    expr: loyalty_pts
+  - name: avg_basket_size_30d
+    description: Customer's mean basket size to date (trailing 30 days)
+    agg: average
+    expr: avg_basket_size_30d
+  - name: peak_basket_size_7d
+    description: Largest basket size seen in the session (trailing 7 days)
+    agg: max
+    expr: peak_basket_size_7d
+  - name: earliest_promise_days_30d
+    description: Fastest delivery promise offered, in days (trailing 30 days)
+    agg: min
+    expr: earliest_promise_days_30d
+  - name: net_revenue
+    description: Revenue after returns, USD
+    agg: sum
+    expr: net_revenue
+  - name: unit_price_7d
+    description: List price per unit at order time, USD (trailing 7 days)
+    agg: average
+    expr: unit_price_7d
+  - name: line_total_30d
+    description: Extended line value, USD (trailing 30 days)
+    agg: sum
+    expr: line_total_30d

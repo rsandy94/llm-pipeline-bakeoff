@@ -3,39 +3,39 @@ semantic_models:
   description: 'Synthetic logistics table: hub daily ops.'
   model: ref('hub_daily_ops')
   defaults:
-    agg_time_dimension: created_ts
+    agg_time_dimension: pickup_ts
   entities:
   - name: hub_daily_op
     type: primary
     expr: hub_daily_op_id
-  - name: shipper
+  - name: dest_hub
     type: foreign
-    expr: shipper_id
+    expr: dest_hub_id
   dimensions:
-  - name: region_cd
+  - name: batch_num
     type: categorical
-  - name: dest_country_cd
+  - name: exception_cd
     type: categorical
-  - name: cost_center_cd
+  - name: equip_size
     type: categorical
-  - name: created_ts
+  - name: pickup_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: damage_cnt
-    description: Pieces reported damaged
+  - name: handling_cost
+    description: Hub handling cost, USD
     agg: sum
-    expr: damage_cnt
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
+    expr: handling_cost
+  - name: toll_cost
+    description: Road tolls paid, USD
     agg: sum
-    expr: co2_kg
-  - name: total_weight_kg
-    description: Gross weight in kg
+    expr: toll_cost
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor
+  - name: storage_amount
+    description: Storage charges billed, USD
     agg: sum
-    expr: total_weight_kg
+    expr: storage_amount

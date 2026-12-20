@@ -3,78 +3,78 @@ semantic_models:
   description: 'Synthetic events table: user daily activity.'
   model: ref('user_daily_activity')
   defaults:
-    agg_time_dimension: received_ts
+    agg_time_dimension: event_ts
   entities:
   - name: user_daily_activity
     type: primary
     expr: user_daily_activity_id
-  - name: campaign
+  - name: feature
     type: foreign
-    expr: campaign_id
+    expr: feature_id
   - name: user
     type: foreign
     expr: user_id
   dimensions:
-  - name: batch_num
+  - name: os_cd
     type: categorical
-  - name: priority
+  - name: experiment_arm
     type: categorical
-  - name: is_new_user_flg
-    type: categorical
-  - name: browser_cd
-    type: categorical
-  - name: cost_center_cd
+  - name: consent_cd
     type: categorical
   - name: platform_cd
     type: categorical
-  - name: referrer_cd
+  - name: batch_num
     type: categorical
-  - name: received_ts
+  - name: app_version
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: event_ts
     type: time
     type_params:
       time_granularity: day
-  - name: last_active_dt
+  - name: session_start_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: total_events
-    description: Events seen in the session
+  - name: view_count
+    description: Views recorded
     agg: sum
-    expr: total_events
-  - name: bytes_sent
-    description: Bytes sent by the client
-    agg: sum
-    expr: bytes_sent
-  - name: min_fps
-    description: Lowest frames per second observed
-    agg: min
-    expr: min_fps
-  - name: page_views
-    description: Pages viewed
-    agg: sum
-    expr: page_views
-  - name: retention_factor
-    description: Modelled retention multiplier for the user
+    expr: view_count
+  - name: avg_scroll_px
+    description: Mean pixels scrolled per page
     agg: average
-    expr: retention_factor
-  - name: bytes_recv
-    description: Bytes received by the client
-    agg: sum
-    expr: bytes_recv
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
+    expr: avg_scroll_px
+  - name: avg_latency_ms
+    description: Mean network latency in ms
     agg: average
-    expr: scroll_depth_pct
-  - name: ttfb_ms
-    description: Time to first byte in ms
+    expr: avg_latency_ms
+  - name: refund_amount
+    description: Refund tied to the event, USD
+    agg: sum
+    expr: refund_amount
+  - name: total_clicks
+    description: Total clicks in the session
+    agg: sum
+    expr: total_clicks
+  - name: qty_removed
+    description: Items removed from the cart
+    agg: sum
+    expr: qty_removed
+  - name: sum_scroll_px
+    description: Pixels scrolled in the session
+    agg: sum
+    expr: sum_scroll_px
+  - name: total_duration_secs
+    description: Total time spent in seconds
+    agg: sum
+    expr: total_duration_secs
+  - name: visitor_ref
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it
+    agg: count_distinct
+    expr: visitor_ref
+  - name: lifetime_value
+    description: User lifetime value to date, USD
     agg: average
-    expr: ttfb_ms
-  - name: purchase_amount
-    description: Purchase amount in the event, USD
-    agg: sum
-    expr: purchase_amount
-  - name: event_cnt
-    description: Events recorded in the row
-    agg: sum
-    expr: event_cnt
+    expr: lifetime_value

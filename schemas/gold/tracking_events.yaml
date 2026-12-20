@@ -3,53 +3,53 @@ semantic_models:
   description: 'Synthetic logistics table: tracking events.'
   model: ref('tracking_events')
   defaults:
-    agg_time_dimension: eta_ts
+    agg_time_dimension: scan_ts
   entities:
   - name: tracking_event
     type: primary
     expr: tracking_event_id
-  - name: driver
+  - name: shipper
     type: foreign
-    expr: driver_id
+    expr: shipper_id
   dimensions:
-  - name: amount_band
+  - name: exception_cd
     type: categorical
-  - name: equip_size
+  - name: region_cd
     type: categorical
-  - name: mode_cd
+  - name: cost_center_cd
     type: categorical
-  - name: service_level_cd
+  - name: priority
     type: categorical
-  - name: eta_ts
+  - name: scan_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
+  - name: pallet_count
+    description: Number of pallets
+    agg: sum
+    expr: pallet_count
+  - name: delay_mins
+    description: Minutes late versus the plan
     agg: average
-    expr: lead_time_hrs
+    expr: delay_mins
+  - name: total_volume_m3
+    description: Total volume in cubic metres
+    agg: sum
+    expr: total_volume_m3
   - name: declared_value
     description: Customs declared value of the goods, USD
     agg: sum
     expr: declared_value
-  - name: fuel_surcharge_amt
-    description: Fuel surcharge billed, USD
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
     agg: sum
-    expr: fuel_surcharge_amt
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
+    expr: claim_amount
+  - name: transit_days
+    description: Days in transit
     agg: average
-    expr: on_time_rate
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
+    expr: transit_days
+  - name: goods_value
+    description: Value of the goods carried, USD
     agg: sum
-    expr: co2_kg
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
-    agg: average
-    expr: load_factor
+    expr: goods_value

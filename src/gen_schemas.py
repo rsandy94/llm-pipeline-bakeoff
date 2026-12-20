@@ -328,6 +328,106 @@ error_ref|string|Populated when an error occurred; analysts count errors from it
 """),
 )
 
+# Keyword-bearing measures (rebalance before pilot, see CHANGES.md): added so that the three
+# post-pass lists produce a graded effect instead of flipping ~80-90% of measures.
+# Groups per domain: narrow-list tokens, medium-only tokens (qty/price/cost), broad-only (revenue/value/num/avg).
+POOLS["retail"]["ms"] += P("""
+order_total|decimal|Total charged for the order, USD|sum
+refund_amount|decimal|Refund issued for the order, USD|sum
+tax_amount|decimal|Tax charged on the order, USD|sum
+payment_amount|decimal|Amount captured at payment, USD|sum
+coupon_amount|decimal|Coupon value redeemed on the order, USD|sum
+gift_card_amount|decimal|Gift card value applied to the order, USD|sum
+total_discount|decimal|Sum of all discounts given on the order, USD|sum
+return_count|integer|Number of items returned|sum
+total_items|integer|Total items on the order|sum
+sum_points_redeemed|integer|Loyalty points redeemed on the order|sum
+item_price|decimal|Price of the item at order time, USD|average
+product_cost|decimal|Cost of the product to the retailer, USD|sum
+handling_cost|decimal|Warehouse handling cost for the order, USD|sum
+qty_returned|integer|Units returned|sum
+qty_backordered|integer|Units placed on backorder|sum
+order_value|decimal|Value of the order, USD|sum
+net_revenue|decimal|Revenue after returns, USD|sum
+gross_revenue|decimal|Revenue before returns, USD|sum
+lifetime_value|decimal|Customer lifetime value to date, USD|average
+avg_basket_size|decimal|Customer's mean basket size to date|average
+avg_discount_pct|decimal|Customer's mean discount percentage to date|average
+num_items|integer|Number of distinct items in the order|sum
+""")
+POOLS["logistics"]["ms"] += P("""
+total_charge|decimal|Total billed for the shipment, USD|sum
+insured_amount|decimal|Insured amount, USD|sum
+claim_amount|decimal|Amount claimed for loss or damage, USD|sum
+storage_amount|decimal|Storage charges billed, USD|sum
+accessorial_amount|decimal|Accessorial charges billed, USD|sum
+total_pieces|integer|Total pieces in the shipment|sum
+pallet_count|integer|Number of pallets|sum
+package_count|integer|Number of packages|sum
+weight_total_kg|decimal|Total weight in kg|sum
+total_volume_m3|decimal|Total volume in cubic metres|sum
+fuel_cost|decimal|Fuel cost for the leg, USD|sum
+handling_cost|decimal|Hub handling cost, USD|sum
+toll_cost|decimal|Road tolls paid, USD|sum
+base_price|decimal|Quoted base price for the lane, USD|average
+qty_loaded|integer|Units loaded onto the vehicle|sum
+cargo_value|decimal|Value of the cargo, USD|sum
+revenue_usd|decimal|Revenue earned on the shipment, USD|sum
+net_revenue|decimal|Revenue after carrier payout, USD|sum
+avg_pallet_wt_kg|decimal|Mean pallet weight in kg|average
+avg_stop_mins|decimal|Mean minutes spent per stop|average
+num_scans|integer|Number of scans recorded|sum
+goods_value|decimal|Value of the goods carried, USD|sum
+""")
+POOLS["saas"]["ms"] += P("""
+amount_due|decimal|Amount due on the invoice, USD|sum
+amount_paid|decimal|Amount paid so far, USD|sum
+refund_amount|decimal|Refund issued, USD|sum
+credit_amount|decimal|Credit issued, USD|sum
+tax_amount|decimal|Tax on the invoice, USD|sum
+invoice_amount|decimal|Invoice amount before credits, USD|sum
+total_seats|integer|Total seats provisioned|sum
+total_credits|decimal|Total credits granted to the account, USD|sum
+login_count|integer|Logins in the period|sum
+project_count|integer|Projects created in the period|sum
+list_price|decimal|List price per seat, USD|average
+base_price|decimal|Base plan price, USD|average
+hosting_cost|decimal|Hosting cost attributed to the account, USD|sum
+support_cost|decimal|Support cost attributed to the account, USD|sum
+qty_purchased|integer|Add-on units purchased|sum
+net_revenue|decimal|Revenue after refunds and credits, USD|sum
+contract_value|decimal|Contract value, USD|sum
+lifetime_value|decimal|Customer lifetime value to date, USD|average
+avg_seats|decimal|Mean seats active in the period|average
+avg_invoice_gap_days|decimal|Mean days between invoices|average
+num_licenses|integer|Licenses issued|sum
+num_integrations|integer|Integrations enabled|sum
+""")
+POOLS["events"]["ms"] += P("""
+total_clicks|integer|Total clicks in the session|sum
+total_sessions|integer|Total sessions for the user in the period|sum
+session_count|integer|Sessions recorded|sum
+view_count|integer|Views recorded|sum
+message_count|integer|Messages sent|sum
+search_count|integer|Searches run|sum
+total_bytes|integer|Total bytes transferred|sum
+total_duration_secs|decimal|Total time spent in seconds|sum
+sum_scroll_px|integer|Pixels scrolled in the session|sum
+refund_amount|decimal|Refund tied to the event, USD|sum
+item_price|decimal|Price of the item in the event, USD|average
+ad_cost|decimal|Advertising cost attributed to the event, USD|sum
+compute_cost|decimal|Compute cost of serving the event, USD|sum
+qty_added|integer|Items added to the cart|sum
+qty_removed|integer|Items removed from the cart|sum
+order_value|decimal|Value of the order placed, USD|sum
+net_revenue|decimal|Revenue after refunds, USD|sum
+lifetime_value|decimal|User lifetime value to date, USD|average
+avg_session_secs|decimal|User's mean session length in seconds|average
+avg_scroll_px|decimal|Mean pixels scrolled per page|average
+num_screens|integer|Distinct screens visited|sum
+num_searches|integer|Searches in the period|sum
+""")
+
 # ---------------------------------------------------------------- variants
 MS_SUF = [("_7d", "trailing 7 days"), ("_30d", "trailing 30 days"), ("_90d", "trailing 90 days"),
           ("_180d", "trailing 180 days"), ("_365d", "trailing 365 days"), ("_ltd", "lifetime to date")]

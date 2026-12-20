@@ -8,86 +8,86 @@ semantic_models:
   - name: vehicle_trip
     type: primary
     expr: vehicle_trip_id
-  - name: dest_hub
-    type: foreign
-    expr: dest_hub_id
-  - name: carrier
-    type: foreign
-    expr: carrier_id
   - name: container
     type: foreign
     expr: container_id
+  - name: dest_hub
+    type: foreign
+    expr: dest_hub_id
+  - name: shipper
+    type: foreign
+    expr: shipper_id
   dimensions:
   - name: equip_size
     type: categorical
-  - name: service_level_cd
+  - name: region_cd
     type: categorical
-  - name: priority
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: total_segment
+  - name: exception_cd
     type: categorical
   - name: batch_num
     type: categorical
-  - name: pkg_type_cd
+  - name: origin_country_cd
     type: categorical
-  - name: amount_band
+  - name: sum_insured_band
+    type: categorical
+  - name: temperature_class
+    type: categorical
+  - name: status_cd
     type: categorical
   - name: created_ts
     type: time
     type_params:
       time_granularity: day
-  - name: scan_ts
+  - name: pickup_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
-    agg: average
-    expr: lead_time_hrs
-  - name: stop_cnt
-    description: Number of intermediate stops
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
     agg: sum
-    expr: stop_cnt
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
-    agg: average
-    expr: load_factor
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
-    agg: average
-    expr: on_time_rate
-  - name: freight_cost
-    description: Freight charge billed, USD
-    agg: sum
-    expr: freight_cost
-  - name: piece_qty
-    description: Number of pieces in the shipment
-    agg: sum
-    expr: piece_qty
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
-    agg: sum
-    expr: co2_kg
-  - name: handoffs
-    description: Number of hub handoffs
-    agg: sum
-    expr: handoffs
+    expr: claim_amount
   - name: cube_m3
     description: Volume in cubic metres
     agg: sum
     expr: cube_m3
-  - name: driver_ref
-    description: Driver on the leg, always populated; analysts count distinct drivers from it
-    agg: count_distinct
-    expr: driver_ref
-  - name: fuel_l
-    description: Fuel used in litres
+  - name: scan_cnt
+    description: Number of scans recorded
     agg: sum
-    expr: fuel_l
-  - name: temp_max_c
-    description: Highest temperature recorded in transit, Celsius
-    agg: max
-    expr: temp_max_c
+    expr: scan_cnt
+  - name: on_time_rate
+    description: Share of the lane's shipments delivered on time (0-1)
+    agg: average
+    expr: on_time_rate
+  - name: stop_cnt
+    description: Number of intermediate stops
+    agg: sum
+    expr: stop_cnt
+  - name: total_volume_m3
+    description: Total volume in cubic metres
+    agg: sum
+    expr: total_volume_m3
+  - name: qty_loaded
+    description: Units loaded onto the vehicle
+    agg: sum
+    expr: qty_loaded
+  - name: fuel_surcharge_amt
+    description: Fuel surcharge billed, USD
+    agg: sum
+    expr: fuel_surcharge_amt
+  - name: total_charge
+    description: Total billed for the shipment, USD
+    agg: sum
+    expr: total_charge
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
+    agg: sum
+    expr: customs_duty_amt
+  - name: insured_amount
+    description: Insured amount, USD
+    agg: sum
+    expr: insured_amount
+  - name: piece_qty
+    description: Number of pieces in the shipment
+    agg: sum
+    expr: piece_qty

@@ -10,1404 +10,9 @@
       "comment": "Entity key; one row per account"
     },
     {
-      "name": "payment_ref",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it"
-    },
-    {
-      "name": "last_price_tier",
-      "type": "string",
-      "comment": "Price book tier label (last recorded)"
-    },
-    {
-      "name": "first_plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise) (first recorded)"
-    },
-    {
-      "name": "first_region_cd",
-      "type": "string",
-      "comment": "Billing region code (first recorded)"
-    },
-    {
-      "name": "days_to_pay_90d",
-      "type": "decimal",
-      "comment": "Days from invoice to payment (trailing 90 days)"
-    },
-    {
-      "name": "support_tickets_180d",
-      "type": "integer",
-      "comment": "Support tickets opened in the period (trailing 180 days)"
-    },
-    {
-      "name": "billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual)"
-    },
-    {
-      "name": "invoice_total",
-      "type": "decimal",
-      "comment": "Total invoiced, USD"
-    },
-    {
-      "name": "min_commit_units",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract"
-    },
-    {
-      "name": "prev_price_tier",
-      "type": "string",
-      "comment": "Price book tier label (previous)"
-    },
-    {
-      "name": "nrr_pct_90d",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account (trailing 90 days)"
-    },
-    {
-      "name": "credit_amt_7d",
-      "type": "decimal",
-      "comment": "Credits issued, USD (trailing 7 days)"
-    },
-    {
-      "name": "peak_seats_90d",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period (trailing 90 days)"
-    },
-    {
-      "name": "gross_margin_pct_30d",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account (trailing 30 days)"
-    },
-    {
-      "name": "prev_size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large) (previous)"
-    },
-    {
-      "name": "first_period_end_dt",
-      "type": "date",
-      "comment": "Last day of the billing period (first)"
-    },
-    {
-      "name": "api_calls_30d",
-      "type": "integer",
-      "comment": "API calls made in the period (trailing 30 days)"
-    },
-    {
-      "name": "days_to_pay",
-      "type": "decimal",
-      "comment": "Days from invoice to payment"
-    },
-    {
-      "name": "payer_ref_365d",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 365 days)"
-    },
-    {
-      "name": "seat_utilization_pct_365d",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use (trailing 365 days)"
-    },
-    {
-      "name": "prev_signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up (previous)"
-    },
-    {
-      "name": "related_user_id",
-      "type": "string",
-      "comment": "Reference to the user who owns the record (related)"
-    },
-    {
-      "name": "first_cancelled_dt",
-      "type": "date",
-      "comment": "Date the subscription was cancelled (first)"
-    },
-    {
-      "name": "ltv_180d",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD (trailing 180 days)"
-    },
-    {
-      "name": "arr_amt_180d",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD (trailing 180 days)"
-    },
-    {
-      "name": "last_size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large) (last recorded)"
-    },
-    {
-      "name": "gross_margin_pct_7d",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account (trailing 7 days)"
-    },
-    {
-      "name": "payer_ref_7d",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 7 days)"
-    },
-    {
-      "name": "usage_units_7d",
-      "type": "decimal",
-      "comment": "Metered usage units consumed (trailing 7 days)"
-    },
-    {
-      "name": "first_price_tier",
-      "type": "string",
-      "comment": "Price book tier label (first recorded)"
-    },
-    {
-      "name": "proration_factor_90d",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1) (trailing 90 days)"
-    },
-    {
-      "name": "subtotal_amount_365d",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD (trailing 365 days)"
-    },
-    {
-      "name": "subtotal_amount_90d",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD (trailing 90 days)"
-    },
-    {
-      "name": "cac_180d",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD (trailing 180 days)"
-    },
-    {
-      "name": "api_calls_180d",
-      "type": "integer",
-      "comment": "API calls made in the period (trailing 180 days)"
-    },
-    {
-      "name": "gross_margin_pct_365d",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account (trailing 365 days)"
-    },
-    {
-      "name": "mrr_amt_180d",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD (trailing 180 days)"
-    },
-    {
-      "name": "parent_coupon_id",
-      "type": "string",
-      "comment": "Reference to the coupon applied, if any (parent)"
-    },
-    {
-      "name": "credit_amt_30d",
-      "type": "decimal",
-      "comment": "Credits issued, USD (trailing 30 days)"
-    },
-    {
-      "name": "first_total_segment",
-      "type": "string",
-      "comment": "Account spend segment label (first recorded)"
-    },
-    {
-      "name": "ltv_30d",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD (trailing 30 days)"
-    },
-    {
-      "name": "invoice_total_180d",
-      "type": "decimal",
-      "comment": "Total invoiced, USD (trailing 180 days)"
-    },
-    {
-      "name": "dunning_cnt_180d",
-      "type": "integer",
-      "comment": "Dunning notices sent (trailing 180 days)"
-    },
-    {
-      "name": "last_plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise) (last recorded)"
-    },
-    {
-      "name": "last_amount_band",
-      "type": "string",
-      "comment": "Invoice size band label (last recorded)"
-    },
-    {
-      "name": "overage_cost_7d",
-      "type": "decimal",
-      "comment": "Overage charge, USD (trailing 7 days)"
-    },
-    {
-      "name": "related_account_id",
-      "type": "string",
-      "comment": "Reference to the customer account (related)"
-    },
-    {
-      "name": "peak_seats_7d",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period (trailing 7 days)"
-    },
-    {
-      "name": "first_batch_num",
-      "type": "string",
-      "comment": "Billing run label, used only for grouping rows (first recorded)"
-    },
-    {
-      "name": "gross_margin_pct",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account"
-    },
-    {
       "name": "first_billing_cycle_cd",
       "type": "string",
       "comment": "Billing cycle code (monthly, annual) (first recorded)"
-    },
-    {
-      "name": "dunning_cnt_7d",
-      "type": "integer",
-      "comment": "Dunning notices sent (trailing 7 days)"
-    },
-    {
-      "name": "invoice_total_365d",
-      "type": "decimal",
-      "comment": "Total invoiced, USD (trailing 365 days)"
-    },
-    {
-      "name": "peak_seats_365d",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period (trailing 365 days)"
-    },
-    {
-      "name": "nrr_pct_7d",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account (trailing 7 days)"
-    },
-    {
-      "name": "churn_reason_cd",
-      "type": "string",
-      "comment": "Reason code recorded at cancellation"
-    },
-    {
-      "name": "prev_batch_num",
-      "type": "string",
-      "comment": "Billing run label, used only for grouping rows (previous)"
-    },
-    {
-      "name": "refund_amt_180d",
-      "type": "decimal",
-      "comment": "Refunds issued, USD (trailing 180 days)"
-    },
-    {
-      "name": "first_dunning_stage",
-      "type": "string",
-      "comment": "Dunning stage label (first recorded)"
-    },
-    {
-      "name": "expansion_factor_7d",
-      "type": "decimal",
-      "comment": "Ratio of current to initial contract size (trailing 7 days)"
-    },
-    {
-      "name": "api_calls_90d",
-      "type": "integer",
-      "comment": "API calls made in the period (trailing 90 days)"
-    },
-    {
-      "name": "parent_user_id",
-      "type": "string",
-      "comment": "Reference to the user who owns the record (parent)"
-    },
-    {
-      "name": "discount_amt",
-      "type": "decimal",
-      "comment": "Discount applied, USD"
-    },
-    {
-      "name": "payment_ref_90d",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 90 days)"
-    },
-    {
-      "name": "unit_price_365d",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD (trailing 365 days)"
-    },
-    {
-      "name": "refund_amt_30d",
-      "type": "decimal",
-      "comment": "Refunds issued, USD (trailing 30 days)"
-    },
-    {
-      "name": "trial_start_dt",
-      "type": "date",
-      "comment": "Date the trial began"
-    },
-    {
-      "name": "payment_attempts_90d",
-      "type": "integer",
-      "comment": "Payment attempts made (trailing 90 days)"
-    },
-    {
-      "name": "last_tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code (last recorded)"
-    },
-    {
-      "name": "payment_attempts",
-      "type": "integer",
-      "comment": "Payment attempts made"
-    },
-    {
-      "name": "first_is_trial_flg",
-      "type": "boolean",
-      "comment": "True while the account is on a trial (first recorded)"
-    },
-    {
-      "name": "first_priority",
-      "type": "string",
-      "comment": "Support priority label (first recorded)"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice"
-    },
-    {
-      "name": "overage_cost",
-      "type": "decimal",
-      "comment": "Overage charge, USD"
-    },
-    {
-      "name": "min_commit_units_365d",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract (trailing 365 days)"
-    },
-    {
-      "name": "support_tickets_90d",
-      "type": "integer",
-      "comment": "Support tickets opened in the period (trailing 90 days)"
-    },
-    {
-      "name": "signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up"
-    },
-    {
-      "name": "plan_id",
-      "type": "string",
-      "comment": "Reference to the subscribed plan"
-    },
-    {
-      "name": "seat_qty",
-      "type": "integer",
-      "comment": "Seats billed"
-    },
-    {
-      "name": "tax_amt",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD"
-    },
-    {
-      "name": "related_sales_rep_id",
-      "type": "string",
-      "comment": "Reference to the account executive (related)"
-    },
-    {
-      "name": "seat_utilization_pct_90d",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use (trailing 90 days)"
-    },
-    {
-      "name": "arr_amt_365d",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD (trailing 365 days)"
-    },
-    {
-      "name": "unit_price_180d",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD (trailing 180 days)"
-    },
-    {
-      "name": "storage_gb_365d",
-      "type": "decimal",
-      "comment": "Storage used in GB (trailing 365 days)"
-    },
-    {
-      "name": "refund_amt_90d",
-      "type": "decimal",
-      "comment": "Refunds issued, USD (trailing 90 days)"
-    },
-    {
-      "name": "payment_ref_30d",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 30 days)"
-    },
-    {
-      "name": "last_billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual) (last recorded)"
-    },
-    {
-      "name": "last_batch_num",
-      "type": "string",
-      "comment": "Billing run label, used only for grouping rows (last recorded)"
-    },
-    {
-      "name": "price_tier",
-      "type": "string",
-      "comment": "Price book tier label"
-    },
-    {
-      "name": "prev_status_cd",
-      "type": "string",
-      "comment": "Record status code (previous)"
-    },
-    {
-      "name": "ltv_365d",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD (trailing 365 days)"
-    },
-    {
-      "name": "min_commit_units_30d",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract (trailing 30 days)"
-    },
-    {
-      "name": "orig_plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise) (original)"
-    },
-    {
-      "name": "prev_dunning_stage",
-      "type": "string",
-      "comment": "Dunning stage label (previous)"
-    },
-    {
-      "name": "parent_invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice (parent)"
-    },
-    {
-      "name": "last_is_trial_flg",
-      "type": "boolean",
-      "comment": "True while the account is on a trial (last recorded)"
-    },
-    {
-      "name": "discount_pct_7d",
-      "type": "decimal",
-      "comment": "Discount percentage applied (trailing 7 days)"
-    },
-    {
-      "name": "last_status_cd",
-      "type": "string",
-      "comment": "Record status code (last recorded)"
-    },
-    {
-      "name": "discount_amt_30d",
-      "type": "decimal",
-      "comment": "Discount applied, USD (trailing 30 days)"
-    },
-    {
-      "name": "first_churn_reason_cd",
-      "type": "string",
-      "comment": "Reason code recorded at cancellation (first recorded)"
-    },
-    {
-      "name": "industry_cd",
-      "type": "string",
-      "comment": "Industry code of the account"
-    },
-    {
-      "name": "discount_pct_30d",
-      "type": "decimal",
-      "comment": "Discount percentage applied (trailing 30 days)"
-    },
-    {
-      "name": "arr_amt_30d",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD (trailing 30 days)"
-    },
-    {
-      "name": "subtotal_amount_7d",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD (trailing 7 days)"
-    },
-    {
-      "name": "created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created"
-    },
-    {
-      "name": "expansion_factor_180d",
-      "type": "decimal",
-      "comment": "Ratio of current to initial contract size (trailing 180 days)"
-    },
-    {
-      "name": "support_tickets_7d",
-      "type": "integer",
-      "comment": "Support tickets opened in the period (trailing 7 days)"
-    },
-    {
-      "name": "parent_sales_rep_id",
-      "type": "string",
-      "comment": "Reference to the account executive (parent)"
-    },
-    {
-      "name": "overage_cost_365d",
-      "type": "decimal",
-      "comment": "Overage charge, USD (trailing 365 days)"
-    },
-    {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Invoice size band label"
-    },
-    {
-      "name": "period_end_dt",
-      "type": "date",
-      "comment": "Last day of the billing period"
-    },
-    {
-      "name": "prev_billing_cycle_cd",
-      "type": "string",
-      "comment": "Billing cycle code (monthly, annual) (previous)"
-    },
-    {
-      "name": "last_industry_cd",
-      "type": "string",
-      "comment": "Industry code of the account (last recorded)"
-    },
-    {
-      "name": "first_currency_cd",
-      "type": "string",
-      "comment": "ISO currency code (first recorded)"
-    },
-    {
-      "name": "min_commit_units_90d",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract (trailing 90 days)"
-    },
-    {
-      "name": "days_to_pay_180d",
-      "type": "decimal",
-      "comment": "Days from invoice to payment (trailing 180 days)"
-    },
-    {
-      "name": "storage_gb",
-      "type": "decimal",
-      "comment": "Storage used in GB"
-    },
-    {
-      "name": "unit_price",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD"
-    },
-    {
-      "name": "related_org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation (related)"
-    },
-    {
-      "name": "nrr_pct_180d",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account (trailing 180 days)"
-    },
-    {
-      "name": "proration_factor_7d",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1) (trailing 7 days)"
-    },
-    {
-      "name": "first_renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal (first)"
-    },
-    {
-      "name": "churn_rate_180d",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1) (trailing 180 days)"
-    },
-    {
-      "name": "parent_org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation (parent)"
-    },
-    {
-      "name": "parent_subscription_id",
-      "type": "string",
-      "comment": "Reference to the subscription (parent)"
-    },
-    {
-      "name": "seat_utilization_pct_7d",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use (trailing 7 days)"
-    },
-    {
-      "name": "first_created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created (first)"
-    },
-    {
-      "name": "last_churn_reason_cd",
-      "type": "string",
-      "comment": "Reason code recorded at cancellation (last recorded)"
-    },
-    {
-      "name": "payer_ref",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
-    },
-    {
-      "name": "currency_cd",
-      "type": "string",
-      "comment": "ISO currency code"
-    },
-    {
-      "name": "discount_pct",
-      "type": "decimal",
-      "comment": "Discount percentage applied"
-    },
-    {
-      "name": "seat_qty_30d",
-      "type": "integer",
-      "comment": "Seats billed (trailing 30 days)"
-    },
-    {
-      "name": "prev_priority",
-      "type": "string",
-      "comment": "Support priority label (previous)"
-    },
-    {
-      "name": "orig_price_tier",
-      "type": "string",
-      "comment": "Price book tier label (original)"
-    },
-    {
-      "name": "nrr_pct",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account"
-    },
-    {
-      "name": "mrr_amt_7d",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD (trailing 7 days)"
-    },
-    {
-      "name": "period_start_dt",
-      "type": "date",
-      "comment": "First day of the billing period"
-    },
-    {
-      "name": "credit_amt_90d",
-      "type": "decimal",
-      "comment": "Credits issued, USD (trailing 90 days)"
-    },
-    {
-      "name": "peak_seats_180d",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period (trailing 180 days)"
-    },
-    {
-      "name": "discount_pct_180d",
-      "type": "decimal",
-      "comment": "Discount percentage applied (trailing 180 days)"
-    },
-    {
-      "name": "storage_gb_90d",
-      "type": "decimal",
-      "comment": "Storage used in GB (trailing 90 days)"
-    },
-    {
-      "name": "last_total_segment",
-      "type": "string",
-      "comment": "Account spend segment label (last recorded)"
-    },
-    {
-      "name": "seat_qty_90d",
-      "type": "integer",
-      "comment": "Seats billed (trailing 90 days)"
-    },
-    {
-      "name": "refund_amt_365d",
-      "type": "decimal",
-      "comment": "Refunds issued, USD (trailing 365 days)"
-    },
-    {
-      "name": "api_calls_7d",
-      "type": "integer",
-      "comment": "API calls made in the period (trailing 7 days)"
-    },
-    {
-      "name": "support_tickets_365d",
-      "type": "integer",
-      "comment": "Support tickets opened in the period (trailing 365 days)"
-    },
-    {
-      "name": "last_region_cd",
-      "type": "string",
-      "comment": "Billing region code (last recorded)"
-    },
-    {
-      "name": "proration_factor_30d",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1) (trailing 30 days)"
-    },
-    {
-      "name": "storage_gb_180d",
-      "type": "decimal",
-      "comment": "Storage used in GB (trailing 180 days)"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Support priority label"
-    },
-    {
-      "name": "last_cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice (last recorded)"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large)"
-    },
-    {
-      "name": "first_industry_cd",
-      "type": "string",
-      "comment": "Industry code of the account (first recorded)"
-    },
-    {
-      "name": "discount_pct_365d",
-      "type": "decimal",
-      "comment": "Discount percentage applied (trailing 365 days)"
-    },
-    {
-      "name": "mrr_amt",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD"
-    },
-    {
-      "name": "discount_pct_90d",
-      "type": "decimal",
-      "comment": "Discount percentage applied (trailing 90 days)"
-    },
-    {
-      "name": "prev_industry_cd",
-      "type": "string",
-      "comment": "Industry code of the account (previous)"
-    },
-    {
-      "name": "cac_90d",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD (trailing 90 days)"
-    },
-    {
-      "name": "arr_amt",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD"
-    },
-    {
-      "name": "last_payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code (last recorded)"
-    },
-    {
-      "name": "first_trial_start_dt",
-      "type": "date",
-      "comment": "Date the trial began (first)"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Record status code"
-    },
-    {
-      "name": "storage_gb_7d",
-      "type": "decimal",
-      "comment": "Storage used in GB (trailing 7 days)"
-    },
-    {
-      "name": "prev_region_cd",
-      "type": "string",
-      "comment": "Billing region code (previous)"
-    },
-    {
-      "name": "prev_payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code (previous)"
-    },
-    {
-      "name": "last_priority",
-      "type": "string",
-      "comment": "Support priority label (last recorded)"
-    },
-    {
-      "name": "cac_7d",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD (trailing 7 days)"
-    },
-    {
-      "name": "prev_amount_band",
-      "type": "string",
-      "comment": "Invoice size band label (previous)"
-    },
-    {
-      "name": "payer_ref_30d",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 30 days)"
-    },
-    {
-      "name": "invoice_total_90d",
-      "type": "decimal",
-      "comment": "Total invoiced, USD (trailing 90 days)"
-    },
-    {
-      "name": "sales_rep_id",
-      "type": "string",
-      "comment": "Reference to the account executive"
-    },
-    {
-      "name": "usage_units_90d",
-      "type": "decimal",
-      "comment": "Metered usage units consumed (trailing 90 days)"
-    },
-    {
-      "name": "first_status_cd",
-      "type": "string",
-      "comment": "Record status code (first recorded)"
-    },
-    {
-      "name": "subtotal_amount_180d",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD (trailing 180 days)"
-    },
-    {
-      "name": "unit_price_90d",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD (trailing 90 days)"
-    },
-    {
-      "name": "dunning_cnt",
-      "type": "integer",
-      "comment": "Dunning notices sent"
-    },
-    {
-      "name": "gross_margin_pct_180d",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account (trailing 180 days)"
-    },
-    {
-      "name": "proration_factor",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1)"
-    },
-    {
-      "name": "first_period_start_dt",
-      "type": "date",
-      "comment": "First day of the billing period (first)"
-    },
-    {
-      "name": "seat_utilization_pct_180d",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use (trailing 180 days)"
-    },
-    {
-      "name": "payer_ref_90d",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 90 days)"
-    },
-    {
-      "name": "first_cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice (first recorded)"
-    },
-    {
-      "name": "mrr_amt_30d",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD (trailing 30 days)"
-    },
-    {
-      "name": "related_invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice (related)"
-    },
-    {
-      "name": "discount_amt_180d",
-      "type": "decimal",
-      "comment": "Discount applied, USD (trailing 180 days)"
-    },
-    {
-      "name": "ltv_7d",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD (trailing 7 days)"
-    },
-    {
-      "name": "subtotal_amount",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD"
-    },
-    {
-      "name": "cancelled_dt",
-      "type": "date",
-      "comment": "Date the subscription was cancelled"
-    },
-    {
-      "name": "seat_qty_180d",
-      "type": "integer",
-      "comment": "Seats billed (trailing 180 days)"
-    },
-    {
-      "name": "support_tickets_30d",
-      "type": "integer",
-      "comment": "Support tickets opened in the period (trailing 30 days)"
-    },
-    {
-      "name": "expansion_factor",
-      "type": "decimal",
-      "comment": "Ratio of current to initial contract size"
-    },
-    {
-      "name": "seat_utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use"
-    },
-    {
-      "name": "storage_gb_30d",
-      "type": "decimal",
-      "comment": "Storage used in GB (trailing 30 days)"
-    },
-    {
-      "name": "usage_units_180d",
-      "type": "decimal",
-      "comment": "Metered usage units consumed (trailing 180 days)"
-    },
-    {
-      "name": "churn_rate_90d",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1) (trailing 90 days)"
-    },
-    {
-      "name": "credit_amt",
-      "type": "decimal",
-      "comment": "Credits issued, USD"
-    },
-    {
-      "name": "billed_ts",
-      "type": "timestamp",
-      "comment": "When the invoice was issued"
-    },
-    {
-      "name": "overage_cost_180d",
-      "type": "decimal",
-      "comment": "Overage charge, USD (trailing 180 days)"
-    },
-    {
-      "name": "coupon_id",
-      "type": "string",
-      "comment": "Reference to the coupon applied, if any"
-    },
-    {
-      "name": "api_calls",
-      "type": "integer",
-      "comment": "API calls made in the period"
-    },
-    {
-      "name": "invoice_total_7d",
-      "type": "decimal",
-      "comment": "Total invoiced, USD (trailing 7 days)"
-    },
-    {
-      "name": "first_billed_ts",
-      "type": "timestamp",
-      "comment": "When the invoice was issued (first)"
-    },
-    {
-      "name": "churn_rate",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1)"
-    },
-    {
-      "name": "refund_amt",
-      "type": "decimal",
-      "comment": "Refunds issued, USD"
-    },
-    {
-      "name": "churn_rate_365d",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1) (trailing 365 days)"
-    },
-    {
-      "name": "ltv",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD"
-    },
-    {
-      "name": "proration_factor_180d",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1) (trailing 180 days)"
-    },
-    {
-      "name": "unit_price_7d",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD (trailing 7 days)"
-    },
-    {
-      "name": "payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code"
-    },
-    {
-      "name": "nrr_pct_30d",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account (trailing 30 days)"
-    },
-    {
-      "name": "first_tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code (first recorded)"
-    },
-    {
-      "name": "expansion_factor_30d",
-      "type": "decimal",
-      "comment": "Ratio of current to initial contract size (trailing 30 days)"
-    },
-    {
-      "name": "related_coupon_id",
-      "type": "string",
-      "comment": "Reference to the coupon applied, if any (related)"
-    },
-    {
-      "name": "support_tickets",
-      "type": "integer",
-      "comment": "Support tickets opened in the period"
-    },
-    {
-      "name": "cac_30d",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD (trailing 30 days)"
-    },
-    {
-      "name": "org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation"
-    },
-    {
-      "name": "peak_seats_30d",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period (trailing 30 days)"
-    },
-    {
-      "name": "tax_amt_30d",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD (trailing 30 days)"
-    },
-    {
-      "name": "churn_rate_7d",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1) (trailing 7 days)"
-    },
-    {
-      "name": "tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code"
-    },
-    {
-      "name": "first_size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large) (first recorded)"
-    },
-    {
-      "name": "min_commit_units_7d",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract (trailing 7 days)"
-    },
-    {
-      "name": "arr_amt_7d",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD (trailing 7 days)"
-    },
-    {
-      "name": "last_cancelled_dt",
-      "type": "date",
-      "comment": "Date the subscription was cancelled (last)"
-    },
-    {
-      "name": "days_to_pay_365d",
-      "type": "decimal",
-      "comment": "Days from invoice to payment (trailing 365 days)"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Account spend segment label"
-    },
-    {
-      "name": "gross_margin_pct_90d",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account (trailing 90 days)"
-    },
-    {
-      "name": "parent_plan_id",
-      "type": "string",
-      "comment": "Reference to the subscribed plan (parent)"
-    },
-    {
-      "name": "overage_cost_30d",
-      "type": "decimal",
-      "comment": "Overage charge, USD (trailing 30 days)"
-    },
-    {
-      "name": "last_dunning_stage",
-      "type": "string",
-      "comment": "Dunning stage label (last recorded)"
-    },
-    {
-      "name": "last_renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal (last)"
-    },
-    {
-      "name": "tax_amt_365d",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD (trailing 365 days)"
-    },
-    {
-      "name": "mrr_amt_365d",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD (trailing 365 days)"
-    },
-    {
-      "name": "subtotal_amount_30d",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD (trailing 30 days)"
-    },
-    {
-      "name": "prev_tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code (previous)"
-    },
-    {
-      "name": "invoice_total_30d",
-      "type": "decimal",
-      "comment": "Total invoiced, USD (trailing 30 days)"
-    },
-    {
-      "name": "payment_attempts_7d",
-      "type": "integer",
-      "comment": "Payment attempts made (trailing 7 days)"
-    },
-    {
-      "name": "api_calls_365d",
-      "type": "integer",
-      "comment": "API calls made in the period (trailing 365 days)"
-    },
-    {
-      "name": "payment_attempts_30d",
-      "type": "integer",
-      "comment": "Payment attempts made (trailing 30 days)"
-    },
-    {
-      "name": "days_to_pay_7d",
-      "type": "decimal",
-      "comment": "Days from invoice to payment (trailing 7 days)"
-    },
-    {
-      "name": "min_commit_units_180d",
-      "type": "integer",
-      "comment": "Minimum committed usage units in the contract (trailing 180 days)"
-    },
-    {
-      "name": "related_plan_id",
-      "type": "string",
-      "comment": "Reference to the subscribed plan (related)"
-    },
-    {
-      "name": "arr_amt_90d",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD (trailing 90 days)"
-    },
-    {
-      "name": "renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal"
-    },
-    {
-      "name": "usage_units",
-      "type": "decimal",
-      "comment": "Metered usage units consumed"
-    },
-    {
-      "name": "unit_price_30d",
-      "type": "decimal",
-      "comment": "Price per seat per period, USD (trailing 30 days)"
-    },
-    {
-      "name": "cac",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD"
-    },
-    {
-      "name": "prev_total_segment",
-      "type": "string",
-      "comment": "Account spend segment label (previous)"
-    },
-    {
-      "name": "region_cd",
-      "type": "string",
-      "comment": "Billing region code"
-    },
-    {
-      "name": "last_currency_cd",
-      "type": "string",
-      "comment": "ISO currency code (last recorded)"
-    },
-    {
-      "name": "mrr_amt_90d",
-      "type": "decimal",
-      "comment": "Monthly recurring revenue, USD (trailing 90 days)"
-    },
-    {
-      "name": "payment_ref_180d",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 180 days)"
-    },
-    {
-      "name": "user_id",
-      "type": "string",
-      "comment": "Reference to the user who owns the record"
-    },
-    {
-      "name": "discount_amt_7d",
-      "type": "decimal",
-      "comment": "Discount applied, USD (trailing 7 days)"
-    },
-    {
-      "name": "refund_amt_7d",
-      "type": "decimal",
-      "comment": "Refunds issued, USD (trailing 7 days)"
-    },
-    {
-      "name": "ltv_90d",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD (trailing 90 days)"
-    },
-    {
-      "name": "subscription_id",
-      "type": "string",
-      "comment": "Reference to the subscription"
-    },
-    {
-      "name": "peak_seats",
-      "type": "integer",
-      "comment": "Highest number of seats active in the period"
-    },
-    {
-      "name": "tax_amt_180d",
-      "type": "decimal",
-      "comment": "Tax on the invoice, USD (trailing 180 days)"
-    },
-    {
-      "name": "payment_ref_7d",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 7 days)"
-    },
-    {
-      "name": "days_to_pay_30d",
-      "type": "decimal",
-      "comment": "Days from invoice to payment (trailing 30 days)"
-    },
-    {
-      "name": "payer_ref_180d",
-      "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 180 days)"
-    },
-    {
-      "name": "first_payment_method_cd",
-      "type": "string",
-      "comment": "Payment method code (first recorded)"
-    },
-    {
-      "name": "seat_qty_7d",
-      "type": "integer",
-      "comment": "Seats billed (trailing 7 days)"
-    },
-    {
-      "name": "usage_units_30d",
-      "type": "decimal",
-      "comment": "Metered usage units consumed (trailing 30 days)"
-    },
-    {
-      "name": "prev_cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice (previous)"
-    },
-    {
-      "name": "plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
-    },
-    {
-      "name": "is_trial_flg",
-      "type": "boolean",
-      "comment": "True while the account is on a trial"
-    },
-    {
-      "name": "first_signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up (first recorded)"
-    },
-    {
-      "name": "prior_org_id",
-      "type": "string",
-      "comment": "Reference to the parent organisation (prior)"
-    },
-    {
-      "name": "prev_plan_tier",
-      "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise) (previous)"
-    },
-    {
-      "name": "dunning_cnt_365d",
-      "type": "integer",
-      "comment": "Dunning notices sent (trailing 365 days)"
-    },
-    {
-      "name": "dunning_cnt_90d",
-      "type": "integer",
-      "comment": "Dunning notices sent (trailing 90 days)"
-    },
-    {
-      "name": "first_paid_ts",
-      "type": "timestamp",
-      "comment": "When payment was received (first)"
-    },
-    {
-      "name": "discount_amt_90d",
-      "type": "decimal",
-      "comment": "Discount applied, USD (trailing 90 days)"
-    },
-    {
-      "name": "prev_currency_cd",
-      "type": "string",
-      "comment": "ISO currency code (previous)"
-    },
-    {
-      "name": "discount_amt_365d",
-      "type": "decimal",
-      "comment": "Discount applied, USD (trailing 365 days)"
-    },
-    {
-      "name": "credit_amt_180d",
-      "type": "decimal",
-      "comment": "Credits issued, USD (trailing 180 days)"
-    },
-    {
-      "name": "first_amount_band",
-      "type": "string",
-      "comment": "Invoice size band label (first recorded)"
     },
     {
       "name": "prev_is_trial_flg",
@@ -1415,29 +20,64 @@
       "comment": "True while the account is on a trial (previous)"
     },
     {
-      "name": "invoice_id",
+      "name": "credit_amt_90d",
+      "type": "decimal",
+      "comment": "Credits issued, USD (trailing 90 days)"
+    },
+    {
+      "name": "credit_amount_30d",
+      "type": "decimal",
+      "comment": "Credit issued, USD (trailing 30 days)"
+    },
+    {
+      "name": "last_price_tier",
       "type": "string",
-      "comment": "Reference to the related invoice"
+      "comment": "Price book tier label (last recorded)"
     },
     {
-      "name": "churn_rate_30d",
+      "name": "credit_amt",
       "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1) (trailing 30 days)"
+      "comment": "Credits issued, USD"
     },
     {
-      "name": "tax_amt_90d",
+      "name": "invoice_total_7d",
       "type": "decimal",
-      "comment": "Tax on the invoice, USD (trailing 90 days)"
+      "comment": "Total invoiced, USD (trailing 7 days)"
     },
     {
-      "name": "overage_cost_90d",
-      "type": "decimal",
-      "comment": "Overage charge, USD (trailing 90 days)"
+      "name": "qty_purchased_30d",
+      "type": "integer",
+      "comment": "Add-on units purchased (trailing 30 days)"
     },
     {
-      "name": "related_subscription_id",
+      "name": "last_priority",
       "type": "string",
-      "comment": "Reference to the subscription (related)"
+      "comment": "Support priority label (last recorded)"
+    },
+    {
+      "name": "credit_amt_30d",
+      "type": "decimal",
+      "comment": "Credits issued, USD (trailing 30 days)"
+    },
+    {
+      "name": "discount_pct_7d",
+      "type": "decimal",
+      "comment": "Discount percentage applied (trailing 7 days)"
+    },
+    {
+      "name": "last_plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise) (last recorded)"
+    },
+    {
+      "name": "first_priority",
+      "type": "string",
+      "comment": "Support priority label (first recorded)"
+    },
+    {
+      "name": "avg_invoice_gap_days_30d",
+      "type": "decimal",
+      "comment": "Mean days between invoices (trailing 30 days)"
     },
     {
       "name": "paid_ts",
@@ -1445,44 +85,329 @@
       "comment": "When payment was received"
     },
     {
-      "name": "dunning_cnt_30d",
+      "name": "subscription_id",
+      "type": "string",
+      "comment": "Reference to the subscription"
+    },
+    {
+      "name": "payment_ref_7d",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 7 days)"
+    },
+    {
+      "name": "days_to_pay",
+      "type": "decimal",
+      "comment": "Days from invoice to payment"
+    },
+    {
+      "name": "seat_qty_7d",
       "type": "integer",
-      "comment": "Dunning notices sent (trailing 30 days)"
+      "comment": "Seats billed (trailing 7 days)"
     },
     {
-      "name": "last_signup_channel_cd",
+      "name": "related_org_id",
       "type": "string",
-      "comment": "Channel code through which the account signed up (last recorded)"
+      "comment": "Reference to the parent organisation (related)"
     },
     {
-      "name": "expansion_factor_90d",
+      "name": "overage_cost",
       "type": "decimal",
-      "comment": "Ratio of current to initial contract size (trailing 90 days)"
+      "comment": "Overage charge, USD"
     },
     {
-      "name": "expansion_factor_365d",
+      "name": "contract_value_7d",
       "type": "decimal",
-      "comment": "Ratio of current to initial contract size (trailing 365 days)"
+      "comment": "Contract value, USD (trailing 7 days)"
     },
     {
-      "name": "prev_churn_reason_cd",
+      "name": "industry_cd",
       "type": "string",
-      "comment": "Reason code recorded at cancellation (previous)"
+      "comment": "Industry code of the account"
     },
     {
-      "name": "payment_attempts_180d",
+      "name": "seat_utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of purchased seats in active use"
+    },
+    {
+      "name": "api_calls",
       "type": "integer",
-      "comment": "Payment attempts made (trailing 180 days)"
+      "comment": "API calls made in the period"
     },
     {
-      "name": "dunning_stage",
-      "type": "string",
-      "comment": "Dunning stage label"
-    },
-    {
-      "name": "tax_amt_7d",
+      "name": "lifetime_value_7d",
       "type": "decimal",
-      "comment": "Tax on the invoice, USD (trailing 7 days)"
+      "comment": "Customer lifetime value to date, USD (trailing 7 days)"
+    },
+    {
+      "name": "ltv_90d",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD (trailing 90 days)"
+    },
+    {
+      "name": "amount_due_7d",
+      "type": "decimal",
+      "comment": "Amount due on the invoice, USD (trailing 7 days)"
+    },
+    {
+      "name": "list_price_7d",
+      "type": "decimal",
+      "comment": "List price per seat, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual) (previous)"
+    },
+    {
+      "name": "avg_seats_30d",
+      "type": "decimal",
+      "comment": "Mean seats active in the period (trailing 30 days)"
+    },
+    {
+      "name": "expansion_factor",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size"
+    },
+    {
+      "name": "first_dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label (first recorded)"
+    },
+    {
+      "name": "invoice_amount",
+      "type": "decimal",
+      "comment": "Invoice amount before credits, USD"
+    },
+    {
+      "name": "first_total_segment",
+      "type": "string",
+      "comment": "Account spend segment label (first recorded)"
+    },
+    {
+      "name": "total_credits_7d",
+      "type": "decimal",
+      "comment": "Total credits granted to the account, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows (previous)"
+    },
+    {
+      "name": "related_account_id",
+      "type": "string",
+      "comment": "Reference to the customer account (related)"
+    },
+    {
+      "name": "qty_purchased_7d",
+      "type": "integer",
+      "comment": "Add-on units purchased (trailing 7 days)"
+    },
+    {
+      "name": "first_is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial (first recorded)"
+    },
+    {
+      "name": "seat_utilization_pct_90d",
+      "type": "decimal",
+      "comment": "Percentage of purchased seats in active use (trailing 90 days)"
+    },
+    {
+      "name": "cancelled_dt",
+      "type": "date",
+      "comment": "Date the subscription was cancelled"
+    },
+    {
+      "name": "discount_pct_30d",
+      "type": "decimal",
+      "comment": "Discount percentage applied (trailing 30 days)"
+    },
+    {
+      "name": "proration_factor_30d",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1) (trailing 30 days)"
+    },
+    {
+      "name": "payment_attempts_30d",
+      "type": "integer",
+      "comment": "Payment attempts made (trailing 30 days)"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "peak_seats_30d",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period (trailing 30 days)"
+    },
+    {
+      "name": "parent_coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any (parent)"
+    },
+    {
+      "name": "first_cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice (first recorded)"
+    },
+    {
+      "name": "prev_price_tier",
+      "type": "string",
+      "comment": "Price book tier label (previous)"
+    },
+    {
+      "name": "payer_ref_7d",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 7 days)"
+    },
+    {
+      "name": "lifetime_value_90d",
+      "type": "decimal",
+      "comment": "Customer lifetime value to date, USD (trailing 90 days)"
+    },
+    {
+      "name": "last_region_cd",
+      "type": "string",
+      "comment": "Billing region code (last recorded)"
+    },
+    {
+      "name": "subtotal_amount_7d",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_status_cd",
+      "type": "string",
+      "comment": "Record status code (first recorded)"
+    },
+    {
+      "name": "amount_paid",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD"
+    },
+    {
+      "name": "qty_purchased_90d",
+      "type": "integer",
+      "comment": "Add-on units purchased (trailing 90 days)"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "last_currency_cd",
+      "type": "string",
+      "comment": "ISO currency code (last recorded)"
+    },
+    {
+      "name": "tax_amt_30d",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD (trailing 30 days)"
+    },
+    {
+      "name": "last_tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code (last recorded)"
+    },
+    {
+      "name": "list_price_30d",
+      "type": "decimal",
+      "comment": "List price per seat, USD (trailing 30 days)"
+    },
+    {
+      "name": "discount_pct",
+      "type": "decimal",
+      "comment": "Discount percentage applied"
+    },
+    {
+      "name": "payment_attempts_7d",
+      "type": "integer",
+      "comment": "Payment attempts made (trailing 7 days)"
+    },
+    {
+      "name": "ltv_30d",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD (trailing 30 days)"
+    },
+    {
+      "name": "related_invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice (related)"
+    },
+    {
+      "name": "payment_ref",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
+    },
+    {
+      "name": "api_calls_30d",
+      "type": "integer",
+      "comment": "API calls made in the period (trailing 30 days)"
+    },
+    {
+      "name": "prev_cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice (previous)"
+    },
+    {
+      "name": "subtotal_amount_30d",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD (trailing 30 days)"
+    },
+    {
+      "name": "storage_gb_30d",
+      "type": "decimal",
+      "comment": "Storage used in GB (trailing 30 days)"
+    },
+    {
+      "name": "seat_utilization_pct_7d",
+      "type": "decimal",
+      "comment": "Percentage of purchased seats in active use (trailing 7 days)"
+    },
+    {
+      "name": "prev_status_cd",
+      "type": "string",
+      "comment": "Record status code (previous)"
+    },
+    {
+      "name": "login_count_90d",
+      "type": "integer",
+      "comment": "Logins in the period (trailing 90 days)"
+    },
+    {
+      "name": "first_payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code (first recorded)"
+    },
+    {
+      "name": "last_is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial (last recorded)"
+    },
+    {
+      "name": "proration_factor_7d",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "contract_value",
+      "type": "decimal",
+      "comment": "Contract value, USD"
+    },
+    {
+      "name": "days_to_pay_7d",
+      "type": "decimal",
+      "comment": "Days from invoice to payment (trailing 7 days)"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Account spend segment label"
     },
     {
       "name": "parent_account_id",
@@ -1490,9 +415,169 @@
       "comment": "Reference to the customer account (parent)"
     },
     {
-      "name": "batch_num",
+      "name": "total_credits_30d",
+      "type": "decimal",
+      "comment": "Total credits granted to the account, USD (trailing 30 days)"
+    },
+    {
+      "name": "parent_subscription_id",
       "type": "string",
-      "comment": "Billing run label, used only for grouping rows"
+      "comment": "Reference to the subscription (parent)"
+    },
+    {
+      "name": "prev_region_cd",
+      "type": "string",
+      "comment": "Billing region code (previous)"
+    },
+    {
+      "name": "gross_margin_pct",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account"
+    },
+    {
+      "name": "last_signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up (last recorded)"
+    },
+    {
+      "name": "api_calls_90d",
+      "type": "integer",
+      "comment": "API calls made in the period (trailing 90 days)"
+    },
+    {
+      "name": "invoice_total_30d",
+      "type": "decimal",
+      "comment": "Total invoiced, USD (trailing 30 days)"
+    },
+    {
+      "name": "refund_amount_30d",
+      "type": "decimal",
+      "comment": "Refund issued, USD (trailing 30 days)"
+    },
+    {
+      "name": "base_price_7d",
+      "type": "decimal",
+      "comment": "Base plan price, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large) (first recorded)"
+    },
+    {
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
+    },
+    {
+      "name": "support_cost_7d",
+      "type": "decimal",
+      "comment": "Support cost attributed to the account, USD (trailing 7 days)"
+    },
+    {
+      "name": "arr_amt_7d",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD (trailing 7 days)"
+    },
+    {
+      "name": "payment_ref_90d",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 90 days)"
+    },
+    {
+      "name": "arr_amt_30d",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD (trailing 30 days)"
+    },
+    {
+      "name": "net_revenue_30d",
+      "type": "decimal",
+      "comment": "Revenue after refunds and credits, USD (trailing 30 days)"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code"
+    },
+    {
+      "name": "credit_amt_7d",
+      "type": "decimal",
+      "comment": "Credits issued, USD (trailing 7 days)"
+    },
+    {
+      "name": "gross_margin_pct_7d",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account (trailing 7 days)"
+    },
+    {
+      "name": "min_commit_units",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract"
+    },
+    {
+      "name": "churn_rate_7d",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "login_count",
+      "type": "integer",
+      "comment": "Logins in the period"
+    },
+    {
+      "name": "prev_total_segment",
+      "type": "string",
+      "comment": "Account spend segment label (previous)"
+    },
+    {
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
+    },
+    {
+      "name": "renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal"
+    },
+    {
+      "name": "related_subscription_id",
+      "type": "string",
+      "comment": "Reference to the subscription (related)"
+    },
+    {
+      "name": "usage_units_30d",
+      "type": "decimal",
+      "comment": "Metered usage units consumed (trailing 30 days)"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Billing region code"
+    },
+    {
+      "name": "contract_value_30d",
+      "type": "decimal",
+      "comment": "Contract value, USD (trailing 30 days)"
+    },
+    {
+      "name": "amount_paid_90d",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD (trailing 90 days)"
+    },
+    {
+      "name": "support_tickets_30d",
+      "type": "integer",
+      "comment": "Support tickets opened in the period (trailing 30 days)"
+    },
+    {
+      "name": "prev_payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code (previous)"
     },
     {
       "name": "seat_utilization_pct_30d",
@@ -1500,9 +585,924 @@
       "comment": "Percentage of purchased seats in active use (trailing 30 days)"
     },
     {
-      "name": "payment_ref_365d",
+      "name": "num_licenses_30d",
+      "type": "integer",
+      "comment": "Licenses issued (trailing 30 days)"
+    },
+    {
+      "name": "churn_reason_cd",
       "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 365 days)"
+      "comment": "Reason code recorded at cancellation"
+    },
+    {
+      "name": "nrr_pct_7d",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account (trailing 7 days)"
+    },
+    {
+      "name": "credit_amount_7d",
+      "type": "decimal",
+      "comment": "Credit issued, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_amount_band",
+      "type": "string",
+      "comment": "Invoice size band label (first recorded)"
+    },
+    {
+      "name": "parent_sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive (parent)"
+    },
+    {
+      "name": "refund_amt_30d",
+      "type": "decimal",
+      "comment": "Refunds issued, USD (trailing 30 days)"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Invoice size band label"
+    },
+    {
+      "name": "avg_seats",
+      "type": "decimal",
+      "comment": "Mean seats active in the period"
+    },
+    {
+      "name": "prev_amount_band",
+      "type": "string",
+      "comment": "Invoice size band label (previous)"
+    },
+    {
+      "name": "num_integrations_90d",
+      "type": "integer",
+      "comment": "Integrations enabled (trailing 90 days)"
+    },
+    {
+      "name": "ltv_7d",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD (trailing 7 days)"
+    },
+    {
+      "name": "plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan"
+    },
+    {
+      "name": "mrr_amt_7d",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD (trailing 7 days)"
+    },
+    {
+      "name": "refund_amt_7d",
+      "type": "decimal",
+      "comment": "Refunds issued, USD (trailing 7 days)"
+    },
+    {
+      "name": "amount_paid_30d",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD (trailing 30 days)"
+    },
+    {
+      "name": "cac_30d",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD (trailing 30 days)"
+    },
+    {
+      "name": "total_seats_7d",
+      "type": "integer",
+      "comment": "Total seats provisioned (trailing 7 days)"
+    },
+    {
+      "name": "avg_invoice_gap_days_7d",
+      "type": "decimal",
+      "comment": "Mean days between invoices (trailing 7 days)"
+    },
+    {
+      "name": "discount_amt_30d",
+      "type": "decimal",
+      "comment": "Discount applied, USD (trailing 30 days)"
+    },
+    {
+      "name": "seat_qty_30d",
+      "type": "integer",
+      "comment": "Seats billed (trailing 30 days)"
+    },
+    {
+      "name": "invoice_total_90d",
+      "type": "decimal",
+      "comment": "Total invoiced, USD (trailing 90 days)"
+    },
+    {
+      "name": "contract_value_90d",
+      "type": "decimal",
+      "comment": "Contract value, USD (trailing 90 days)"
+    },
+    {
+      "name": "last_churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation (last recorded)"
+    },
+    {
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "related_sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive (related)"
+    },
+    {
+      "name": "last_total_segment",
+      "type": "string",
+      "comment": "Account spend segment label (last recorded)"
+    },
+    {
+      "name": "tax_amount",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "num_integrations",
+      "type": "integer",
+      "comment": "Integrations enabled"
+    },
+    {
+      "name": "cac_7d",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD (trailing 7 days)"
+    },
+    {
+      "name": "project_count_30d",
+      "type": "integer",
+      "comment": "Projects created in the period (trailing 30 days)"
+    },
+    {
+      "name": "net_revenue_7d",
+      "type": "decimal",
+      "comment": "Revenue after refunds and credits, USD (trailing 7 days)"
+    },
+    {
+      "name": "lifetime_value_30d",
+      "type": "decimal",
+      "comment": "Customer lifetime value to date, USD (trailing 30 days)"
+    },
+    {
+      "name": "invoice_amount_7d",
+      "type": "decimal",
+      "comment": "Invoice amount before credits, USD (trailing 7 days)"
+    },
+    {
+      "name": "days_to_pay_30d",
+      "type": "decimal",
+      "comment": "Days from invoice to payment (trailing 30 days)"
+    },
+    {
+      "name": "period_end_dt",
+      "type": "date",
+      "comment": "Last day of the billing period"
+    },
+    {
+      "name": "billed_ts",
+      "type": "timestamp",
+      "comment": "When the invoice was issued"
+    },
+    {
+      "name": "dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label"
+    },
+    {
+      "name": "refund_amount_90d",
+      "type": "decimal",
+      "comment": "Refund issued, USD (trailing 90 days)"
+    },
+    {
+      "name": "first_region_cd",
+      "type": "string",
+      "comment": "Billing region code (first recorded)"
+    },
+    {
+      "name": "first_period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period (first)"
+    },
+    {
+      "name": "unit_price_7d",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_cancelled_dt",
+      "type": "date",
+      "comment": "Date the subscription was cancelled (first)"
+    },
+    {
+      "name": "plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise)"
+    },
+    {
+      "name": "last_batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows (last recorded)"
+    },
+    {
+      "name": "support_cost",
+      "type": "decimal",
+      "comment": "Support cost attributed to the account, USD"
+    },
+    {
+      "name": "total_credits",
+      "type": "decimal",
+      "comment": "Total credits granted to the account, USD"
+    },
+    {
+      "name": "cac_90d",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD (trailing 90 days)"
+    },
+    {
+      "name": "first_price_tier",
+      "type": "string",
+      "comment": "Price book tier label (first recorded)"
+    },
+    {
+      "name": "num_integrations_7d",
+      "type": "integer",
+      "comment": "Integrations enabled (trailing 7 days)"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD"
+    },
+    {
+      "name": "period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period"
+    },
+    {
+      "name": "prev_dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label (previous)"
+    },
+    {
+      "name": "hosting_cost_30d",
+      "type": "decimal",
+      "comment": "Hosting cost attributed to the account, USD (trailing 30 days)"
+    },
+    {
+      "name": "overage_cost_30d",
+      "type": "decimal",
+      "comment": "Overage charge, USD (trailing 30 days)"
+    },
+    {
+      "name": "last_status_cd",
+      "type": "string",
+      "comment": "Record status code (last recorded)"
+    },
+    {
+      "name": "project_count_7d",
+      "type": "integer",
+      "comment": "Projects created in the period (trailing 7 days)"
+    },
+    {
+      "name": "tax_amt_90d",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD (trailing 90 days)"
+    },
+    {
+      "name": "prev_industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account (previous)"
+    },
+    {
+      "name": "login_count_7d",
+      "type": "integer",
+      "comment": "Logins in the period (trailing 7 days)"
+    },
+    {
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the account executive"
+    },
+    {
+      "name": "first_created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created (first)"
+    },
+    {
+      "name": "last_billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual) (last recorded)"
+    },
+    {
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "tax_amt_7d",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD (trailing 7 days)"
+    },
+    {
+      "name": "support_tickets_7d",
+      "type": "integer",
+      "comment": "Support tickets opened in the period (trailing 7 days)"
+    },
+    {
+      "name": "invoice_total",
+      "type": "decimal",
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "support_tickets",
+      "type": "integer",
+      "comment": "Support tickets opened in the period"
+    },
+    {
+      "name": "dunning_cnt_7d",
+      "type": "integer",
+      "comment": "Dunning notices sent (trailing 7 days)"
+    },
+    {
+      "name": "unit_price_30d",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD (trailing 30 days)"
+    },
+    {
+      "name": "first_period_end_dt",
+      "type": "date",
+      "comment": "Last day of the billing period (first)"
+    },
+    {
+      "name": "last_period_end_dt",
+      "type": "date",
+      "comment": "Last day of the billing period (last)"
+    },
+    {
+      "name": "first_tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code (first recorded)"
+    },
+    {
+      "name": "refund_amount",
+      "type": "decimal",
+      "comment": "Refund issued, USD"
+    },
+    {
+      "name": "parent_org_id",
+      "type": "string",
+      "comment": "Reference to the parent organisation (parent)"
+    },
+    {
+      "name": "tax_amount_30d",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD (trailing 30 days)"
+    },
+    {
+      "name": "signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up"
+    },
+    {
+      "name": "avg_invoice_gap_days",
+      "type": "decimal",
+      "comment": "Mean days between invoices"
+    },
+    {
+      "name": "peak_seats_7d",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period (trailing 7 days)"
+    },
+    {
+      "name": "related_plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan (related)"
+    },
+    {
+      "name": "base_price",
+      "type": "decimal",
+      "comment": "Base plan price, USD"
+    },
+    {
+      "name": "trial_start_dt",
+      "type": "date",
+      "comment": "Date the trial began"
+    },
+    {
+      "name": "arr_amt",
+      "type": "decimal",
+      "comment": "Annualised recurring revenue, USD"
+    },
+    {
+      "name": "payment_ref_30d",
+      "type": "string",
+      "comment": "Populated when payment succeeded; analysts count successful payments from it (trailing 30 days)"
+    },
+    {
+      "name": "related_coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any (related)"
+    },
+    {
+      "name": "invoice_amount_30d",
+      "type": "decimal",
+      "comment": "Invoice amount before credits, USD (trailing 30 days)"
+    },
+    {
+      "name": "prev_currency_cd",
+      "type": "string",
+      "comment": "ISO currency code (previous)"
+    },
+    {
+      "name": "avg_seats_7d",
+      "type": "decimal",
+      "comment": "Mean seats active in the period (trailing 7 days)"
+    },
+    {
+      "name": "usage_units_90d",
+      "type": "decimal",
+      "comment": "Metered usage units consumed (trailing 90 days)"
+    },
+    {
+      "name": "first_plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise) (first recorded)"
+    },
+    {
+      "name": "churn_rate",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1)"
+    },
+    {
+      "name": "hosting_cost",
+      "type": "decimal",
+      "comment": "Hosting cost attributed to the account, USD"
+    },
+    {
+      "name": "prev_priority",
+      "type": "string",
+      "comment": "Support priority label (previous)"
+    },
+    {
+      "name": "num_licenses_7d",
+      "type": "integer",
+      "comment": "Licenses issued (trailing 7 days)"
+    },
+    {
+      "name": "last_renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal (last)"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Price book tier label"
+    },
+    {
+      "name": "related_user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record (related)"
+    },
+    {
+      "name": "orig_churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation (original)"
+    },
+    {
+      "name": "overage_cost_7d",
+      "type": "decimal",
+      "comment": "Overage charge, USD (trailing 7 days)"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "gross_margin_pct_30d",
+      "type": "decimal",
+      "comment": "Gross margin percentage on the account (trailing 30 days)"
+    },
+    {
+      "name": "churn_rate_30d",
+      "type": "decimal",
+      "comment": "Account's modelled probability of churning (0-1) (trailing 30 days)"
+    },
+    {
+      "name": "first_paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received (first)"
+    },
+    {
+      "name": "hosting_cost_7d",
+      "type": "decimal",
+      "comment": "Hosting cost attributed to the account, USD (trailing 7 days)"
+    },
+    {
+      "name": "nrr_pct_30d",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account (trailing 30 days)"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "expansion_factor_7d",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size (trailing 7 days)"
+    },
+    {
+      "name": "refund_amount_7d",
+      "type": "decimal",
+      "comment": "Refund issued, USD (trailing 7 days)"
+    },
+    {
+      "name": "storage_gb_7d",
+      "type": "decimal",
+      "comment": "Storage used in GB (trailing 7 days)"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows"
+    },
+    {
+      "name": "prev_signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up (previous)"
+    },
+    {
+      "name": "first_currency_cd",
+      "type": "string",
+      "comment": "ISO currency code (first recorded)"
+    },
+    {
+      "name": "user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record"
+    },
+    {
+      "name": "refund_amt",
+      "type": "decimal",
+      "comment": "Refunds issued, USD"
+    },
+    {
+      "name": "lifetime_value",
+      "type": "decimal",
+      "comment": "Customer lifetime value to date, USD"
+    },
+    {
+      "name": "prev_churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation (previous)"
+    },
+    {
+      "name": "project_count",
+      "type": "integer",
+      "comment": "Projects created in the period"
+    },
+    {
+      "name": "payment_attempts",
+      "type": "integer",
+      "comment": "Payment attempts made"
+    },
+    {
+      "name": "tax_amount_7d",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD (trailing 7 days)"
+    },
+    {
+      "name": "coupon_id",
+      "type": "string",
+      "comment": "Reference to the coupon applied, if any"
+    },
+    {
+      "name": "first_renewed_dt",
+      "type": "date",
+      "comment": "Date of the latest renewal (first)"
+    },
+    {
+      "name": "prev_size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large) (previous)"
+    },
+    {
+      "name": "credit_amount",
+      "type": "decimal",
+      "comment": "Credit issued, USD"
+    },
+    {
+      "name": "base_price_30d",
+      "type": "decimal",
+      "comment": "Base plan price, USD (trailing 30 days)"
+    },
+    {
+      "name": "last_cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice (last recorded)"
+    },
+    {
+      "name": "last_industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account (last recorded)"
+    },
+    {
+      "name": "last_payment_method_cd",
+      "type": "string",
+      "comment": "Payment method code (last recorded)"
+    },
+    {
+      "name": "payer_ref_30d",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 30 days)"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "comment": "Reference to the parent organisation"
+    },
+    {
+      "name": "prev_tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code (previous)"
+    },
+    {
+      "name": "mrr_amt",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD"
+    },
+    {
+      "name": "usage_units",
+      "type": "decimal",
+      "comment": "Metered usage units consumed"
+    },
+    {
+      "name": "total_seats_30d",
+      "type": "integer",
+      "comment": "Total seats provisioned (trailing 30 days)"
+    },
+    {
+      "name": "storage_gb",
+      "type": "decimal",
+      "comment": "Storage used in GB"
+    },
+    {
+      "name": "qty_purchased",
+      "type": "integer",
+      "comment": "Add-on units purchased"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax on the invoice, USD"
+    },
+    {
+      "name": "orig_dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label (original)"
+    },
+    {
+      "name": "amount_due_30d",
+      "type": "decimal",
+      "comment": "Amount due on the invoice, USD (trailing 30 days)"
+    },
+    {
+      "name": "parent_invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice (parent)"
+    },
+    {
+      "name": "seat_qty",
+      "type": "integer",
+      "comment": "Seats billed"
+    },
+    {
+      "name": "dunning_cnt_30d",
+      "type": "integer",
+      "comment": "Dunning notices sent (trailing 30 days)"
+    },
+    {
+      "name": "support_cost_90d",
+      "type": "decimal",
+      "comment": "Support cost attributed to the account, USD (trailing 90 days)"
+    },
+    {
+      "name": "subtotal_amount",
+      "type": "decimal",
+      "comment": "Invoice subtotal before tax, USD"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
+    },
+    {
+      "name": "usage_units_7d",
+      "type": "decimal",
+      "comment": "Metered usage units consumed (trailing 7 days)"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Customer-side cost center code on the invoice"
+    },
+    {
+      "name": "hosting_cost_90d",
+      "type": "decimal",
+      "comment": "Hosting cost attributed to the account, USD (trailing 90 days)"
+    },
+    {
+      "name": "api_calls_7d",
+      "type": "integer",
+      "comment": "API calls made in the period (trailing 7 days)"
+    },
+    {
+      "name": "first_signup_channel_cd",
+      "type": "string",
+      "comment": "Channel code through which the account signed up (first recorded)"
+    },
+    {
+      "name": "min_commit_units_7d",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract (trailing 7 days)"
+    },
+    {
+      "name": "first_batch_num",
+      "type": "string",
+      "comment": "Billing run label, used only for grouping rows (first recorded)"
+    },
+    {
+      "name": "parent_user_id",
+      "type": "string",
+      "comment": "Reference to the user who owns the record (parent)"
+    },
+    {
+      "name": "currency_cd",
+      "type": "string",
+      "comment": "ISO currency code"
+    },
+    {
+      "name": "peak_seats",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period"
+    },
+    {
+      "name": "login_count_30d",
+      "type": "integer",
+      "comment": "Logins in the period (trailing 30 days)"
+    },
+    {
+      "name": "total_seats",
+      "type": "integer",
+      "comment": "Total seats provisioned"
+    },
+    {
+      "name": "last_dunning_stage",
+      "type": "string",
+      "comment": "Dunning stage label (last recorded)"
+    },
+    {
+      "name": "last_amount_band",
+      "type": "string",
+      "comment": "Invoice size band label (last recorded)"
+    },
+    {
+      "name": "dunning_cnt",
+      "type": "integer",
+      "comment": "Dunning notices sent"
+    },
+    {
+      "name": "num_integrations_30d",
+      "type": "integer",
+      "comment": "Integrations enabled (trailing 30 days)"
+    },
+    {
+      "name": "first_churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation (first recorded)"
+    },
+    {
+      "name": "last_size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large) (last recorded)"
+    },
+    {
+      "name": "first_billed_ts",
+      "type": "timestamp",
+      "comment": "When the invoice was issued (first)"
+    },
+    {
+      "name": "peak_seats_90d",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period (trailing 90 days)"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "proration_factor",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1)"
+    },
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "min_commit_units_30d",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract (trailing 30 days)"
+    },
+    {
+      "name": "first_trial_start_dt",
+      "type": "date",
+      "comment": "Date the trial began (first)"
+    },
+    {
+      "name": "mrr_amt_30d",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD (trailing 30 days)"
+    },
+    {
+      "name": "payer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+    },
+    {
+      "name": "prior_invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice (prior)"
+    },
+    {
+      "name": "discount_amt_7d",
+      "type": "decimal",
+      "comment": "Discount applied, USD (trailing 7 days)"
+    },
+    {
+      "name": "net_revenue",
+      "type": "decimal",
+      "comment": "Revenue after refunds and credits, USD"
+    },
+    {
+      "name": "expansion_factor_30d",
+      "type": "decimal",
+      "comment": "Ratio of current to initial contract size (trailing 30 days)"
+    },
+    {
+      "name": "amount_due",
+      "type": "decimal",
+      "comment": "Amount due on the invoice, USD"
+    },
+    {
+      "name": "list_price",
+      "type": "decimal",
+      "comment": "List price per seat, USD"
+    },
+    {
+      "name": "num_licenses",
+      "type": "integer",
+      "comment": "Licenses issued"
+    },
+    {
+      "name": "amount_paid_7d",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD (trailing 7 days)"
+    },
+    {
+      "name": "parent_plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan (parent)"
+    },
+    {
+      "name": "prev_plan_tier",
+      "type": "string",
+      "comment": "Plan tier label (free, pro, enterprise) (previous)"
+    },
+    {
+      "name": "support_cost_30d",
+      "type": "decimal",
+      "comment": "Support cost attributed to the account, USD (trailing 30 days)"
+    },
+    {
+      "name": "min_commit_units_90d",
+      "type": "integer",
+      "comment": "Minimum committed usage units in the contract (trailing 90 days)"
+    },
+    {
+      "name": "first_industry_cd",
+      "type": "string",
+      "comment": "Industry code of the account (first recorded)"
     }
   ]
 }

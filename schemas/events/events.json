@@ -10,69 +10,69 @@
       "comment": "Unique identifier of the event row"
     },
     {
-      "name": "experiment_arm",
-      "type": "string",
-      "comment": "Experiment arm the user was assigned to"
+      "name": "scroll_depth_pct",
+      "type": "decimal",
+      "comment": "Percentage of the page scrolled"
     },
     {
-      "name": "country_cd",
+      "name": "load_ms",
+      "type": "decimal",
+      "comment": "Page or screen load time in ms"
+    },
+    {
+      "name": "message_count",
+      "type": "integer",
+      "comment": "Messages sent"
+    },
+    {
+      "name": "compute_cost",
+      "type": "decimal",
+      "comment": "Compute cost of serving the event, USD"
+    },
+    {
+      "name": "session_count",
+      "type": "integer",
+      "comment": "Sessions recorded"
+    },
+    {
+      "name": "browser_cd",
       "type": "string",
-      "comment": "Country code of the user"
+      "comment": "Browser code"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Event value bucket label"
+    },
+    {
+      "name": "utm_medium_cd",
+      "type": "string",
+      "comment": "Campaign medium code"
+    },
+    {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "device_id",
+      "type": "string",
+      "comment": "Reference to the device"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Purchase size band label"
+    },
+    {
+      "name": "qty_removed",
+      "type": "integer",
+      "comment": "Items removed from the cart"
     },
     {
       "name": "session_end_ts",
       "type": "timestamp",
       "comment": "When the session ended"
-    },
-    {
-      "name": "min_fps",
-      "type": "decimal",
-      "comment": "Lowest frames per second observed"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Ingestion batch label, used only for grouping rows"
-    },
-    {
-      "name": "error_ref",
-      "type": "string",
-      "comment": "Populated when an error occurred; analysts count errors from it"
-    },
-    {
-      "name": "avg_latency_ms",
-      "type": "decimal",
-      "comment": "Mean network latency in ms"
-    },
-    {
-      "name": "page_id",
-      "type": "string",
-      "comment": "Reference to the page or screen"
-    },
-    {
-      "name": "consent_cd",
-      "type": "string",
-      "comment": "Tracking consent code"
-    },
-    {
-      "name": "total_events",
-      "type": "integer",
-      "comment": "Events seen in the session"
-    },
-    {
-      "name": "error_cnt",
-      "type": "integer",
-      "comment": "Errors recorded"
-    },
-    {
-      "name": "visitor_ref",
-      "type": "string",
-      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
-    },
-    {
-      "name": "frames_dropped",
-      "type": "integer",
-      "comment": "Frames dropped while rendering"
     }
   ]
 }

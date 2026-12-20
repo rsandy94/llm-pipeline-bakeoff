@@ -3,66 +3,66 @@ semantic_models:
   description: 'Synthetic events table: page views.'
   model: ref('page_views')
   defaults:
-    agg_time_dimension: event_ts
+    agg_time_dimension: signup_dt
   entities:
   - name: page_view
     type: primary
     expr: page_view_id
-  - name: campaign
+  - name: feature
     type: foreign
-    expr: campaign_id
-  - name: experiment
+    expr: feature_id
+  - name: session
     type: foreign
-    expr: experiment_id
+    expr: session_id
   dimensions:
-  - name: amount_band
-    type: categorical
-  - name: app_version
-    type: categorical
-  - name: browser_cd
-    type: categorical
-  - name: is_new_user_flg
-    type: categorical
   - name: value_bucket
     type: categorical
-  - name: event_ts
+  - name: consent_cd
+    type: categorical
+  - name: country_cd
+    type: categorical
+  - name: platform_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: signup_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: ttfb_ms
-    description: Time to first byte in ms
-    agg: average
-    expr: ttfb_ms
-  - name: error_ref
-    description: Populated when an error occurred; analysts count errors from it
-    agg: count
-    expr: error_ref
-  - name: min_fps
-    description: Lowest frames per second observed
-    agg: min
-    expr: min_fps
-  - name: event_cnt
-    description: Events recorded in the row
-    agg: sum
-    expr: event_cnt
-  - name: battery_pct
-    description: Battery percentage at the time of the event
-    agg: average
-    expr: battery_pct
-  - name: crash_cnt
-    description: Crashes recorded
-    agg: sum
-    expr: crash_cnt
   - name: items_qty
     description: Items in the event
     agg: sum
     expr: items_qty
-  - name: bounce_rate
-    description: Share of the user's recent sessions that bounced (0-1)
+  - name: min_fps
+    description: Lowest frames per second observed
+    agg: min
+    expr: min_fps
+  - name: load_ms
+    description: Page or screen load time in ms
     agg: average
-    expr: bounce_rate
-  - name: duration_secs
-    description: Event or session duration in seconds
+    expr: load_ms
+  - name: bytes_recv
+    description: Bytes received by the client
+    agg: sum
+    expr: bytes_recv
+  - name: sum_scroll_px
+    description: Pixels scrolled in the session
+    agg: sum
+    expr: sum_scroll_px
+  - name: ttfb_ms
+    description: Time to first byte in ms
     agg: average
-    expr: duration_secs
+    expr: ttfb_ms
+  - name: session_count
+    description: Sessions recorded
+    agg: sum
+    expr: session_count
+  - name: avg_scroll_px
+    description: Mean pixels scrolled per page
+    agg: average
+    expr: avg_scroll_px
+  - name: frames_dropped
+    description: Frames dropped while rendering
+    agg: sum
+    expr: frames_dropped

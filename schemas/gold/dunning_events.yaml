@@ -3,91 +3,91 @@ semantic_models:
   description: 'Synthetic saas table: dunning events.'
   model: ref('dunning_events')
   defaults:
-    agg_time_dimension: renewed_dt
+    agg_time_dimension: trial_start_dt
   entities:
   - name: dunning_event
     type: primary
     expr: dunning_event_id
-  - name: org
+  - name: account
     type: foreign
-    expr: org_id
+    expr: account_id
   - name: invoice
     type: foreign
     expr: invoice_id
-  - name: subscription
+  - name: plan
     type: foreign
-    expr: subscription_id
+    expr: plan_id
   dimensions:
-  - name: tax_cd
-    type: categorical
-  - name: total_segment
+  - name: region_cd
     type: categorical
   - name: dunning_stage
     type: categorical
-  - name: price_tier
-    type: categorical
-  - name: plan_tier
-    type: categorical
-  - name: payment_method_cd
-    type: categorical
-  - name: batch_num
+  - name: size
     type: categorical
   - name: churn_reason_cd
     type: categorical
-  - name: renewed_dt
-    type: time
-    type_params:
-      time_granularity: day
+  - name: price_tier
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: tax_cd
+    type: categorical
   - name: trial_start_dt
     type: time
     type_params:
       time_granularity: day
+  - name: period_start_dt
+    type: time
+    type_params:
+      time_granularity: day
   measures:
-  - name: usage_units
-    description: Metered usage units consumed
-    agg: sum
-    expr: usage_units
-  - name: invoice_total
-    description: Total invoiced, USD
-    agg: sum
-    expr: invoice_total
-  - name: api_calls
-    description: API calls made in the period
-    agg: sum
-    expr: api_calls
-  - name: seat_utilization_pct
-    description: Percentage of purchased seats in active use
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
     agg: average
-    expr: seat_utilization_pct
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
-  - name: seat_qty
-    description: Seats billed
-    agg: sum
-    expr: seat_qty
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
+    expr: cac
   - name: discount_amt
     description: Discount applied, USD
     agg: sum
     expr: discount_amt
-  - name: subtotal_amount
-    description: Invoice subtotal before tax, USD
+  - name: seat_qty
+    description: Seats billed
     agg: sum
-    expr: subtotal_amount
-  - name: storage_gb
-    description: Storage used in GB
+    expr: seat_qty
+  - name: num_integrations
+    description: Integrations enabled
     agg: sum
-    expr: storage_gb
-  - name: days_to_pay
-    description: Days from invoice to payment
+    expr: num_integrations
+  - name: peak_seats
+    description: Highest number of seats active in the period
+    agg: max
+    expr: peak_seats
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
     agg: average
-    expr: days_to_pay
-  - name: ltv
-    description: Predicted account lifetime value, USD
-    agg: average
-    expr: ltv
+    expr: proration_factor
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: amount_due
+    description: Amount due on the invoice, USD
+    agg: sum
+    expr: amount_due
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: credit_amount
+    description: Credit issued, USD
+    agg: sum
+    expr: credit_amount
+  - name: amount_paid
+    description: Amount paid so far, USD
+    agg: sum
+    expr: amount_paid

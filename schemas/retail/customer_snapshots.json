@@ -10,39 +10,14 @@
       "comment": "Unique identifier of the customer snapshot row"
     },
     {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Internal cost center code the order is charged to"
-    },
-    {
-      "name": "line_total",
-      "type": "decimal",
-      "comment": "Extended line value, USD"
-    },
-    {
-      "name": "return_rate",
-      "type": "decimal",
-      "comment": "Share of the customer's past orders that were returned (0-1)"
-    },
-    {
       "name": "item_qty",
       "type": "integer",
       "comment": "Units ordered"
     },
     {
-      "name": "items_cnt",
-      "type": "integer",
-      "comment": "Number of line items in the order"
-    },
-    {
-      "name": "size",
+      "name": "returned_ref",
       "type": "string",
-      "comment": "Product size label"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Fulfilment priority label (standard, express)"
+      "comment": "Populated only when the order was returned; analysts count returns from it"
     },
     {
       "name": "basket_id",
@@ -50,54 +25,94 @@
       "comment": "Reference to the shopping basket the row came from"
     },
     {
-      "name": "customer_id",
-      "type": "string",
-      "comment": "Reference to the customer who placed the order"
-    },
-    {
-      "name": "gross_amount",
-      "type": "decimal",
-      "comment": "Gross order value before discounts, USD"
-    },
-    {
-      "name": "channel_cd",
-      "type": "string",
-      "comment": "Sales channel code (web, app, store)"
-    },
-    {
       "name": "total_segment",
       "type": "string",
       "comment": "Customer spend segment label"
     },
     {
-      "name": "discount_factor",
+      "name": "avg_discount_pct",
       "type": "decimal",
-      "comment": "Multiplier applied to list price (1.0 means no discount)"
+      "comment": "Customer's mean discount percentage to date"
     },
     {
-      "name": "satisfaction",
-      "type": "decimal",
-      "comment": "Customer satisfaction rating (1-5) given for the order"
-    },
-    {
-      "name": "peak_basket_size",
-      "type": "integer",
-      "comment": "Largest basket size seen in the session"
-    },
-    {
-      "name": "delivered_dt",
-      "type": "date",
-      "comment": "Date the order was delivered"
-    },
-    {
-      "name": "net_amt",
-      "type": "decimal",
-      "comment": "Order value after discounts, USD"
-    },
-    {
-      "name": "loyalty_tier",
+      "name": "device_type",
       "type": "string",
-      "comment": "Customer loyalty tier at the time of order"
+      "comment": "Device used to place the order"
+    },
+    {
+      "name": "cancelled_ts",
+      "type": "timestamp",
+      "comment": "When the order was cancelled"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted customer lifetime value at order time, USD"
+    },
+    {
+      "name": "promo_id",
+      "type": "string",
+      "comment": "Reference to the promotion applied, if any"
+    },
+    {
+      "name": "total_discount",
+      "type": "decimal",
+      "comment": "Sum of all discounts given on the order, USD"
+    },
+    {
+      "name": "payment_amount",
+      "type": "decimal",
+      "comment": "Amount captured at payment, USD"
+    },
+    {
+      "name": "refund_amount",
+      "type": "decimal",
+      "comment": "Refund issued for the order, USD"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Bucketed order value label"
+    },
+    {
+      "name": "num_items",
+      "type": "integer",
+      "comment": "Number of distinct items in the order"
+    },
+    {
+      "name": "sum_points_redeemed",
+      "type": "integer",
+      "comment": "Loyalty points redeemed on the order"
+    },
+    {
+      "name": "coupon_cd",
+      "type": "string",
+      "comment": "Coupon code entered at checkout"
+    },
+    {
+      "name": "cart_abandon_pct",
+      "type": "decimal",
+      "comment": "Percentage of the customer's carts abandoned in the last 90 days"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "comment": "Product colour name"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Order lifecycle status code"
+    },
+    {
+      "name": "order_ts",
+      "type": "timestamp",
+      "comment": "When the order was placed"
+    },
+    {
+      "name": "order_value",
+      "type": "decimal",
+      "comment": "Value of the order, USD"
     },
     {
       "name": "avg_item_value",
@@ -105,34 +120,19 @@
       "comment": "Mean value of the items in the order, USD"
     },
     {
-      "name": "price_tier",
+      "name": "product_id",
       "type": "string",
-      "comment": "Pricing tier label applied to the item (standard, premium, clearance)"
+      "comment": "Reference to the product sold"
     },
     {
-      "name": "store_id",
+      "name": "payment_method_cd",
       "type": "string",
-      "comment": "Reference to the store that handled the sale"
+      "comment": "Code of the payment method used"
     },
     {
-      "name": "is_gift_flg",
-      "type": "boolean",
-      "comment": "True when the order is marked as a gift"
-    },
-    {
-      "name": "payment_ts",
-      "type": "timestamp",
-      "comment": "When payment was captured"
-    },
-    {
-      "name": "earliest_promise_days",
-      "type": "integer",
-      "comment": "Fastest delivery promise offered, in days"
-    },
-    {
-      "name": "buyer_ref",
+      "name": "batch_num",
       "type": "string",
-      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it"
+      "comment": "Import batch label, used only for grouping rows"
     }
   ]
 }

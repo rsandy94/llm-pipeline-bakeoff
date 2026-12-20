@@ -10,209 +10,9 @@
       "comment": "Unique identifier of the product daily stat row"
     },
     {
-      "name": "cancelled_ts",
-      "type": "timestamp",
-      "comment": "When the order was cancelled"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Customer spend segment label"
-    },
-    {
-      "name": "store_id",
-      "type": "string",
-      "comment": "Reference to the store that handled the sale"
-    },
-    {
-      "name": "basket_id",
-      "type": "string",
-      "comment": "Reference to the shopping basket the row came from"
-    },
-    {
-      "name": "fulfil_hrs",
-      "type": "decimal",
-      "comment": "Hours from payment to pick completion"
-    },
-    {
-      "name": "loyalty_tier",
-      "type": "string",
-      "comment": "Customer loyalty tier at the time of order"
-    },
-    {
-      "name": "net_amt",
-      "type": "decimal",
-      "comment": "Order value after discounts, USD"
-    },
-    {
-      "name": "unit_price",
-      "type": "decimal",
-      "comment": "List price per unit at order time, USD"
-    },
-    {
-      "name": "zip_cd",
-      "type": "string",
-      "comment": "Destination postal code"
-    },
-    {
-      "name": "shipping_cost",
-      "type": "decimal",
-      "comment": "Shipping charge billed to the customer, USD"
-    },
-    {
-      "name": "updated_ts",
-      "type": "timestamp",
-      "comment": "When the row was last updated"
-    },
-    {
-      "name": "is_gift_flg",
-      "type": "boolean",
-      "comment": "True when the order is marked as a gift"
-    },
-    {
-      "name": "color",
-      "type": "string",
-      "comment": "Product colour name"
-    },
-    {
-      "name": "return_rate",
-      "type": "decimal",
-      "comment": "Share of the customer's past orders that were returned (0-1)"
-    },
-    {
-      "name": "ship_dt",
-      "type": "date",
-      "comment": "Date the order left the warehouse"
-    },
-    {
-      "name": "tax_amt",
-      "type": "decimal",
-      "comment": "Tax charged on the order, USD"
-    },
-    {
-      "name": "value_bucket",
-      "type": "string",
-      "comment": "Bucketed order value label"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "comment": "Product size label"
-    },
-    {
-      "name": "returned_ref_7d",
-      "type": "string",
-      "comment": "Populated only when the order was returned; analysts count returns from it (trailing 7 days)"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Import batch label, used only for grouping rows"
-    },
-    {
-      "name": "earliest_promise_days",
-      "type": "integer",
-      "comment": "Fastest delivery promise offered, in days"
-    },
-    {
-      "name": "ltv",
-      "type": "decimal",
-      "comment": "Predicted customer lifetime value at order time, USD"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Internal cost center code the order is charged to"
-    },
-    {
-      "name": "country_cd",
-      "type": "string",
-      "comment": "Destination country code"
-    },
-    {
-      "name": "created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created"
-    },
-    {
       "name": "payment_ts",
       "type": "timestamp",
       "comment": "When payment was captured"
-    },
-    {
-      "name": "order_revenue",
-      "type": "decimal",
-      "comment": "Recognised revenue for the order, USD"
-    },
-    {
-      "name": "gross_amount_7d",
-      "type": "decimal",
-      "comment": "Gross order value before discounts, USD (trailing 7 days)"
-    },
-    {
-      "name": "gross_amount",
-      "type": "decimal",
-      "comment": "Gross order value before discounts, USD"
-    },
-    {
-      "name": "product_id",
-      "type": "string",
-      "comment": "Reference to the product sold"
-    },
-    {
-      "name": "ship_method_cd",
-      "type": "string",
-      "comment": "Shipping method code"
-    },
-    {
-      "name": "handling_mins",
-      "type": "decimal",
-      "comment": "Minutes spent handling the order in the warehouse"
-    },
-    {
-      "name": "items_cnt",
-      "type": "integer",
-      "comment": "Number of line items in the order"
-    },
-    {
-      "name": "satisfaction_7d",
-      "type": "decimal",
-      "comment": "Customer satisfaction rating (1-5) given for the order (trailing 7 days)"
-    },
-    {
-      "name": "buyer_ref",
-      "type": "string",
-      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it"
-    },
-    {
-      "name": "item_qty",
-      "type": "integer",
-      "comment": "Units ordered"
-    },
-    {
-      "name": "discount_amt",
-      "type": "decimal",
-      "comment": "Discount applied to the order, USD"
-    },
-    {
-      "name": "returned_ref",
-      "type": "string",
-      "comment": "Populated only when the order was returned; analysts count returns from it"
-    },
-    {
-      "name": "coupon_cd",
-      "type": "string",
-      "comment": "Coupon code entered at checkout"
-    },
-    {
-      "name": "satisfaction",
-      "type": "decimal",
-      "comment": "Customer satisfaction rating (1-5) given for the order"
-    },
-    {
-      "name": "payment_method_cd",
-      "type": "string",
-      "comment": "Code of the payment method used"
     },
     {
       "name": "line_total",
@@ -220,59 +20,59 @@
       "comment": "Extended line value, USD"
     },
     {
-      "name": "peak_basket_size",
-      "type": "integer",
-      "comment": "Largest basket size seen in the session"
-    },
-    {
-      "name": "channel_cd",
-      "type": "string",
-      "comment": "Sales channel code (web, app, store)"
-    },
-    {
-      "name": "discount_factor",
-      "type": "decimal",
-      "comment": "Multiplier applied to list price (1.0 means no discount)"
-    },
-    {
-      "name": "customer_id",
-      "type": "string",
-      "comment": "Reference to the customer who placed the order"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Order lifecycle status code"
-    },
-    {
-      "name": "packaging_wt_kg",
-      "type": "decimal",
-      "comment": "Packaging weight in kg"
-    },
-    {
-      "name": "promo_id",
-      "type": "string",
-      "comment": "Reference to the promotion applied, if any"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Fulfilment priority label (standard, express)"
-    },
-    {
       "name": "cart_abandon_pct",
       "type": "decimal",
       "comment": "Percentage of the customer's carts abandoned in the last 90 days"
     },
     {
-      "name": "loyalty_pts",
-      "type": "integer",
-      "comment": "Loyalty points earned on the order"
+      "name": "item_price",
+      "type": "decimal",
+      "comment": "Price of the item at order time, USD"
     },
     {
-      "name": "aov",
+      "name": "zip_cd",
+      "type": "string",
+      "comment": "Destination postal code"
+    },
+    {
+      "name": "return_dt",
+      "type": "date",
+      "comment": "Date a return was received"
+    },
+    {
+      "name": "lifetime_value",
       "type": "decimal",
-      "comment": "Customer's average order value to date, USD"
+      "comment": "Customer lifetime value to date, USD"
+    },
+    {
+      "name": "total_discount",
+      "type": "decimal",
+      "comment": "Sum of all discounts given on the order, USD"
+    },
+    {
+      "name": "basket_id",
+      "type": "string",
+      "comment": "Reference to the shopping basket the row came from"
+    },
+    {
+      "name": "product_cost",
+      "type": "decimal",
+      "comment": "Cost of the product to the retailer, USD"
+    },
+    {
+      "name": "loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order"
+    },
+    {
+      "name": "updated_ts",
+      "type": "timestamp",
+      "comment": "When the row was last updated"
+    },
+    {
+      "name": "order_revenue",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD"
     },
     {
       "name": "device_type",
@@ -280,19 +80,14 @@
       "comment": "Device used to place the order"
     },
     {
-      "name": "sales_rep_id",
+      "name": "ship_method_cd",
       "type": "string",
-      "comment": "Reference to the sales associate"
+      "comment": "Shipping method code"
     },
     {
-      "name": "price_tier",
-      "type": "string",
-      "comment": "Pricing tier label applied to the item (standard, premium, clearance)"
-    },
-    {
-      "name": "avg_item_value",
+      "name": "aov",
       "type": "decimal",
-      "comment": "Mean value of the items in the order, USD"
+      "comment": "Customer's average order value to date, USD"
     },
     {
       "name": "margin_pct",
@@ -300,9 +95,214 @@
       "comment": "Gross margin percentage on the order"
     },
     {
-      "name": "units_shipped",
+      "name": "store_id",
+      "type": "string",
+      "comment": "Reference to the store that handled the sale"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Customer spend segment label"
+    },
+    {
+      "name": "payment_amount",
+      "type": "decimal",
+      "comment": "Amount captured at payment, USD"
+    },
+    {
+      "name": "is_gift_flg",
+      "type": "boolean",
+      "comment": "True when the order is marked as a gift"
+    },
+    {
+      "name": "handling_mins",
+      "type": "decimal",
+      "comment": "Minutes spent handling the order in the warehouse"
+    },
+    {
+      "name": "value_bucket",
+      "type": "string",
+      "comment": "Bucketed order value label"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "comment": "Reference to the customer who placed the order"
+    },
+    {
+      "name": "fulfil_hrs",
+      "type": "decimal",
+      "comment": "Hours from payment to pick completion"
+    },
+    {
+      "name": "coupon_cd",
+      "type": "string",
+      "comment": "Coupon code entered at checkout"
+    },
+    {
+      "name": "item_qty",
       "type": "integer",
-      "comment": "Units actually shipped"
+      "comment": "Units ordered"
+    },
+    {
+      "name": "avg_discount_pct",
+      "type": "decimal",
+      "comment": "Customer's mean discount percentage to date"
+    },
+    {
+      "name": "payment_method_cd",
+      "type": "string",
+      "comment": "Code of the payment method used"
+    },
+    {
+      "name": "return_rate",
+      "type": "decimal",
+      "comment": "Share of the customer's past orders that were returned (0-1)"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Import batch label, used only for grouping rows"
+    },
+    {
+      "name": "gross_revenue",
+      "type": "decimal",
+      "comment": "Revenue before returns, USD"
+    },
+    {
+      "name": "channel_cd",
+      "type": "string",
+      "comment": "Sales channel code (web, app, store)"
+    },
+    {
+      "name": "packaging_wt_kg",
+      "type": "decimal",
+      "comment": "Packaging weight in kg"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
+      "name": "warehouse_id",
+      "type": "string",
+      "comment": "Reference to the warehouse that fulfilled the order"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD"
+    },
+    {
+      "name": "shipping_cost",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD"
+    },
+    {
+      "name": "delivered_dt",
+      "type": "date",
+      "comment": "Date the order was delivered"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD"
+    },
+    {
+      "name": "gross_amount",
+      "type": "decimal",
+      "comment": "Gross order value before discounts, USD"
+    },
+    {
+      "name": "avg_basket_size",
+      "type": "decimal",
+      "comment": "Customer's mean basket size to date"
+    },
+    {
+      "name": "country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Product size label"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Order lifecycle status code"
+    },
+    {
+      "name": "satisfaction",
+      "type": "decimal",
+      "comment": "Customer satisfaction rating (1-5) given for the order"
+    },
+    {
+      "name": "loyalty_pts",
+      "type": "integer",
+      "comment": "Loyalty points earned on the order"
+    },
+    {
+      "name": "ship_dt",
+      "type": "date",
+      "comment": "Date the order left the warehouse"
+    },
+    {
+      "name": "promo_id",
+      "type": "string",
+      "comment": "Reference to the promotion applied, if any"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Pricing tier label applied to the item (standard, premium, clearance)"
+    },
+    {
+      "name": "qty_returned",
+      "type": "integer",
+      "comment": "Units returned"
+    },
+    {
+      "name": "discount_factor",
+      "type": "decimal",
+      "comment": "Multiplier applied to list price (1.0 means no discount)"
+    },
+    {
+      "name": "buyer_ref",
+      "type": "string",
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it"
+    },
+    {
+      "name": "qty_backordered",
+      "type": "integer",
+      "comment": "Units placed on backorder"
+    },
+    {
+      "name": "gift_card_amount",
+      "type": "decimal",
+      "comment": "Gift card value applied to the order, USD"
+    },
+    {
+      "name": "product_id",
+      "type": "string",
+      "comment": "Reference to the product sold"
+    },
+    {
+      "name": "currency_cd",
+      "type": "string",
+      "comment": "ISO currency code of the order"
+    },
+    {
+      "name": "order_total",
+      "type": "decimal",
+      "comment": "Total charged for the order, USD"
     }
   ]
 }

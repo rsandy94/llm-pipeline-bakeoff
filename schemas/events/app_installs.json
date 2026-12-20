@@ -10,29 +10,19 @@
       "comment": "Unique identifier of the app install row"
     },
     {
-      "name": "event_type",
-      "type": "string",
-      "comment": "Type of event (click, view, submit)"
+      "name": "session_start_ts",
+      "type": "timestamp",
+      "comment": "When the session started"
     },
     {
-      "name": "engagement_score",
+      "name": "battery_pct",
       "type": "decimal",
-      "comment": "Model-based engagement score (0-100)"
+      "comment": "Battery percentage at the time of the event"
     },
     {
-      "name": "visitor_ref",
-      "type": "string",
-      "comment": "Hashed visitor ID, always populated; analysts count unique visitors from it"
-    },
-    {
-      "name": "consent_cd",
-      "type": "string",
-      "comment": "Tracking consent code"
-    },
-    {
-      "name": "avg_latency_ms",
-      "type": "decimal",
-      "comment": "Mean network latency in ms"
+      "name": "num_searches",
+      "type": "integer",
+      "comment": "Searches in the period"
     },
     {
       "name": "min_fps",
@@ -40,69 +30,24 @@
       "comment": "Lowest frames per second observed"
     },
     {
-      "name": "session_end_ts",
-      "type": "timestamp",
-      "comment": "When the session ended"
+      "name": "referrer_cd",
+      "type": "string",
+      "comment": "Referrer code"
     },
     {
-      "name": "crash_cnt",
+      "name": "event_type",
+      "type": "string",
+      "comment": "Type of event (click, view, submit)"
+    },
+    {
+      "name": "view_count",
       "type": "integer",
-      "comment": "Crashes recorded"
+      "comment": "Views recorded"
     },
     {
-      "name": "scroll_depth_pct",
+      "name": "duration_secs",
       "type": "decimal",
-      "comment": "Percentage of the page scrolled"
-    },
-    {
-      "name": "peak_concurrent",
-      "type": "integer",
-      "comment": "Peak concurrent sessions on the device"
-    },
-    {
-      "name": "value_bucket",
-      "type": "string",
-      "comment": "Event value bucket label"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Notification priority label"
-    },
-    {
-      "name": "utm_source_cd",
-      "type": "string",
-      "comment": "Campaign source code"
-    },
-    {
-      "name": "event_cnt",
-      "type": "integer",
-      "comment": "Events recorded in the row"
-    },
-    {
-      "name": "ttfb_ms",
-      "type": "decimal",
-      "comment": "Time to first byte in ms"
-    },
-    {
-      "name": "dwell_secs",
-      "type": "decimal",
-      "comment": "Seconds the user stayed on the screen"
-    },
-    {
-      "name": "revenue_usd",
-      "type": "decimal",
-      "comment": "Revenue attributed to the event, USD"
-    },
-    {
-      "name": "event_ts",
-      "type": "timestamp",
-      "comment": "When the event happened on the device"
-    },
-    {
-      "name": "experiment_arm",
-      "type": "string",
-      "comment": "Experiment arm the user was assigned to"
+      "comment": "Event or session duration in seconds"
     },
     {
       "name": "batch_num",
@@ -110,29 +55,24 @@
       "comment": "Ingestion batch label, used only for grouping rows"
     },
     {
-      "name": "nps_score",
+      "name": "screen_name",
+      "type": "string",
+      "comment": "Name of the screen shown"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Notification priority label"
+    },
+    {
+      "name": "net_revenue",
       "type": "decimal",
-      "comment": "Net promoter score the user gave (0-10)"
+      "comment": "Revenue after refunds, USD"
     },
     {
-      "name": "page_views",
+      "name": "sum_scroll_px",
       "type": "integer",
-      "comment": "Pages viewed"
-    },
-    {
-      "name": "frames_dropped",
-      "type": "integer",
-      "comment": "Frames dropped while rendering"
-    },
-    {
-      "name": "campaign_id",
-      "type": "string",
-      "comment": "Reference to the campaign that brought the user"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code that owns the feature"
+      "comment": "Pixels scrolled in the session"
     },
     {
       "name": "experiment_id",
@@ -140,19 +80,79 @@
       "comment": "Reference to the experiment the user is enrolled in"
     },
     {
+      "name": "bytes_sent",
+      "type": "integer",
+      "comment": "Bytes sent by the client"
+    },
+    {
+      "name": "last_active_dt",
+      "type": "date",
+      "comment": "Most recent date the user was active"
+    },
+    {
+      "name": "experiment_arm",
+      "type": "string",
+      "comment": "Experiment arm the user was assigned to"
+    },
+    {
+      "name": "total_clicks",
+      "type": "integer",
+      "comment": "Total clicks in the session"
+    },
+    {
+      "name": "cart_value",
+      "type": "decimal",
+      "comment": "Value of the cart at the time of the event, USD"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code that owns the feature"
+    },
+    {
+      "name": "consent_cd",
+      "type": "string",
+      "comment": "Tracking consent code"
+    },
+    {
+      "name": "peak_concurrent",
+      "type": "integer",
+      "comment": "Peak concurrent sessions on the device"
+    },
+    {
+      "name": "compute_cost",
+      "type": "decimal",
+      "comment": "Compute cost of serving the event, USD"
+    },
+    {
+      "name": "error_cnt",
+      "type": "integer",
+      "comment": "Errors recorded"
+    },
+    {
+      "name": "engagement_score",
+      "type": "decimal",
+      "comment": "Model-based engagement score (0-100)"
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "comment": "Reference to the session the event belongs to"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Viewport size label"
+    },
+    {
       "name": "account_id",
       "type": "string",
       "comment": "Reference to the customer account"
     },
     {
-      "name": "os_cd",
-      "type": "string",
-      "comment": "Operating system code"
-    },
-    {
-      "name": "total_events",
-      "type": "integer",
-      "comment": "Events seen in the session"
+      "name": "retention_factor",
+      "type": "decimal",
+      "comment": "Modelled retention multiplier for the user"
     }
   ]
 }

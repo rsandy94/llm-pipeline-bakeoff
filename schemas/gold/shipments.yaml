@@ -3,7 +3,7 @@ semantic_models:
   description: 'Synthetic logistics table: shipments.'
   model: ref('shipments')
   defaults:
-    agg_time_dimension: arrived_dt
+    agg_time_dimension: eta_ts
   entities:
   - name: shipment
     type: primary
@@ -11,58 +11,50 @@ semantic_models:
   - name: vehicle
     type: foreign
     expr: vehicle_id
-  - name: route
-    type: foreign
-    expr: route_id
-  - name: origin_hub
-    type: foreign
-    expr: origin_hub_id
-  - name: dest_hub
-    type: foreign
-    expr: dest_hub_id
   - name: shipper
     type: foreign
     expr: shipper_id
+  - name: dest_hub
+    type: foreign
+    expr: dest_hub_id
+  - name: carrier
+    type: foreign
+    expr: carrier_id
+  - name: route
+    type: foreign
+    expr: route_id
   dimensions:
-  - name: dest_country_cd
+  - name: incoterm_cd
     type: categorical
-  - name: sum_insured_band
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: equip_size
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: origin_country_cd
-    type: categorical
-  - name: region_cd
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: batch_num
+  - name: amount_band
     type: categorical
   - name: temperature_class
     type: categorical
-  - name: mode_cd
-    type: categorical
-  - name: pkg_type_cd
+  - name: sum_insured_band
     type: categorical
   - name: service_level_cd
     type: categorical
   - name: exception_cd
     type: categorical
+  - name: status_cd
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: dest_country_cd
+    type: categorical
   - name: hazmat_flg
     type: categorical
-  - name: arrived_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: departed_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: delivery_ts
+  - name: batch_num
+    type: categorical
+  - name: mode_cd
+    type: categorical
+  - name: origin_country_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: eta_ts
     type: time
     type_params:
       time_granularity: day
@@ -70,104 +62,112 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: departed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: arrived_dt
+    type: time
+    type_params:
+      time_granularity: day
   measures:
-  - name: avg_speed_kmh
-    description: Mean speed over the leg in km/h
-    agg: average
-    expr: avg_speed_kmh
   - name: cube_m3
     description: Volume in cubic metres
     agg: sum
     expr: cube_m3
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
+    agg: sum
+    expr: customs_duty_amt
   - name: transit_days
     description: Days in transit
     agg: average
     expr: transit_days
-  - name: base_rate_amount
-    description: Base rate charged, USD
-    agg: sum
-    expr: base_rate_amount
-  - name: temp_max_c
-    description: Highest temperature recorded in transit, Celsius
-    agg: max
-    expr: temp_max_c
-  - name: delay_mins
-    description: Minutes late versus the plan
+  - name: revenue_per_km
+    description: Revenue earned per km on the leg, USD
     agg: average
-    expr: delay_mins
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: fuel_surcharge_amt
-    description: Fuel surcharge billed, USD
+    expr: revenue_per_km
+  - name: avg_speed_kmh
+    description: Mean speed over the leg in km/h
+    agg: average
+    expr: avg_speed_kmh
+  - name: base_price
+    description: Quoted base price for the lane, USD
+    agg: average
+    expr: base_price
+  - name: total_pieces
+    description: Total pieces in the shipment
     agg: sum
-    expr: fuel_surcharge_amt
-  - name: stop_cnt
-    description: Number of intermediate stops
-    agg: sum
-    expr: stop_cnt
-  - name: distance_km
-    description: Distance travelled in km
-    agg: sum
-    expr: distance_km
-  - name: scan_cnt
-    description: Number of scans recorded
-    agg: sum
-    expr: scan_cnt
-  - name: total_weight_kg
-    description: Gross weight in kg
-    agg: sum
-    expr: total_weight_kg
+    expr: total_pieces
   - name: handoffs
     description: Number of hub handoffs
     agg: sum
     expr: handoffs
-  - name: fuel_l
-    description: Fuel used in litres
+  - name: revenue_usd
+    description: Revenue earned on the shipment, USD
     agg: sum
-    expr: fuel_l
-  - name: piece_qty
-    description: Number of pieces in the shipment
+    expr: revenue_usd
+  - name: qty_loaded
+    description: Units loaded onto the vehicle
     agg: sum
-    expr: piece_qty
-  - name: freight_cost
-    description: Freight charge billed, USD
+    expr: qty_loaded
+  - name: package_count
+    description: Number of packages
     agg: sum
-    expr: freight_cost
-  - name: dwell_hrs
-    description: Hours the shipment waited at a hub
-    agg: average
-    expr: dwell_hrs
-  - name: declared_value
-    description: Customs declared value of the goods, USD
-    agg: sum
-    expr: declared_value
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
-    agg: average
-    expr: on_time_rate
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
-    agg: average
-    expr: lead_time_hrs
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
-    agg: average
-    expr: load_factor
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
-    agg: sum
-    expr: co2_kg
-  - name: driver_ref
-    description: Driver on the leg, always populated; analysts count distinct drivers from it
-    agg: count_distinct
-    expr: driver_ref
-  - name: damage_cnt
-    description: Pieces reported damaged
-    agg: sum
-    expr: damage_cnt
+    expr: package_count
   - name: claim_ref
     description: Populated when a claim was filed; analysts count claims from it
     agg: count
     expr: claim_ref
+  - name: declared_value
+    description: Customs declared value of the goods, USD
+    agg: sum
+    expr: declared_value
+  - name: temp_min_c
+    description: Lowest temperature recorded in transit, Celsius
+    agg: min
+    expr: temp_min_c
+  - name: weight_total_kg
+    description: Total weight in kg
+    agg: sum
+    expr: weight_total_kg
+  - name: total_volume_m3
+    description: Total volume in cubic metres
+    agg: sum
+    expr: total_volume_m3
+  - name: freight_cost
+    description: Freight charge billed, USD
+    agg: sum
+    expr: freight_cost
+  - name: utilization_pct
+    description: Percentage of hub capacity used
+    agg: average
+    expr: utilization_pct
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
+    agg: sum
+    expr: claim_amount
+  - name: insured_amount
+    description: Insured amount, USD
+    agg: sum
+    expr: insured_amount
+  - name: accessorial_amount
+    description: Accessorial charges billed, USD
+    agg: sum
+    expr: accessorial_amount
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs
+  - name: co2_kg
+    description: Estimated CO2 emissions in kg
+    agg: sum
+    expr: co2_kg
+  - name: total_charge
+    description: Total billed for the shipment, USD
+    agg: sum
+    expr: total_charge

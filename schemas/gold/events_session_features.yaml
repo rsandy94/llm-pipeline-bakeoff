@@ -3,210 +3,174 @@ semantic_models:
   description: Synthetic events feature table, one row per entity.
   model: ref('events_session_features')
   defaults:
-    agg_time_dimension: signup_dt
+    agg_time_dimension: first_last_active_dt
   entities:
   - name: session
     type: primary
     expr: session_id
-  - name: parent_experiment
-    type: foreign
-    expr: parent_experiment_id
-  - name: user
-    type: foreign
-    expr: user_id
   - name: account
     type: foreign
     expr: account_id
-  - name: related_session
-    type: foreign
-    expr: related_session_id
-  - name: related_feature
-    type: foreign
-    expr: related_feature_id
-  - name: experiment
-    type: foreign
-    expr: experiment_id
-  - name: page
-    type: foreign
-    expr: page_id
-  - name: device
-    type: foreign
-    expr: device_id
-  - name: parent_feature
-    type: foreign
-    expr: parent_feature_id
-  - name: feature
-    type: foreign
-    expr: feature_id
   - name: parent_device
     type: foreign
     expr: parent_device_id
-  - name: parent_campaign
+  - name: related_account
     type: foreign
-    expr: parent_campaign_id
-  - name: campaign
+    expr: related_account_id
+  - name: experiment
     type: foreign
-    expr: campaign_id
-  - name: parent_page
+    expr: experiment_id
+  - name: parent_experiment
     type: foreign
-    expr: parent_page_id
-  - name: parent_account
+    expr: parent_experiment_id
+  - name: related_user
     type: foreign
-    expr: parent_account_id
-  - name: parent_user
+    expr: related_user_id
+  - name: device
     type: foreign
-    expr: parent_user_id
+    expr: device_id
   - name: parent_session
     type: foreign
     expr: parent_session_id
+  - name: parent_user
+    type: foreign
+    expr: parent_user_id
+  - name: parent_page
+    type: foreign
+    expr: parent_page_id
+  - name: parent_campaign
+    type: foreign
+    expr: parent_campaign_id
+  - name: user
+    type: foreign
+    expr: user_id
+  - name: feature
+    type: foreign
+    expr: feature_id
+  - name: parent_feature
+    type: foreign
+    expr: parent_feature_id
+  - name: parent_account
+    type: foreign
+    expr: parent_account_id
+  - name: campaign
+    type: foreign
+    expr: campaign_id
+  - name: page
+    type: foreign
+    expr: page_id
   dimensions:
-  - name: prev_screen_name
+  - name: first_consent_cd
     type: categorical
-  - name: first_priority
+  - name: prev_app_version
     type: categorical
-  - name: prev_utm_source_cd
+  - name: prev_utm_medium_cd
     type: categorical
-  - name: price_tier
-    type: categorical
-  - name: first_is_new_user_flg
+  - name: prev_os_cd
     type: categorical
   - name: prev_amount_band
     type: categorical
-  - name: amount_band
-    type: categorical
-  - name: country_cd
-    type: categorical
-  - name: prev_cost_center_cd
-    type: categorical
-  - name: prev_country_cd
-    type: categorical
-  - name: batch_num
+  - name: browser_cd
     type: categorical
   - name: first_platform_cd
     type: categorical
-  - name: utm_medium_cd
+  - name: prev_event_type
+    type: categorical
+  - name: first_value_bucket
+    type: categorical
+  - name: event_type
+    type: categorical
+  - name: prev_platform_cd
+    type: categorical
+  - name: prev_consent_cd
+    type: categorical
+  - name: first_country_cd
+    type: categorical
+  - name: app_version
+    type: categorical
+  - name: prev_country_cd
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: first_utm_medium_cd
+    type: categorical
+  - name: prev_screen_name
     type: categorical
   - name: prev_browser_cd
     type: categorical
-  - name: first_referrer_cd
+  - name: first_batch_num
+    type: categorical
+  - name: prev_total_segment
+    type: categorical
+  - name: prev_cost_center_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: prev_priority
+    type: categorical
+  - name: prev_utm_source_cd
+    type: categorical
+  - name: first_amount_band
+    type: categorical
+  - name: prev_batch_num
+    type: categorical
+  - name: prev_experiment_arm
+    type: categorical
+  - name: prev_size
+    type: categorical
+  - name: utm_medium_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: referrer_cd
+    type: categorical
+  - name: first_experiment_arm
+    type: categorical
+  - name: first_screen_name
+    type: categorical
+  - name: first_app_version
+    type: categorical
+  - name: size
+    type: categorical
+  - name: prev_value_bucket
+    type: categorical
+  - name: value_bucket
+    type: categorical
+  - name: utm_source_cd
+    type: categorical
+  - name: prev_is_new_user_flg
+    type: categorical
+  - name: first_priority
+    type: categorical
+  - name: first_os_cd
+    type: categorical
+  - name: experiment_arm
     type: categorical
   - name: consent_cd
     type: categorical
   - name: os_cd
     type: categorical
-  - name: first_browser_cd
+  - name: screen_name
     type: categorical
-  - name: first_consent_cd
-    type: categorical
-  - name: prev_size
-    type: categorical
-  - name: prev_value_bucket
-    type: categorical
-  - name: total_segment
-    type: categorical
-  - name: first_value_bucket
-    type: categorical
-  - name: experiment_arm
-    type: categorical
-  - name: platform_cd
+  - name: country_cd
     type: categorical
   - name: priority
     type: categorical
-  - name: size
-    type: categorical
-  - name: app_version
-    type: categorical
-  - name: is_new_user_flg
-    type: categorical
-  - name: utm_source_cd
-    type: categorical
-  - name: prev_event_type
-    type: categorical
   - name: cost_center_cd
-    type: categorical
-  - name: prev_priority
-    type: categorical
-  - name: first_total_segment
-    type: categorical
-  - name: event_type
-    type: categorical
-  - name: prev_app_version
-    type: categorical
-  - name: first_utm_medium_cd
-    type: categorical
-  - name: value_bucket
-    type: categorical
-  - name: prev_is_new_user_flg
-    type: categorical
-  - name: prev_platform_cd
-    type: categorical
-  - name: first_utm_source_cd
-    type: categorical
-  - name: prev_referrer_cd
-    type: categorical
-  - name: prev_utm_medium_cd
     type: categorical
   - name: prev_price_tier
     type: categorical
-  - name: browser_cd
+  - name: is_new_user_flg
     type: categorical
-  - name: screen_name
+  - name: platform_cd
     type: categorical
-  - name: prev_experiment_arm
+  - name: first_price_tier
     type: categorical
-  - name: prev_batch_num
+  - name: prev_referrer_cd
     type: categorical
-  - name: first_country_cd
-    type: categorical
-  - name: prev_consent_cd
-    type: categorical
-  - name: prev_total_segment
-    type: categorical
-  - name: first_screen_name
-    type: categorical
-  - name: first_amount_band
-    type: categorical
-  - name: referrer_cd
-    type: categorical
-  - name: prev_os_cd
-    type: categorical
-  - name: signup_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_signup_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: received_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_install_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_seen_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: install_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_session_end_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_first_seen_dt
-    type: time
-    type_params:
-      time_granularity: day
   - name: first_last_active_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: event_ts
     type: time
     type_params:
       time_granularity: day
@@ -214,508 +178,544 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: session_end_ts
-    type: time
-    type_params:
-      time_granularity: day
   - name: last_active_dt
     type: time
     type_params:
       time_granularity: day
+  - name: first_session_end_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: install_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_seen_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: received_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_signup_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_event_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: signup_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: session_end_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_install_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: event_ts
+    type: time
+    type_params:
+      time_granularity: day
   measures:
-  - name: dwell_secs
-    description: Seconds the user stayed on the screen
-    agg: average
-    expr: dwell_secs
-  - name: purchase_amount
-    description: Purchase amount in the event, USD
-    agg: sum
-    expr: purchase_amount
-  - name: page_views_30d
-    description: Pages viewed (trailing 30 days)
-    agg: sum
-    expr: page_views_30d
-  - name: dwell_secs_180d
-    description: Seconds the user stayed on the screen (trailing 180 days)
-    agg: average
-    expr: dwell_secs_180d
-  - name: load_ms
-    description: Page or screen load time in ms
-    agg: average
-    expr: load_ms
-  - name: ttfb_ms
-    description: Time to first byte in ms
-    agg: average
-    expr: ttfb_ms
-  - name: error_cnt_30d
-    description: Errors recorded (trailing 30 days)
-    agg: sum
-    expr: error_cnt_30d
-  - name: visitor_ref_30d
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 30 days)
-    agg: count_distinct
-    expr: visitor_ref_30d
-  - name: retention_factor_180d
-    description: Modelled retention multiplier for the user (trailing 180 days)
-    agg: average
-    expr: retention_factor_180d
-  - name: bytes_sent_90d
-    description: Bytes sent by the client (trailing 90 days)
-    agg: sum
-    expr: bytes_sent_90d
-  - name: frames_dropped_30d
-    description: Frames dropped while rendering (trailing 30 days)
-    agg: sum
-    expr: frames_dropped_30d
-  - name: engagement_score_7d
-    description: Model-based engagement score (0-100) (trailing 7 days)
-    agg: average
-    expr: engagement_score_7d
-  - name: items_qty_7d
-    description: Items in the event (trailing 7 days)
-    agg: sum
-    expr: items_qty_7d
-  - name: avg_latency_ms_30d
-    description: Mean network latency in ms (trailing 30 days)
-    agg: average
-    expr: avg_latency_ms_30d
-  - name: crash_cnt
-    description: Crashes recorded
-    agg: sum
-    expr: crash_cnt
-  - name: total_events
-    description: Events seen in the session
-    agg: sum
-    expr: total_events
-  - name: error_cnt_7d
-    description: Errors recorded (trailing 7 days)
-    agg: sum
-    expr: error_cnt_7d
-  - name: purchase_amount_180d
-    description: Purchase amount in the event, USD (trailing 180 days)
-    agg: sum
-    expr: purchase_amount_180d
-  - name: page_views_90d
-    description: Pages viewed (trailing 90 days)
-    agg: sum
-    expr: page_views_90d
-  - name: retention_factor_90d
-    description: Modelled retention multiplier for the user (trailing 90 days)
-    agg: average
-    expr: retention_factor_90d
-  - name: bytes_sent_7d
-    description: Bytes sent by the client (trailing 7 days)
-    agg: sum
-    expr: bytes_sent_7d
-  - name: battery_pct_7d
-    description: Battery percentage at the time of the event (trailing 7 days)
-    agg: average
-    expr: battery_pct_7d
-  - name: error_cnt_90d
-    description: Errors recorded (trailing 90 days)
-    agg: sum
-    expr: error_cnt_90d
-  - name: error_cnt_180d
-    description: Errors recorded (trailing 180 days)
-    agg: sum
-    expr: error_cnt_180d
-  - name: cart_value_180d
-    description: Value of the cart at the time of the event, USD (trailing 180 days)
-    agg: sum
-    expr: cart_value_180d
-  - name: cart_value_7d
-    description: Value of the cart at the time of the event, USD (trailing 7 days)
-    agg: sum
-    expr: cart_value_7d
-  - name: error_ref_7d
-    description: Populated when an error occurred; analysts count errors from it (trailing 7 days)
-    agg: count
-    expr: error_ref_7d
-  - name: min_fps_90d
-    description: Lowest frames per second observed (trailing 90 days)
-    agg: min
-    expr: min_fps_90d
-  - name: page_views
-    description: Pages viewed
-    agg: sum
-    expr: page_views
-  - name: nps_score
-    description: Net promoter score the user gave (0-10)
-    agg: average
-    expr: nps_score
-  - name: avg_latency_ms_7d
-    description: Mean network latency in ms (trailing 7 days)
-    agg: average
-    expr: avg_latency_ms_7d
-  - name: revenue_usd
-    description: Revenue attributed to the event, USD
-    agg: sum
-    expr: revenue_usd
-  - name: bytes_recv_7d
-    description: Bytes received by the client (trailing 7 days)
-    agg: sum
-    expr: bytes_recv_7d
-  - name: load_ms_7d
-    description: Page or screen load time in ms (trailing 7 days)
-    agg: average
-    expr: load_ms_7d
-  - name: bytes_recv_90d
-    description: Bytes received by the client (trailing 90 days)
-    agg: sum
-    expr: bytes_recv_90d
-  - name: cart_value_90d
-    description: Value of the cart at the time of the event, USD (trailing 90 days)
-    agg: sum
-    expr: cart_value_90d
-  - name: frames_dropped_90d
-    description: Frames dropped while rendering (trailing 90 days)
-    agg: sum
-    expr: frames_dropped_90d
-  - name: scroll_depth_pct_7d
-    description: Percentage of the page scrolled (trailing 7 days)
-    agg: average
-    expr: scroll_depth_pct_7d
-  - name: frames_dropped_7d
-    description: Frames dropped while rendering (trailing 7 days)
-    agg: sum
-    expr: frames_dropped_7d
-  - name: avg_latency_ms
-    description: Mean network latency in ms
-    agg: average
-    expr: avg_latency_ms
-  - name: items_qty_30d
-    description: Items in the event (trailing 30 days)
-    agg: sum
-    expr: items_qty_30d
-  - name: scroll_depth_pct_30d
-    description: Percentage of the page scrolled (trailing 30 days)
-    agg: average
-    expr: scroll_depth_pct_30d
-  - name: duration_secs_30d
-    description: Event or session duration in seconds (trailing 30 days)
-    agg: average
-    expr: duration_secs_30d
-  - name: total_events_30d
-    description: Events seen in the session (trailing 30 days)
-    agg: sum
-    expr: total_events_30d
-  - name: ttfb_ms_7d
-    description: Time to first byte in ms (trailing 7 days)
-    agg: average
-    expr: ttfb_ms_7d
-  - name: revenue_usd_90d
-    description: Revenue attributed to the event, USD (trailing 90 days)
-    agg: sum
-    expr: revenue_usd_90d
-  - name: load_ms_90d
-    description: Page or screen load time in ms (trailing 90 days)
-    agg: average
-    expr: load_ms_90d
-  - name: retention_factor_7d
-    description: Modelled retention multiplier for the user (trailing 7 days)
-    agg: average
-    expr: retention_factor_7d
-  - name: event_cnt
-    description: Events recorded in the row
-    agg: sum
-    expr: event_cnt
-  - name: event_cnt_90d
-    description: Events recorded in the row (trailing 90 days)
-    agg: sum
-    expr: event_cnt_90d
-  - name: engagement_score
-    description: Model-based engagement score (0-100)
-    agg: average
-    expr: engagement_score
   - name: page_views_7d
     description: Pages viewed (trailing 7 days)
     agg: sum
     expr: page_views_7d
-  - name: retention_factor_30d
-    description: Modelled retention multiplier for the user (trailing 30 days)
-    agg: average
-    expr: retention_factor_30d
-  - name: nps_score_30d
-    description: Net promoter score the user gave (0-10) (trailing 30 days)
-    agg: average
-    expr: nps_score_30d
-  - name: bytes_sent
-    description: Bytes sent by the client
-    agg: sum
-    expr: bytes_sent
-  - name: click_cnt_30d
-    description: Clicks recorded (trailing 30 days)
-    agg: sum
-    expr: click_cnt_30d
-  - name: crash_cnt_90d
-    description: Crashes recorded (trailing 90 days)
-    agg: sum
-    expr: crash_cnt_90d
-  - name: error_ref
-    description: Populated when an error occurred; analysts count errors from it
-    agg: count
-    expr: error_ref
-  - name: peak_concurrent
-    description: Peak concurrent sessions on the device
-    agg: max
-    expr: peak_concurrent
-  - name: engagement_score_90d
-    description: Model-based engagement score (0-100) (trailing 90 days)
-    agg: average
-    expr: engagement_score_90d
-  - name: revenue_usd_30d
-    description: Revenue attributed to the event, USD (trailing 30 days)
-    agg: sum
-    expr: revenue_usd_30d
-  - name: event_cnt_180d
-    description: Events recorded in the row (trailing 180 days)
-    agg: sum
-    expr: event_cnt_180d
-  - name: visitor_ref_7d
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 7 days)
-    agg: count_distinct
-    expr: visitor_ref_7d
-  - name: frames_dropped
-    description: Frames dropped while rendering
-    agg: sum
-    expr: frames_dropped
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
-    agg: average
-    expr: scroll_depth_pct
-  - name: peak_concurrent_7d
-    description: Peak concurrent sessions on the device (trailing 7 days)
-    agg: max
-    expr: peak_concurrent_7d
-  - name: purchase_amount_7d
-    description: Purchase amount in the event, USD (trailing 7 days)
-    agg: sum
-    expr: purchase_amount_7d
-  - name: event_cnt_7d
-    description: Events recorded in the row (trailing 7 days)
-    agg: sum
-    expr: event_cnt_7d
-  - name: page_views_180d
-    description: Pages viewed (trailing 180 days)
-    agg: sum
-    expr: page_views_180d
-  - name: ttfb_ms_30d
-    description: Time to first byte in ms (trailing 30 days)
-    agg: average
-    expr: ttfb_ms_30d
-  - name: error_ref_90d
-    description: Populated when an error occurred; analysts count errors from it (trailing 90 days)
-    agg: count
-    expr: error_ref_90d
-  - name: battery_pct_90d
-    description: Battery percentage at the time of the event (trailing 90 days)
-    agg: average
-    expr: battery_pct_90d
-  - name: nps_score_7d
-    description: Net promoter score the user gave (0-10) (trailing 7 days)
-    agg: average
-    expr: nps_score_7d
-  - name: click_cnt_90d
-    description: Clicks recorded (trailing 90 days)
-    agg: sum
-    expr: click_cnt_90d
-  - name: bytes_sent_30d
-    description: Bytes sent by the client (trailing 30 days)
-    agg: sum
-    expr: bytes_sent_30d
-  - name: dwell_secs_30d
-    description: Seconds the user stayed on the screen (trailing 30 days)
-    agg: average
-    expr: dwell_secs_30d
-  - name: min_fps_30d
-    description: Lowest frames per second observed (trailing 30 days)
-    agg: min
-    expr: min_fps_30d
-  - name: scroll_depth_pct_90d
-    description: Percentage of the page scrolled (trailing 90 days)
-    agg: average
-    expr: scroll_depth_pct_90d
-  - name: battery_pct_30d
-    description: Battery percentage at the time of the event (trailing 30 days)
-    agg: average
-    expr: battery_pct_30d
-  - name: event_cnt_30d
-    description: Events recorded in the row (trailing 30 days)
-    agg: sum
-    expr: event_cnt_30d
-  - name: click_cnt
-    description: Clicks recorded
-    agg: sum
-    expr: click_cnt
-  - name: purchase_amount_90d
-    description: Purchase amount in the event, USD (trailing 90 days)
-    agg: sum
-    expr: purchase_amount_90d
   - name: battery_pct
     description: Battery percentage at the time of the event
     agg: average
     expr: battery_pct
-  - name: revenue_usd_7d
-    description: Revenue attributed to the event, USD (trailing 7 days)
-    agg: sum
-    expr: revenue_usd_7d
-  - name: ttfb_ms_90d
-    description: Time to first byte in ms (trailing 90 days)
-    agg: average
-    expr: ttfb_ms_90d
-  - name: cart_value
-    description: Value of the cart at the time of the event, USD
-    agg: sum
-    expr: cart_value
-  - name: items_qty_90d
-    description: Items in the event (trailing 90 days)
-    agg: sum
-    expr: items_qty_90d
-  - name: purchase_amount_30d
-    description: Purchase amount in the event, USD (trailing 30 days)
-    agg: sum
-    expr: purchase_amount_30d
-  - name: visitor_ref_90d
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 90 days)
+  - name: visitor_ref_30d
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 30 days)
     agg: count_distinct
-    expr: visitor_ref_90d
-  - name: peak_concurrent_30d
-    description: Peak concurrent sessions on the device (trailing 30 days)
-    agg: max
-    expr: peak_concurrent_30d
-  - name: total_events_7d
-    description: Events seen in the session (trailing 7 days)
+    expr: visitor_ref_30d
+  - name: order_value_30d
+    description: Value of the order placed, USD (trailing 30 days)
     agg: sum
-    expr: total_events_7d
-  - name: bounce_rate_7d
-    description: Share of the user's recent sessions that bounced (0-1) (trailing 7 days)
-    agg: average
-    expr: bounce_rate_7d
-  - name: battery_pct_180d
-    description: Battery percentage at the time of the event (trailing 180 days)
-    agg: average
-    expr: battery_pct_180d
-  - name: bounce_rate_180d
-    description: Share of the user's recent sessions that bounced (0-1) (trailing 180 days)
-    agg: average
-    expr: bounce_rate_180d
-  - name: error_ref_30d
-    description: Populated when an error occurred; analysts count errors from it (trailing 30 days)
-    agg: count
-    expr: error_ref_30d
-  - name: dwell_secs_7d
-    description: Seconds the user stayed on the screen (trailing 7 days)
-    agg: average
-    expr: dwell_secs_7d
-  - name: click_cnt_180d
-    description: Clicks recorded (trailing 180 days)
+    expr: order_value_30d
+  - name: refund_amount_7d
+    description: Refund tied to the event, USD (trailing 7 days)
     agg: sum
-    expr: click_cnt_180d
-  - name: duration_secs_7d
-    description: Event or session duration in seconds (trailing 7 days)
-    agg: average
-    expr: duration_secs_7d
-  - name: bounce_rate_90d
-    description: Share of the user's recent sessions that bounced (0-1) (trailing 90 days)
-    agg: average
-    expr: bounce_rate_90d
-  - name: bytes_recv_30d
-    description: Bytes received by the client (trailing 30 days)
-    agg: sum
-    expr: bytes_recv_30d
-  - name: click_cnt_7d
-    description: Clicks recorded (trailing 7 days)
-    agg: sum
-    expr: click_cnt_7d
-  - name: total_events_90d
-    description: Events seen in the session (trailing 90 days)
-    agg: sum
-    expr: total_events_90d
-  - name: error_cnt
-    description: Errors recorded
-    agg: sum
-    expr: error_cnt
-  - name: min_fps_7d
-    description: Lowest frames per second observed (trailing 7 days)
+    expr: refund_amount_7d
+  - name: min_fps_30d
+    description: Lowest frames per second observed (trailing 30 days)
     agg: min
-    expr: min_fps_7d
-  - name: load_ms_30d
-    description: Page or screen load time in ms (trailing 30 days)
-    agg: average
-    expr: load_ms_30d
-  - name: retention_factor
-    description: Modelled retention multiplier for the user
-    agg: average
-    expr: retention_factor
-  - name: bytes_recv
-    description: Bytes received by the client
+    expr: min_fps_30d
+  - name: sum_scroll_px
+    description: Pixels scrolled in the session
     agg: sum
-    expr: bytes_recv
-  - name: avg_latency_ms_90d
-    description: Mean network latency in ms (trailing 90 days)
+    expr: sum_scroll_px
+  - name: avg_session_secs_30d
+    description: User's mean session length in seconds (trailing 30 days)
     agg: average
-    expr: avg_latency_ms_90d
+    expr: avg_session_secs_30d
+  - name: search_count
+    description: Searches run
+    agg: sum
+    expr: search_count
   - name: crash_cnt_7d
     description: Crashes recorded (trailing 7 days)
     agg: sum
     expr: crash_cnt_7d
-  - name: bounce_rate
-    description: Share of the user's recent sessions that bounced (0-1)
+  - name: engagement_score_7d
+    description: Model-based engagement score (0-100) (trailing 7 days)
     agg: average
-    expr: bounce_rate
-  - name: bounce_rate_30d
-    description: Share of the user's recent sessions that bounced (0-1) (trailing 30 days)
-    agg: average
-    expr: bounce_rate_30d
-  - name: ttfb_ms_180d
-    description: Time to first byte in ms (trailing 180 days)
-    agg: average
-    expr: ttfb_ms_180d
-  - name: duration_secs_90d
-    description: Event or session duration in seconds (trailing 90 days)
-    agg: average
-    expr: duration_secs_90d
-  - name: visitor_ref
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it
-    agg: count_distinct
-    expr: visitor_ref
-  - name: crash_cnt_30d
-    description: Crashes recorded (trailing 30 days)
+    expr: engagement_score_7d
+  - name: revenue_usd_7d
+    description: Revenue attributed to the event, USD (trailing 7 days)
     agg: sum
-    expr: crash_cnt_30d
+    expr: revenue_usd_7d
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent
+  - name: qty_removed
+    description: Items removed from the cart
+    agg: sum
+    expr: qty_removed
+  - name: lifetime_value_30d
+    description: User lifetime value to date, USD (trailing 30 days)
+    agg: average
+    expr: lifetime_value_30d
   - name: duration_secs
     description: Event or session duration in seconds
     agg: average
     expr: duration_secs
-  - name: nps_score_90d
-    description: Net promoter score the user gave (0-10) (trailing 90 days)
-    agg: average
-    expr: nps_score_90d
-  - name: min_fps
-    description: Lowest frames per second observed
-    agg: min
-    expr: min_fps
-  - name: engagement_score_30d
-    description: Model-based engagement score (0-100) (trailing 30 days)
-    agg: average
-    expr: engagement_score_30d
-  - name: cart_value_30d
-    description: Value of the cart at the time of the event, USD (trailing 30 days)
+  - name: total_bytes
+    description: Total bytes transferred
     agg: sum
-    expr: cart_value_30d
-  - name: dwell_secs_90d
-    description: Seconds the user stayed on the screen (trailing 90 days)
-    agg: average
-    expr: dwell_secs_90d
-  - name: peak_concurrent_90d
-    description: Peak concurrent sessions on the device (trailing 90 days)
+    expr: total_bytes
+  - name: peak_concurrent_7d
+    description: Peak concurrent sessions on the device (trailing 7 days)
     agg: max
-    expr: peak_concurrent_90d
+    expr: peak_concurrent_7d
+  - name: avg_session_secs_7d
+    description: User's mean session length in seconds (trailing 7 days)
+    agg: average
+    expr: avg_session_secs_7d
+  - name: items_qty_7d
+    description: Items in the event (trailing 7 days)
+    agg: sum
+    expr: items_qty_7d
+  - name: purchase_amount_7d
+    description: Purchase amount in the event, USD (trailing 7 days)
+    agg: sum
+    expr: purchase_amount_7d
+  - name: bytes_sent_7d
+    description: Bytes sent by the client (trailing 7 days)
+    agg: sum
+    expr: bytes_sent_7d
+  - name: num_searches
+    description: Searches in the period
+    agg: sum
+    expr: num_searches
+  - name: order_value_7d
+    description: Value of the order placed, USD (trailing 7 days)
+    agg: sum
+    expr: order_value_7d
+  - name: view_count_30d
+    description: Views recorded (trailing 30 days)
+    agg: sum
+    expr: view_count_30d
+  - name: scroll_depth_pct
+    description: Percentage of the page scrolled
+    agg: average
+    expr: scroll_depth_pct
+  - name: total_events_7d
+    description: Events seen in the session (trailing 7 days)
+    agg: sum
+    expr: total_events_7d
+  - name: avg_scroll_px_7d
+    description: Mean pixels scrolled per page (trailing 7 days)
+    agg: average
+    expr: avg_scroll_px_7d
+  - name: avg_session_secs
+    description: User's mean session length in seconds
+    agg: average
+    expr: avg_session_secs
+  - name: error_ref_7d
+    description: Populated when an error occurred; analysts count errors from it (trailing 7 days)
+    agg: count
+    expr: error_ref_7d
+  - name: dwell_secs
+    description: Seconds the user stayed on the screen
+    agg: average
+    expr: dwell_secs
+  - name: item_price
+    description: Price of the item in the event, USD
+    agg: average
+    expr: item_price
+  - name: num_screens_30d
+    description: Distinct screens visited (trailing 30 days)
+    agg: sum
+    expr: num_screens_30d
+  - name: total_events
+    description: Events seen in the session
+    agg: sum
+    expr: total_events
+  - name: item_price_7d
+    description: Price of the item in the event, USD (trailing 7 days)
+    agg: average
+    expr: item_price_7d
+  - name: lifetime_value
+    description: User lifetime value to date, USD
+    agg: average
+    expr: lifetime_value
+  - name: bytes_recv_7d
+    description: Bytes received by the client (trailing 7 days)
+    agg: sum
+    expr: bytes_recv_7d
+  - name: visitor_ref_7d
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it (trailing 7 days)
+    agg: count_distinct
+    expr: visitor_ref_7d
+  - name: avg_latency_ms_7d
+    description: Mean network latency in ms (trailing 7 days)
+    agg: average
+    expr: avg_latency_ms_7d
+  - name: ad_cost_7d
+    description: Advertising cost attributed to the event, USD (trailing 7 days)
+    agg: sum
+    expr: ad_cost_7d
+  - name: click_cnt
+    description: Clicks recorded
+    agg: sum
+    expr: click_cnt
+  - name: total_duration_secs_7d
+    description: Total time spent in seconds (trailing 7 days)
+    agg: sum
+    expr: total_duration_secs_7d
+  - name: lifetime_value_7d
+    description: User lifetime value to date, USD (trailing 7 days)
+    agg: average
+    expr: lifetime_value_7d
   - name: items_qty
     description: Items in the event
     agg: sum
     expr: items_qty
-  - name: min_fps_180d
-    description: Lowest frames per second observed (trailing 180 days)
+  - name: cart_value
+    description: Value of the cart at the time of the event, USD
+    agg: sum
+    expr: cart_value
+  - name: message_count_7d
+    description: Messages sent (trailing 7 days)
+    agg: sum
+    expr: message_count_7d
+  - name: session_count
+    description: Sessions recorded
+    agg: sum
+    expr: session_count
+  - name: message_count
+    description: Messages sent
+    agg: sum
+    expr: message_count
+  - name: error_ref
+    description: Populated when an error occurred; analysts count errors from it
+    agg: count
+    expr: error_ref
+  - name: duration_secs_7d
+    description: Event or session duration in seconds (trailing 7 days)
+    agg: average
+    expr: duration_secs_7d
+  - name: page_views
+    description: Pages viewed
+    agg: sum
+    expr: page_views
+  - name: compute_cost_30d
+    description: Compute cost of serving the event, USD (trailing 30 days)
+    agg: sum
+    expr: compute_cost_30d
+  - name: total_sessions
+    description: Total sessions for the user in the period
+    agg: sum
+    expr: total_sessions
+  - name: revenue_usd
+    description: Revenue attributed to the event, USD
+    agg: sum
+    expr: revenue_usd
+  - name: visitor_ref
+    description: Hashed visitor ID, always populated; analysts count unique visitors from it
+    agg: count_distinct
+    expr: visitor_ref
+  - name: retention_factor_7d
+    description: Modelled retention multiplier for the user (trailing 7 days)
+    agg: average
+    expr: retention_factor_7d
+  - name: bounce_rate_7d
+    description: Share of the user's recent sessions that bounced (0-1) (trailing 7 days)
+    agg: average
+    expr: bounce_rate_7d
+  - name: duration_secs_30d
+    description: Event or session duration in seconds (trailing 30 days)
+    agg: average
+    expr: duration_secs_30d
+  - name: num_searches_30d
+    description: Searches in the period (trailing 30 days)
+    agg: sum
+    expr: num_searches_30d
+  - name: nps_score_30d
+    description: Net promoter score the user gave (0-10) (trailing 30 days)
+    agg: average
+    expr: nps_score_30d
+  - name: cart_value_30d
+    description: Value of the cart at the time of the event, USD (trailing 30 days)
+    agg: sum
+    expr: cart_value_30d
+  - name: click_cnt_7d
+    description: Clicks recorded (trailing 7 days)
+    agg: sum
+    expr: click_cnt_7d
+  - name: qty_added
+    description: Items added to the cart
+    agg: sum
+    expr: qty_added
+  - name: total_bytes_30d
+    description: Total bytes transferred (trailing 30 days)
+    agg: sum
+    expr: total_bytes_30d
+  - name: min_fps_7d
+    description: Lowest frames per second observed (trailing 7 days)
     agg: min
-    expr: min_fps_180d
+    expr: min_fps_7d
+  - name: bounce_rate
+    description: Share of the user's recent sessions that bounced (0-1)
+    agg: average
+    expr: bounce_rate
+  - name: error_cnt
+    description: Errors recorded
+    agg: sum
+    expr: error_cnt
+  - name: compute_cost_7d
+    description: Compute cost of serving the event, USD (trailing 7 days)
+    agg: sum
+    expr: compute_cost_7d
+  - name: nps_score_7d
+    description: Net promoter score the user gave (0-10) (trailing 7 days)
+    agg: average
+    expr: nps_score_7d
+  - name: load_ms
+    description: Page or screen load time in ms
+    agg: average
+    expr: load_ms
+  - name: scroll_depth_pct_7d
+    description: Percentage of the page scrolled (trailing 7 days)
+    agg: average
+    expr: scroll_depth_pct_7d
+  - name: num_searches_7d
+    description: Searches in the period (trailing 7 days)
+    agg: sum
+    expr: num_searches_7d
+  - name: search_count_7d
+    description: Searches run (trailing 7 days)
+    agg: sum
+    expr: search_count_7d
+  - name: view_count
+    description: Views recorded
+    agg: sum
+    expr: view_count
+  - name: sum_scroll_px_7d
+    description: Pixels scrolled in the session (trailing 7 days)
+    agg: sum
+    expr: sum_scroll_px_7d
+  - name: qty_added_7d
+    description: Items added to the cart (trailing 7 days)
+    agg: sum
+    expr: qty_added_7d
+  - name: event_cnt
+    description: Events recorded in the row
+    agg: sum
+    expr: event_cnt
+  - name: qty_removed_30d
+    description: Items removed from the cart (trailing 30 days)
+    agg: sum
+    expr: qty_removed_30d
+  - name: total_bytes_7d
+    description: Total bytes transferred (trailing 7 days)
+    agg: sum
+    expr: total_bytes_7d
+  - name: purchase_amount
+    description: Purchase amount in the event, USD
+    agg: sum
+    expr: purchase_amount
+  - name: battery_pct_30d
+    description: Battery percentage at the time of the event (trailing 30 days)
+    agg: average
+    expr: battery_pct_30d
+  - name: num_screens_7d
+    description: Distinct screens visited (trailing 7 days)
+    agg: sum
+    expr: num_screens_7d
+  - name: session_count_7d
+    description: Sessions recorded (trailing 7 days)
+    agg: sum
+    expr: session_count_7d
+  - name: bytes_recv
+    description: Bytes received by the client
+    agg: sum
+    expr: bytes_recv
+  - name: event_cnt_30d
+    description: Events recorded in the row (trailing 30 days)
+    agg: sum
+    expr: event_cnt_30d
+  - name: engagement_score
+    description: Model-based engagement score (0-100)
+    agg: average
+    expr: engagement_score
+  - name: total_sessions_7d
+    description: Total sessions for the user in the period (trailing 7 days)
+    agg: sum
+    expr: total_sessions_7d
+  - name: battery_pct_7d
+    description: Battery percentage at the time of the event (trailing 7 days)
+    agg: average
+    expr: battery_pct_7d
+  - name: ttfb_ms
+    description: Time to first byte in ms
+    agg: average
+    expr: ttfb_ms
+  - name: ad_cost
+    description: Advertising cost attributed to the event, USD
+    agg: sum
+    expr: ad_cost
+  - name: view_count_7d
+    description: Views recorded (trailing 7 days)
+    agg: sum
+    expr: view_count_7d
+  - name: frames_dropped
+    description: Frames dropped while rendering
+    agg: sum
+    expr: frames_dropped
+  - name: compute_cost
+    description: Compute cost of serving the event, USD
+    agg: sum
+    expr: compute_cost
+  - name: frames_dropped_7d
+    description: Frames dropped while rendering (trailing 7 days)
+    agg: sum
+    expr: frames_dropped_7d
+  - name: num_screens
+    description: Distinct screens visited
+    agg: sum
+    expr: num_screens
+  - name: net_revenue
+    description: Revenue after refunds, USD
+    agg: sum
+    expr: net_revenue
+  - name: item_price_30d
+    description: Price of the item in the event, USD (trailing 30 days)
+    agg: average
+    expr: item_price_30d
+  - name: net_revenue_7d
+    description: Revenue after refunds, USD (trailing 7 days)
+    agg: sum
+    expr: net_revenue_7d
+  - name: qty_removed_7d
+    description: Items removed from the cart (trailing 7 days)
+    agg: sum
+    expr: qty_removed_7d
+  - name: crash_cnt
+    description: Crashes recorded
+    agg: sum
+    expr: crash_cnt
+  - name: cart_value_7d
+    description: Value of the cart at the time of the event, USD (trailing 7 days)
+    agg: sum
+    expr: cart_value_7d
+  - name: peak_concurrent
+    description: Peak concurrent sessions on the device
+    agg: max
+    expr: peak_concurrent
+  - name: peak_concurrent_30d
+    description: Peak concurrent sessions on the device (trailing 30 days)
+    agg: max
+    expr: peak_concurrent_30d
+  - name: net_revenue_30d
+    description: Revenue after refunds, USD (trailing 30 days)
+    agg: sum
+    expr: net_revenue_30d
+  - name: engagement_score_30d
+    description: Model-based engagement score (0-100) (trailing 30 days)
+    agg: average
+    expr: engagement_score_30d
+  - name: error_cnt_30d
+    description: Errors recorded (trailing 30 days)
+    agg: sum
+    expr: error_cnt_30d
+  - name: dwell_secs_7d
+    description: Seconds the user stayed on the screen (trailing 7 days)
+    agg: average
+    expr: dwell_secs_7d
+  - name: min_fps
+    description: Lowest frames per second observed
+    agg: min
+    expr: min_fps
+  - name: nps_score
+    description: Net promoter score the user gave (0-10)
+    agg: average
+    expr: nps_score
+  - name: event_cnt_7d
+    description: Events recorded in the row (trailing 7 days)
+    agg: sum
+    expr: event_cnt_7d
+  - name: ttfb_ms_7d
+    description: Time to first byte in ms (trailing 7 days)
+    agg: average
+    expr: ttfb_ms_7d
+  - name: page_views_30d
+    description: Pages viewed (trailing 30 days)
+    agg: sum
+    expr: page_views_30d
+  - name: refund_amount
+    description: Refund tied to the event, USD
+    agg: sum
+    expr: refund_amount
+  - name: total_events_30d
+    description: Events seen in the session (trailing 30 days)
+    agg: sum
+    expr: total_events_30d
+  - name: order_value
+    description: Value of the order placed, USD
+    agg: sum
+    expr: order_value
+  - name: bytes_recv_30d
+    description: Bytes received by the client (trailing 30 days)
+    agg: sum
+    expr: bytes_recv_30d
+  - name: retention_factor
+    description: Modelled retention multiplier for the user
+    agg: average
+    expr: retention_factor
+  - name: avg_latency_ms
+    description: Mean network latency in ms
+    agg: average
+    expr: avg_latency_ms
+  - name: total_clicks
+    description: Total clicks in the session
+    agg: sum
+    expr: total_clicks
+  - name: load_ms_7d
+    description: Page or screen load time in ms (trailing 7 days)
+    agg: average
+    expr: load_ms_7d
+  - name: error_cnt_7d
+    description: Errors recorded (trailing 7 days)
+    agg: sum
+    expr: error_cnt_7d
+  - name: total_duration_secs
+    description: Total time spent in seconds
+    agg: sum
+    expr: total_duration_secs
+  - name: avg_scroll_px
+    description: Mean pixels scrolled per page
+    agg: average
+    expr: avg_scroll_px
+  - name: total_clicks_7d
+    description: Total clicks in the session (trailing 7 days)
+    agg: sum
+    expr: total_clicks_7d

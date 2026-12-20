@@ -3,53 +3,53 @@ semantic_models:
   description: 'Synthetic saas table: invoices.'
   model: ref('invoices')
   defaults:
-    agg_time_dimension: trial_start_dt
+    agg_time_dimension: period_start_dt
   entities:
   - name: invoice
     type: primary
     expr: invoice_id
-  - name: coupon
+  - name: org
     type: foreign
-    expr: coupon_id
+    expr: org_id
   dimensions:
-  - name: signup_channel_cd
+  - name: billing_cycle_cd
     type: categorical
-  - name: size
+  - name: is_trial_flg
     type: categorical
-  - name: total_segment
+  - name: region_cd
     type: categorical
-  - name: plan_tier
+  - name: tax_cd
     type: categorical
-  - name: trial_start_dt
+  - name: period_start_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: dunning_cnt
-    description: Dunning notices sent
+  - name: discount_amt
+    description: Discount applied, USD
     agg: sum
-    expr: dunning_cnt
-  - name: invoice_total
-    description: Total invoiced, USD
+    expr: discount_amt
+  - name: discount_pct
+    description: Discount percentage applied
+    agg: average
+    expr: discount_pct
+  - name: contract_value
+    description: Contract value, USD
     agg: sum
-    expr: invoice_total
-  - name: nrr_pct
-    description: Net revenue retention percentage for the account
-    agg: average
-    expr: nrr_pct
-  - name: proration_factor
-    description: Share of the period billed after proration (0-1)
-    agg: average
-    expr: proration_factor
-  - name: seat_utilization_pct
-    description: Percentage of purchased seats in active use
-    agg: average
-    expr: seat_utilization_pct
-  - name: storage_gb
-    description: Storage used in GB
+    expr: contract_value
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
     agg: sum
-    expr: storage_gb
-  - name: peak_seats
-    description: Highest number of seats active in the period
-    agg: max
-    expr: peak_seats
+    expr: arr_amt
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: qty_purchased
+    description: Add-on units purchased
+    agg: sum
+    expr: qty_purchased

@@ -10,14 +10,29 @@
       "comment": "Unique identifier of the tracking event row"
     },
     {
-      "name": "lead_time_hrs",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup"
+      "name": "pallet_count",
+      "type": "integer",
+      "comment": "Number of pallets"
     },
     {
-      "name": "amount_band",
+      "name": "delay_mins",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan"
+    },
+    {
+      "name": "total_volume_m3",
+      "type": "decimal",
+      "comment": "Total volume in cubic metres"
+    },
+    {
+      "name": "exception_cd",
       "type": "string",
-      "comment": "Declared shipment size band label"
+      "comment": "Exception code recorded on the leg, if any"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Operating region code"
     },
     {
       "name": "declared_value",
@@ -25,54 +40,39 @@
       "comment": "Customs declared value of the goods, USD"
     },
     {
-      "name": "driver_id",
-      "type": "string",
-      "comment": "Reference to the driver assigned"
-    },
-    {
-      "name": "eta_ts",
+      "name": "scan_ts",
       "type": "timestamp",
-      "comment": "Estimated time of arrival"
+      "comment": "When the latest scan happened"
     },
     {
-      "name": "fuel_surcharge_amt",
+      "name": "claim_amount",
       "type": "decimal",
-      "comment": "Fuel surcharge billed, USD"
+      "comment": "Amount claimed for loss or damage, USD"
     },
     {
-      "name": "equip_size",
+      "name": "cost_center_cd",
       "type": "string",
-      "comment": "Container size label (20ft, 40ft)"
+      "comment": "Cost center code billed for the shipment"
     },
     {
-      "name": "mode_cd",
+      "name": "priority",
       "type": "string",
-      "comment": "Transport mode code (air, sea, road, rail)"
+      "comment": "Handling priority label"
     },
     {
-      "name": "on_time_rate",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1)"
-    },
-    {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "temp_min_c",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius"
-    },
-    {
-      "name": "service_level_cd",
+      "name": "shipper_id",
       "type": "string",
-      "comment": "Service level code (economy, standard, express)"
+      "comment": "Reference to the shipping customer"
     },
     {
-      "name": "load_factor",
+      "name": "transit_days",
       "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1)"
+      "comment": "Days in transit"
+    },
+    {
+      "name": "goods_value",
+      "type": "decimal",
+      "comment": "Value of the goods carried, USD"
     }
   ]
 }

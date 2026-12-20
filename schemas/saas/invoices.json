@@ -10,69 +10,69 @@
       "comment": "Unique identifier of the invoice row"
     },
     {
-      "name": "dunning_cnt",
-      "type": "integer",
-      "comment": "Dunning notices sent"
-    },
-    {
-      "name": "invoice_total",
+      "name": "discount_amt",
       "type": "decimal",
-      "comment": "Total invoiced, USD"
+      "comment": "Discount applied, USD"
     },
     {
-      "name": "nrr_pct",
+      "name": "discount_pct",
       "type": "decimal",
-      "comment": "Net revenue retention percentage for the account"
+      "comment": "Discount percentage applied"
     },
     {
-      "name": "proration_factor",
-      "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1)"
+      "name": "billing_cycle_cd",
+      "type": "string",
+      "comment": "Billing cycle code (monthly, annual)"
     },
     {
-      "name": "trial_start_dt",
+      "name": "period_start_dt",
       "type": "date",
-      "comment": "Date the trial began"
+      "comment": "First day of the billing period"
     },
     {
-      "name": "seat_utilization_pct",
+      "name": "contract_value",
       "type": "decimal",
-      "comment": "Percentage of purchased seats in active use"
+      "comment": "Contract value, USD"
     },
     {
-      "name": "coupon_id",
+      "name": "org_id",
       "type": "string",
-      "comment": "Reference to the coupon applied, if any"
+      "comment": "Reference to the parent organisation"
     },
     {
-      "name": "signup_channel_cd",
-      "type": "string",
-      "comment": "Channel code through which the account signed up"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large)"
-    },
-    {
-      "name": "storage_gb",
+      "name": "arr_amt",
       "type": "decimal",
-      "comment": "Storage used in GB"
+      "comment": "Annualised recurring revenue, USD"
     },
     {
-      "name": "total_segment",
+      "name": "payment_ref",
       "type": "string",
-      "comment": "Account spend segment label"
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
     },
     {
-      "name": "plan_tier",
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "region_cd",
       "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
+      "comment": "Billing region code"
     },
     {
-      "name": "peak_seats",
+      "name": "cac",
+      "type": "decimal",
+      "comment": "Customer acquisition cost attributed to the account, USD"
+    },
+    {
+      "name": "qty_purchased",
       "type": "integer",
-      "comment": "Highest number of seats active in the period"
+      "comment": "Add-on units purchased"
+    },
+    {
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
     }
   ]
 }

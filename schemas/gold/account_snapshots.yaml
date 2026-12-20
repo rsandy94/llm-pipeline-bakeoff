@@ -3,40 +3,40 @@ semantic_models:
   description: 'Synthetic saas table: account snapshots.'
   model: ref('account_snapshots')
   defaults:
-    agg_time_dimension: created_ts
+    agg_time_dimension: cancelled_dt
   entities:
   - name: account_snapshot
     type: primary
     expr: account_snapshot_id
-  - name: org
-    type: foreign
-    expr: org_id
   - name: sales_rep
     type: foreign
     expr: sales_rep_id
-  - name: coupon
+  - name: user
     type: foreign
-    expr: coupon_id
+    expr: user_id
+  - name: org
+    type: foreign
+    expr: org_id
   dimensions:
-  - name: size
-    type: categorical
   - name: batch_num
-    type: categorical
-  - name: tax_cd
     type: categorical
   - name: currency_cd
     type: categorical
-  - name: dunning_stage
+  - name: total_segment
+    type: categorical
+  - name: churn_reason_cd
     type: categorical
   - name: industry_cd
     type: categorical
-  - name: cost_center_cd
+  - name: region_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: payment_method_cd
     type: categorical
   - name: signup_channel_cd
     type: categorical
-  - name: total_segment
-    type: categorical
-  - name: created_ts
+  - name: cancelled_dt
     type: time
     type_params:
       time_granularity: day
@@ -45,63 +45,63 @@ semantic_models:
     type_params:
       time_granularity: day
   measures:
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
-  - name: api_calls
-    description: API calls made in the period
+  - name: tax_amt
+    description: Tax on the invoice, USD
     agg: sum
-    expr: api_calls
-  - name: gross_margin_pct
-    description: Gross margin percentage on the account
-    agg: average
-    expr: gross_margin_pct
-  - name: peak_seats
-    description: Highest number of seats active in the period
-    agg: max
-    expr: peak_seats
-  - name: arr_amt
-    description: Annualised recurring revenue, USD
+    expr: tax_amt
+  - name: num_licenses
+    description: Licenses issued
     agg: sum
-    expr: arr_amt
-  - name: discount_amt
-    description: Discount applied, USD
-    agg: sum
-    expr: discount_amt
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
-  - name: payment_attempts
-    description: Payment attempts made
-    agg: sum
-    expr: payment_attempts
-  - name: seat_qty
-    description: Seats billed
-    agg: sum
-    expr: seat_qty
+    expr: num_licenses
   - name: payer_ref
     description: Hashed ID of the payer, always populated; analysts count distinct payers from it
     agg: count_distinct
     expr: payer_ref
-  - name: min_commit_units
-    description: Minimum committed usage units in the contract
-    agg: min
-    expr: min_commit_units
+  - name: contract_value
+    description: Contract value, USD
+    agg: sum
+    expr: contract_value
   - name: overage_cost
     description: Overage charge, USD
     agg: sum
     expr: overage_cost
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: amount_due
+    description: Amount due on the invoice, USD
+    agg: sum
+    expr: amount_due
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: amount_paid
+    description: Amount paid so far, USD
+    agg: sum
+    expr: amount_paid
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: num_integrations
+    description: Integrations enabled
+    agg: sum
+    expr: num_integrations
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: churn_rate
+    description: Account's modelled probability of churning (0-1)
+    agg: average
+    expr: churn_rate
+  - name: base_price
+    description: Base plan price, USD
+    agg: average
+    expr: base_price
   - name: refund_amt
     description: Refunds issued, USD
     agg: sum
     expr: refund_amt
-  - name: unit_price
-    description: Price per seat per period, USD
-    agg: average
-    expr: unit_price
-  - name: days_to_pay
-    description: Days from invoice to payment
-    agg: average
-    expr: days_to_pay

@@ -10,59 +10,29 @@
       "comment": "Unique identifier of the dunning event row"
     },
     {
-      "name": "renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal"
+      "name": "account_id",
+      "type": "string",
+      "comment": "Reference to the customer account"
     },
     {
-      "name": "usage_units",
+      "name": "cac",
       "type": "decimal",
-      "comment": "Metered usage units consumed"
+      "comment": "Customer acquisition cost attributed to the account, USD"
     },
     {
-      "name": "tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code"
-    },
-    {
-      "name": "invoice_total",
+      "name": "discount_amt",
       "type": "decimal",
-      "comment": "Total invoiced, USD"
+      "comment": "Discount applied, USD"
     },
     {
-      "name": "org_id",
+      "name": "region_cd",
       "type": "string",
-      "comment": "Reference to the parent organisation"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Account spend segment label"
-    },
-    {
-      "name": "api_calls",
-      "type": "integer",
-      "comment": "API calls made in the period"
+      "comment": "Billing region code"
     },
     {
       "name": "trial_start_dt",
       "type": "date",
       "comment": "Date the trial began"
-    },
-    {
-      "name": "invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice"
-    },
-    {
-      "name": "seat_utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of purchased seats in active use"
-    },
-    {
-      "name": "payment_ref",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it"
     },
     {
       "name": "dunning_stage",
@@ -75,9 +45,29 @@
       "comment": "Seats billed"
     },
     {
-      "name": "price_tier",
+      "name": "num_integrations",
+      "type": "integer",
+      "comment": "Integrations enabled"
+    },
+    {
+      "name": "size",
       "type": "string",
-      "comment": "Price book tier label"
+      "comment": "Company size label (small, mid, large)"
+    },
+    {
+      "name": "peak_seats",
+      "type": "integer",
+      "comment": "Highest number of seats active in the period"
+    },
+    {
+      "name": "proration_factor",
+      "type": "decimal",
+      "comment": "Share of the period billed after proration (0-1)"
+    },
+    {
+      "name": "churn_reason_cd",
+      "type": "string",
+      "comment": "Reason code recorded at cancellation"
     },
     {
       "name": "dunning_cnt",
@@ -85,24 +75,49 @@
       "comment": "Dunning notices sent"
     },
     {
-      "name": "discount_amt",
-      "type": "decimal",
-      "comment": "Discount applied, USD"
-    },
-    {
-      "name": "subscription_id",
+      "name": "payment_ref",
       "type": "string",
-      "comment": "Reference to the subscription"
+      "comment": "Populated when payment succeeded; analysts count successful payments from it"
     },
     {
-      "name": "subtotal_amount",
+      "name": "amount_due",
       "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD"
+      "comment": "Amount due on the invoice, USD"
     },
     {
-      "name": "plan_tier",
+      "name": "price_tier",
       "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
+      "comment": "Price book tier label"
+    },
+    {
+      "name": "invoice_id",
+      "type": "string",
+      "comment": "Reference to the related invoice"
+    },
+    {
+      "name": "period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Invoice size band label"
+    },
+    {
+      "name": "invoice_total",
+      "type": "decimal",
+      "comment": "Total invoiced, USD"
+    },
+    {
+      "name": "plan_id",
+      "type": "string",
+      "comment": "Reference to the subscribed plan"
+    },
+    {
+      "name": "credit_amount",
+      "type": "decimal",
+      "comment": "Credit issued, USD"
     },
     {
       "name": "payment_method_cd",
@@ -110,29 +125,14 @@
       "comment": "Payment method code"
     },
     {
-      "name": "storage_gb",
-      "type": "decimal",
-      "comment": "Storage used in GB"
-    },
-    {
-      "name": "days_to_pay",
-      "type": "decimal",
-      "comment": "Days from invoice to payment"
-    },
-    {
-      "name": "ltv",
-      "type": "decimal",
-      "comment": "Predicted account lifetime value, USD"
-    },
-    {
-      "name": "batch_num",
+      "name": "tax_cd",
       "type": "string",
-      "comment": "Billing run label, used only for grouping rows"
+      "comment": "Tax treatment code"
     },
     {
-      "name": "churn_reason_cd",
-      "type": "string",
-      "comment": "Reason code recorded at cancellation"
+      "name": "amount_paid",
+      "type": "decimal",
+      "comment": "Amount paid so far, USD"
     }
   ]
 }

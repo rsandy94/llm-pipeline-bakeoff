@@ -10,74 +10,9 @@
       "comment": "Unique identifier of the claim row"
     },
     {
-      "name": "price_tier",
+      "name": "region_cd",
       "type": "string",
-      "comment": "Contract price tier label (bronze, silver, gold)"
-    },
-    {
-      "name": "scan_ts",
-      "type": "timestamp",
-      "comment": "When the latest scan happened"
-    },
-    {
-      "name": "fuel_surcharge_amt",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD"
-    },
-    {
-      "name": "utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of hub capacity used"
-    },
-    {
-      "name": "dwell_hrs",
-      "type": "decimal",
-      "comment": "Hours the shipment waited at a hub"
-    },
-    {
-      "name": "route_id",
-      "type": "string",
-      "comment": "Reference to the planned route"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Handling priority label"
-    },
-    {
-      "name": "temp_min_c",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius"
-    },
-    {
-      "name": "piece_qty",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code billed for the shipment"
-    },
-    {
-      "name": "dest_country_cd",
-      "type": "string",
-      "comment": "Destination country code"
-    },
-    {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "lead_time_hrs",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup"
-    },
-    {
-      "name": "scan_cnt",
-      "type": "integer",
-      "comment": "Number of scans recorded"
+      "comment": "Operating region code"
     },
     {
       "name": "vehicle_id",
@@ -85,14 +20,79 @@
       "comment": "Reference to the vehicle used"
     },
     {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows"
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
     },
     {
-      "name": "claim_ref",
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue earned on the shipment, USD"
+    },
+    {
+      "name": "shipper_id",
       "type": "string",
-      "comment": "Populated when a claim was filed; analysts count claims from it"
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "claim_amount",
+      "type": "decimal",
+      "comment": "Amount claimed for loss or damage, USD"
+    },
+    {
+      "name": "package_count",
+      "type": "integer",
+      "comment": "Number of packages"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Contract price tier label (bronze, silver, gold)"
+    },
+    {
+      "name": "base_price",
+      "type": "decimal",
+      "comment": "Quoted base price for the lane, USD"
+    },
+    {
+      "name": "total_pieces",
+      "type": "integer",
+      "comment": "Total pieces in the shipment"
+    },
+    {
+      "name": "revenue_per_km",
+      "type": "decimal",
+      "comment": "Revenue earned per km on the leg, USD"
     }
   ]
 }

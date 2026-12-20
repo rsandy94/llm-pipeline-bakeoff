@@ -10,41 +10,6 @@
       "comment": "Unique identifier of the route performance row"
     },
     {
-      "name": "pkg_type_cd",
-      "type": "string",
-      "comment": "Package type code"
-    },
-    {
-      "name": "dest_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment ends"
-    },
-    {
-      "name": "lead_time_hrs",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup"
-    },
-    {
-      "name": "temp_max_c",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius"
-    },
-    {
-      "name": "vehicle_id",
-      "type": "string",
-      "comment": "Reference to the vehicle used"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Shipment status code"
-    },
-    {
-      "name": "service_level_cd",
-      "type": "string",
-      "comment": "Service level code (economy, standard, express)"
-    },
-    {
       "name": "delay_mins",
       "type": "decimal",
       "comment": "Minutes late versus the plan"
@@ -55,59 +20,9 @@
       "comment": "Declared shipment size band label"
     },
     {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "equip_size",
+      "name": "vehicle_id",
       "type": "string",
-      "comment": "Container size label (20ft, 40ft)"
-    },
-    {
-      "name": "hazmat_flg",
-      "type": "boolean",
-      "comment": "True when the shipment carries hazardous material"
-    },
-    {
-      "name": "origin_country_cd",
-      "type": "string",
-      "comment": "Origin country code"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows"
-    },
-    {
-      "name": "total_weight_kg",
-      "type": "decimal",
-      "comment": "Gross weight in kg"
-    },
-    {
-      "name": "driver_id",
-      "type": "string",
-      "comment": "Reference to the driver assigned"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Handling priority label"
-    },
-    {
-      "name": "arrived_dt",
-      "type": "date",
-      "comment": "Date the shipment arrived at the destination hub"
-    },
-    {
-      "name": "transit_days",
-      "type": "decimal",
-      "comment": "Days in transit"
-    },
-    {
-      "name": "damage_cnt",
-      "type": "integer",
-      "comment": "Pieces reported damaged"
+      "comment": "Reference to the vehicle used"
     },
     {
       "name": "dest_country_cd",
@@ -115,59 +30,19 @@
       "comment": "Destination country code"
     },
     {
-      "name": "base_rate_amount",
-      "type": "decimal",
-      "comment": "Base rate charged, USD"
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
     },
     {
-      "name": "fuel_l",
-      "type": "decimal",
-      "comment": "Fuel used in litres"
-    },
-    {
-      "name": "customs_cleared_dt",
-      "type": "date",
-      "comment": "Date customs clearance completed"
-    },
-    {
-      "name": "fuel_surcharge_amt",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD"
-    },
-    {
-      "name": "stop_cnt",
+      "name": "total_pieces",
       "type": "integer",
-      "comment": "Number of intermediate stops"
+      "comment": "Total pieces in the shipment"
     },
     {
-      "name": "avg_speed_kmh",
-      "type": "decimal",
-      "comment": "Mean speed over the leg in km/h"
-    },
-    {
-      "name": "mode_cd",
+      "name": "origin_hub_id",
       "type": "string",
-      "comment": "Transport mode code (air, sea, road, rail)"
-    },
-    {
-      "name": "driver_ref",
-      "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
-    },
-    {
-      "name": "price_tier",
-      "type": "string",
-      "comment": "Contract price tier label (bronze, silver, gold)"
-    },
-    {
-      "name": "scan_cnt",
-      "type": "integer",
-      "comment": "Number of scans recorded"
-    },
-    {
-      "name": "revenue_per_km",
-      "type": "decimal",
-      "comment": "Revenue earned per km on the leg, USD"
+      "comment": "Reference to the hub where the shipment started"
     },
     {
       "name": "declared_value",
@@ -175,34 +50,24 @@
       "comment": "Customs declared value of the goods, USD"
     },
     {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
       "name": "incoterm_cd",
       "type": "string",
       "comment": "Incoterm code of the contract"
     },
     {
-      "name": "carrier_id",
+      "name": "goods_value",
+      "type": "decimal",
+      "comment": "Value of the goods carried, USD"
+    },
+    {
+      "name": "equip_size",
       "type": "string",
-      "comment": "Reference to the carrier moving the shipment"
-    },
-    {
-      "name": "piece_qty",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment"
-    },
-    {
-      "name": "utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of hub capacity used"
-    },
-    {
-      "name": "distance_km",
-      "type": "decimal",
-      "comment": "Distance travelled in km"
-    },
-    {
-      "name": "delivery_ts",
-      "type": "timestamp",
-      "comment": "When the shipment was delivered"
+      "comment": "Container size label (20ft, 40ft)"
     },
     {
       "name": "freight_cost",
@@ -210,9 +75,144 @@
       "comment": "Freight charge billed, USD"
     },
     {
+      "name": "base_rate_amount",
+      "type": "decimal",
+      "comment": "Base rate charged, USD"
+    },
+    {
+      "name": "pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code"
+    },
+    {
+      "name": "pallet_count",
+      "type": "integer",
+      "comment": "Number of pallets"
+    },
+    {
+      "name": "fuel_surcharge_amt",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD"
+    },
+    {
+      "name": "package_count",
+      "type": "integer",
+      "comment": "Number of packages"
+    },
+    {
+      "name": "exception_cd",
+      "type": "string",
+      "comment": "Exception code recorded on the leg, if any"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "num_scans",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "delivery_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was delivered"
+    },
+    {
       "name": "handoffs",
       "type": "integer",
       "comment": "Number of hub handoffs"
+    },
+    {
+      "name": "handling_cost",
+      "type": "decimal",
+      "comment": "Hub handling cost, USD"
+    },
+    {
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    },
+    {
+      "name": "pickup_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was picked up"
+    },
+    {
+      "name": "avg_stop_mins",
+      "type": "decimal",
+      "comment": "Mean minutes spent per stop"
+    },
+    {
+      "name": "departed_dt",
+      "type": "date",
+      "comment": "Date the shipment departed the origin hub"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Operating region code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
+    },
+    {
+      "name": "accessorial_amount",
+      "type": "decimal",
+      "comment": "Accessorial charges billed, USD"
+    },
+    {
+      "name": "driver_id",
+      "type": "string",
+      "comment": "Reference to the driver assigned"
+    },
+    {
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue earned on the shipment, USD"
+    },
+    {
+      "name": "temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label"
+    },
+    {
+      "name": "total_charge",
+      "type": "decimal",
+      "comment": "Total billed for the shipment, USD"
     }
   ]
 }

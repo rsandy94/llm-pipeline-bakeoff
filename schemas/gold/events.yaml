@@ -8,48 +8,48 @@ semantic_models:
   - name: event
     type: primary
     expr: event_id
-  - name: page
+  - name: device
     type: foreign
-    expr: page_id
+    expr: device_id
   dimensions:
-  - name: experiment_arm
+  - name: browser_cd
     type: categorical
-  - name: country_cd
+  - name: value_bucket
     type: categorical
-  - name: batch_num
+  - name: utm_medium_cd
     type: categorical
-  - name: consent_cd
+  - name: amount_band
     type: categorical
   - name: session_end_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: min_fps
-    description: Lowest frames per second observed
-    agg: min
-    expr: min_fps
-  - name: error_ref
-    description: Populated when an error occurred; analysts count errors from it
-    agg: count
-    expr: error_ref
-  - name: avg_latency_ms
-    description: Mean network latency in ms
+  - name: scroll_depth_pct
+    description: Percentage of the page scrolled
     agg: average
-    expr: avg_latency_ms
-  - name: total_events
-    description: Events seen in the session
+    expr: scroll_depth_pct
+  - name: load_ms
+    description: Page or screen load time in ms
+    agg: average
+    expr: load_ms
+  - name: message_count
+    description: Messages sent
     agg: sum
-    expr: total_events
-  - name: error_cnt
-    description: Errors recorded
+    expr: message_count
+  - name: compute_cost
+    description: Compute cost of serving the event, USD
     agg: sum
-    expr: error_cnt
-  - name: visitor_ref
-    description: Hashed visitor ID, always populated; analysts count unique visitors from it
-    agg: count_distinct
-    expr: visitor_ref
-  - name: frames_dropped
-    description: Frames dropped while rendering
+    expr: compute_cost
+  - name: session_count
+    description: Sessions recorded
     agg: sum
-    expr: frames_dropped
+    expr: session_count
+  - name: bytes_sent
+    description: Bytes sent by the client
+    agg: sum
+    expr: bytes_sent
+  - name: qty_removed
+    description: Items removed from the cart
+    agg: sum
+    expr: qty_removed

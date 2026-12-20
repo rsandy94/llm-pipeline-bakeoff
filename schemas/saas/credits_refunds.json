@@ -10,54 +10,14 @@
       "comment": "Unique identifier of the credits refund row"
     },
     {
-      "name": "plan_tier",
+      "name": "churn_reason_cd",
       "type": "string",
-      "comment": "Plan tier label (free, pro, enterprise)"
+      "comment": "Reason code recorded at cancellation"
     },
     {
-      "name": "size",
-      "type": "string",
-      "comment": "Company size label (small, mid, large)"
-    },
-    {
-      "name": "proration_factor",
+      "name": "usage_units",
       "type": "decimal",
-      "comment": "Share of the period billed after proration (0-1)"
-    },
-    {
-      "name": "arr_amt",
-      "type": "decimal",
-      "comment": "Annualised recurring revenue, USD"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Record status code"
-    },
-    {
-      "name": "churn_rate",
-      "type": "decimal",
-      "comment": "Account's modelled probability of churning (0-1)"
-    },
-    {
-      "name": "renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Customer-side cost center code on the invoice"
-    },
-    {
-      "name": "subscription_id",
-      "type": "string",
-      "comment": "Reference to the subscription"
-    },
-    {
-      "name": "discount_amt",
-      "type": "decimal",
-      "comment": "Discount applied, USD"
+      "comment": "Metered usage units consumed"
     },
     {
       "name": "industry_cd",
@@ -65,9 +25,54 @@
       "comment": "Industry code of the account"
     },
     {
-      "name": "paid_ts",
-      "type": "timestamp",
-      "comment": "When payment was received"
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Record status code"
+    },
+    {
+      "name": "is_trial_flg",
+      "type": "boolean",
+      "comment": "True while the account is on a trial"
+    },
+    {
+      "name": "cancelled_dt",
+      "type": "date",
+      "comment": "Date the subscription was cancelled"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied, USD"
+    },
+    {
+      "name": "amount_due",
+      "type": "decimal",
+      "comment": "Amount due on the invoice, USD"
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "comment": "Price per seat per period, USD"
+    },
+    {
+      "name": "base_price",
+      "type": "decimal",
+      "comment": "Base plan price, USD"
+    },
+    {
+      "name": "seat_qty",
+      "type": "integer",
+      "comment": "Seats billed"
+    },
+    {
+      "name": "total_credits",
+      "type": "decimal",
+      "comment": "Total credits granted to the account, USD"
+    },
+    {
+      "name": "overage_cost",
+      "type": "decimal",
+      "comment": "Overage charge, USD"
     },
     {
       "name": "plan_id",
@@ -75,44 +80,39 @@
       "comment": "Reference to the subscribed plan"
     },
     {
-      "name": "gross_margin_pct",
-      "type": "decimal",
-      "comment": "Gross margin percentage on the account"
-    },
-    {
-      "name": "nrr_pct",
-      "type": "decimal",
-      "comment": "Net revenue retention percentage for the account"
-    },
-    {
-      "name": "total_segment",
+      "name": "invoice_id",
       "type": "string",
-      "comment": "Account spend segment label"
+      "comment": "Reference to the related invoice"
     },
     {
-      "name": "discount_pct",
+      "name": "tax_cd",
+      "type": "string",
+      "comment": "Tax treatment code"
+    },
+    {
+      "name": "paid_ts",
+      "type": "timestamp",
+      "comment": "When payment was received"
+    },
+    {
+      "name": "contract_value",
       "type": "decimal",
-      "comment": "Discount percentage applied"
+      "comment": "Contract value, USD"
     },
     {
-      "name": "payer_ref",
+      "name": "total_seats",
+      "type": "integer",
+      "comment": "Total seats provisioned"
+    },
+    {
+      "name": "signup_channel_cd",
       "type": "string",
-      "comment": "Hashed ID of the payer, always populated; analysts count distinct payers from it"
+      "comment": "Channel code through which the account signed up"
     },
     {
-      "name": "billing_cycle_cd",
+      "name": "size",
       "type": "string",
-      "comment": "Billing cycle code (monthly, annual)"
-    },
-    {
-      "name": "credit_amt",
-      "type": "decimal",
-      "comment": "Credits issued, USD"
-    },
-    {
-      "name": "payment_ref",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it"
+      "comment": "Company size label (small, mid, large)"
     }
   ]
 }

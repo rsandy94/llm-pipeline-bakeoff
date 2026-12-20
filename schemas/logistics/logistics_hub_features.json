@@ -10,474 +10,9 @@
       "comment": "Entity key; one row per hub"
     },
     {
-      "name": "utilization_pct_7d",
+      "name": "toll_cost",
       "type": "decimal",
-      "comment": "Percentage of hub capacity used (trailing 7 days)"
-    },
-    {
-      "name": "stop_cnt",
-      "type": "integer",
-      "comment": "Number of intermediate stops"
-    },
-    {
-      "name": "on_time_rate_90d",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1) (trailing 90 days)"
-    },
-    {
-      "name": "piece_qty_30d",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment (trailing 30 days)"
-    },
-    {
-      "name": "transit_days",
-      "type": "decimal",
-      "comment": "Days in transit"
-    },
-    {
-      "name": "prev_priority",
-      "type": "string",
-      "comment": "Handling priority label (previous)"
-    },
-    {
-      "name": "lead_time_hrs",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup"
-    },
-    {
-      "name": "prev_price_tier",
-      "type": "string",
-      "comment": "Contract price tier label (bronze, silver, gold) (previous)"
-    },
-    {
-      "name": "temp_min_c_180d",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius (trailing 180 days)"
-    },
-    {
-      "name": "customs_cleared_dt",
-      "type": "date",
-      "comment": "Date customs clearance completed"
-    },
-    {
-      "name": "delay_mins_90d",
-      "type": "decimal",
-      "comment": "Minutes late versus the plan (trailing 90 days)"
-    },
-    {
-      "name": "fuel_surcharge_amt_90d",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD (trailing 90 days)"
-    },
-    {
-      "name": "transit_days_90d",
-      "type": "decimal",
-      "comment": "Days in transit (trailing 90 days)"
-    },
-    {
-      "name": "prev_total_segment",
-      "type": "string",
-      "comment": "Shipper volume segment label (previous)"
-    },
-    {
-      "name": "temp_min_c",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius"
-    },
-    {
-      "name": "dest_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment ends"
-    },
-    {
-      "name": "service_level_cd",
-      "type": "string",
-      "comment": "Service level code (economy, standard, express)"
-    },
-    {
-      "name": "co2_kg_90d",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg (trailing 90 days)"
-    },
-    {
-      "name": "base_rate_amount_90d",
-      "type": "decimal",
-      "comment": "Base rate charged, USD (trailing 90 days)"
-    },
-    {
-      "name": "handoffs_90d",
-      "type": "integer",
-      "comment": "Number of hub handoffs (trailing 90 days)"
-    },
-    {
-      "name": "prev_batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows (previous)"
-    },
-    {
-      "name": "fuel_l_7d",
-      "type": "decimal",
-      "comment": "Fuel used in litres (trailing 7 days)"
-    },
-    {
-      "name": "parent_dest_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment ends (parent)"
-    },
-    {
-      "name": "base_rate_amount_30d",
-      "type": "decimal",
-      "comment": "Base rate charged, USD (trailing 30 days)"
-    },
-    {
-      "name": "claim_ref_7d",
-      "type": "string",
-      "comment": "Populated when a claim was filed; analysts count claims from it (trailing 7 days)"
-    },
-    {
-      "name": "first_equip_size",
-      "type": "string",
-      "comment": "Container size label (20ft, 40ft) (first recorded)"
-    },
-    {
-      "name": "parent_driver_id",
-      "type": "string",
-      "comment": "Reference to the driver assigned (parent)"
-    },
-    {
-      "name": "parent_origin_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment started (parent)"
-    },
-    {
-      "name": "carrier_id",
-      "type": "string",
-      "comment": "Reference to the carrier moving the shipment"
-    },
-    {
-      "name": "declared_value",
-      "type": "decimal",
-      "comment": "Customs declared value of the goods, USD"
-    },
-    {
-      "name": "driver_ref_7d",
-      "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it (trailing 7 days)"
-    },
-    {
-      "name": "utilization_pct",
-      "type": "decimal",
-      "comment": "Percentage of hub capacity used"
-    },
-    {
-      "name": "stop_cnt_90d",
-      "type": "integer",
-      "comment": "Number of intermediate stops (trailing 90 days)"
-    },
-    {
-      "name": "first_sum_insured_band",
-      "type": "string",
-      "comment": "Insured sum band label (first recorded)"
-    },
-    {
-      "name": "cube_m3_30d",
-      "type": "decimal",
-      "comment": "Volume in cubic metres (trailing 30 days)"
-    },
-    {
-      "name": "container_id",
-      "type": "string",
-      "comment": "Reference to the container carrying the load"
-    },
-    {
-      "name": "route_id",
-      "type": "string",
-      "comment": "Reference to the planned route"
-    },
-    {
-      "name": "claim_ref",
-      "type": "string",
-      "comment": "Populated when a claim was filed; analysts count claims from it"
-    },
-    {
-      "name": "origin_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment started"
-    },
-    {
-      "name": "avg_speed_kmh",
-      "type": "decimal",
-      "comment": "Mean speed over the leg in km/h"
-    },
-    {
-      "name": "utilization_pct_90d",
-      "type": "decimal",
-      "comment": "Percentage of hub capacity used (trailing 90 days)"
-    },
-    {
-      "name": "first_temperature_class",
-      "type": "string",
-      "comment": "Temperature control class label (first recorded)"
-    },
-    {
-      "name": "freight_cost_90d",
-      "type": "decimal",
-      "comment": "Freight charge billed, USD (trailing 90 days)"
-    },
-    {
-      "name": "first_price_tier",
-      "type": "string",
-      "comment": "Contract price tier label (bronze, silver, gold) (first recorded)"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Shipment status code"
-    },
-    {
-      "name": "piece_qty_7d",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment (trailing 7 days)"
-    },
-    {
-      "name": "fuel_surcharge_amt",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD"
-    },
-    {
-      "name": "fuel_l",
-      "type": "decimal",
-      "comment": "Fuel used in litres"
-    },
-    {
-      "name": "first_service_level_cd",
-      "type": "string",
-      "comment": "Service level code (economy, standard, express) (first recorded)"
-    },
-    {
-      "name": "claim_ref_90d",
-      "type": "string",
-      "comment": "Populated when a claim was filed; analysts count claims from it (trailing 90 days)"
-    },
-    {
-      "name": "first_batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows (first recorded)"
-    },
-    {
-      "name": "temp_max_c_7d",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius (trailing 7 days)"
-    },
-    {
-      "name": "departed_dt",
-      "type": "date",
-      "comment": "Date the shipment departed the origin hub"
-    },
-    {
-      "name": "dwell_hrs_7d",
-      "type": "decimal",
-      "comment": "Hours the shipment waited at a hub (trailing 7 days)"
-    },
-    {
-      "name": "incoterm_cd",
-      "type": "string",
-      "comment": "Incoterm code of the contract"
-    },
-    {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "first_hazmat_flg",
-      "type": "boolean",
-      "comment": "True when the shipment carries hazardous material (first recorded)"
-    },
-    {
-      "name": "on_time_rate_30d",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1) (trailing 30 days)"
-    },
-    {
-      "name": "freight_cost_7d",
-      "type": "decimal",
-      "comment": "Freight charge billed, USD (trailing 7 days)"
-    },
-    {
-      "name": "fuel_surcharge_amt_7d",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD (trailing 7 days)"
-    },
-    {
-      "name": "equip_size",
-      "type": "string",
-      "comment": "Container size label (20ft, 40ft)"
-    },
-    {
-      "name": "parent_vehicle_id",
-      "type": "string",
-      "comment": "Reference to the vehicle used (parent)"
-    },
-    {
-      "name": "freight_cost_30d",
-      "type": "decimal",
-      "comment": "Freight charge billed, USD (trailing 30 days)"
-    },
-    {
-      "name": "first_priority",
-      "type": "string",
-      "comment": "Handling priority label (first recorded)"
-    },
-    {
-      "name": "utilization_pct_30d",
-      "type": "decimal",
-      "comment": "Percentage of hub capacity used (trailing 30 days)"
-    },
-    {
-      "name": "revenue_per_km_7d",
-      "type": "decimal",
-      "comment": "Revenue earned per km on the leg, USD (trailing 7 days)"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Handling priority label"
-    },
-    {
-      "name": "temp_max_c_180d",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius (trailing 180 days)"
-    },
-    {
-      "name": "declared_value_7d",
-      "type": "decimal",
-      "comment": "Customs declared value of the goods, USD (trailing 7 days)"
-    },
-    {
-      "name": "scan_ts",
-      "type": "timestamp",
-      "comment": "When the latest scan happened"
-    },
-    {
-      "name": "scan_cnt",
-      "type": "integer",
-      "comment": "Number of scans recorded"
-    },
-    {
-      "name": "total_weight_kg_90d",
-      "type": "decimal",
-      "comment": "Gross weight in kg (trailing 90 days)"
-    },
-    {
-      "name": "first_customs_cleared_dt",
-      "type": "date",
-      "comment": "Date customs clearance completed (first)"
-    },
-    {
-      "name": "customs_duty_amt_90d",
-      "type": "decimal",
-      "comment": "Customs duty paid, USD (trailing 90 days)"
-    },
-    {
-      "name": "handoffs_30d",
-      "type": "integer",
-      "comment": "Number of hub handoffs (trailing 30 days)"
-    },
-    {
-      "name": "cube_m3_90d",
-      "type": "decimal",
-      "comment": "Volume in cubic metres (trailing 90 days)"
-    },
-    {
-      "name": "lead_time_hrs_7d",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup (trailing 7 days)"
-    },
-    {
-      "name": "first_exception_cd",
-      "type": "string",
-      "comment": "Exception code recorded on the leg, if any (first recorded)"
-    },
-    {
-      "name": "revenue_per_km",
-      "type": "decimal",
-      "comment": "Revenue earned per km on the leg, USD"
-    },
-    {
-      "name": "damage_cnt_90d",
-      "type": "integer",
-      "comment": "Pieces reported damaged (trailing 90 days)"
-    },
-    {
-      "name": "piece_qty_90d",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment (trailing 90 days)"
-    },
-    {
-      "name": "first_departed_dt",
-      "type": "date",
-      "comment": "Date the shipment departed the origin hub (first)"
-    },
-    {
-      "name": "exception_cd",
-      "type": "string",
-      "comment": "Exception code recorded on the leg, if any"
-    },
-    {
-      "name": "scan_cnt_30d",
-      "type": "integer",
-      "comment": "Number of scans recorded (trailing 30 days)"
-    },
-    {
-      "name": "prev_hazmat_flg",
-      "type": "boolean",
-      "comment": "True when the shipment carries hazardous material (previous)"
-    },
-    {
-      "name": "prev_origin_country_cd",
-      "type": "string",
-      "comment": "Origin country code (previous)"
-    },
-    {
-      "name": "total_weight_kg_30d",
-      "type": "decimal",
-      "comment": "Gross weight in kg (trailing 30 days)"
-    },
-    {
-      "name": "declared_value_30d",
-      "type": "decimal",
-      "comment": "Customs declared value of the goods, USD (trailing 30 days)"
-    },
-    {
-      "name": "stop_cnt_7d",
-      "type": "integer",
-      "comment": "Number of intermediate stops (trailing 7 days)"
-    },
-    {
-      "name": "prev_incoterm_cd",
-      "type": "string",
-      "comment": "Incoterm code of the contract (previous)"
-    },
-    {
-      "name": "driver_id",
-      "type": "string",
-      "comment": "Reference to the driver assigned"
-    },
-    {
-      "name": "arrived_dt",
-      "type": "date",
-      "comment": "Date the shipment arrived at the destination hub"
-    },
-    {
-      "name": "delay_mins_7d",
-      "type": "decimal",
-      "comment": "Minutes late versus the plan (trailing 7 days)"
-    },
-    {
-      "name": "dwell_hrs",
-      "type": "decimal",
-      "comment": "Hours the shipment waited at a hub"
+      "comment": "Road tolls paid, USD"
     },
     {
       "name": "piece_qty",
@@ -485,329 +20,9 @@
       "comment": "Number of pieces in the shipment"
     },
     {
-      "name": "sum_insured_band",
-      "type": "string",
-      "comment": "Insured sum band label"
-    },
-    {
-      "name": "temp_min_c_90d",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius (trailing 90 days)"
-    },
-    {
-      "name": "lead_time_hrs_30d",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup (trailing 30 days)"
-    },
-    {
-      "name": "parent_shipper_id",
-      "type": "string",
-      "comment": "Reference to the shipping customer (parent)"
-    },
-    {
-      "name": "customs_duty_amt_7d",
-      "type": "decimal",
-      "comment": "Customs duty paid, USD (trailing 7 days)"
-    },
-    {
-      "name": "total_weight_kg_7d",
-      "type": "decimal",
-      "comment": "Gross weight in kg (trailing 7 days)"
-    },
-    {
-      "name": "distance_km_7d",
-      "type": "decimal",
-      "comment": "Distance travelled in km (trailing 7 days)"
-    },
-    {
-      "name": "transit_days_30d",
-      "type": "decimal",
-      "comment": "Days in transit (trailing 30 days)"
-    },
-    {
-      "name": "total_weight_kg",
-      "type": "decimal",
-      "comment": "Gross weight in kg"
-    },
-    {
-      "name": "damage_cnt_30d",
+      "name": "qty_loaded_30d",
       "type": "integer",
-      "comment": "Pieces reported damaged (trailing 30 days)"
-    },
-    {
-      "name": "shipper_id",
-      "type": "string",
-      "comment": "Reference to the shipping customer"
-    },
-    {
-      "name": "distance_km_30d",
-      "type": "decimal",
-      "comment": "Distance travelled in km (trailing 30 days)"
-    },
-    {
-      "name": "cube_m3",
-      "type": "decimal",
-      "comment": "Volume in cubic metres"
-    },
-    {
-      "name": "delivery_ts",
-      "type": "timestamp",
-      "comment": "When the shipment was delivered"
-    },
-    {
-      "name": "hazmat_flg",
-      "type": "boolean",
-      "comment": "True when the shipment carries hazardous material"
-    },
-    {
-      "name": "fuel_surcharge_amt_30d",
-      "type": "decimal",
-      "comment": "Fuel surcharge billed, USD (trailing 30 days)"
-    },
-    {
-      "name": "prev_dest_country_cd",
-      "type": "string",
-      "comment": "Destination country code (previous)"
-    },
-    {
-      "name": "dest_country_cd",
-      "type": "string",
-      "comment": "Destination country code"
-    },
-    {
-      "name": "prev_status_cd",
-      "type": "string",
-      "comment": "Shipment status code (previous)"
-    },
-    {
-      "name": "temp_min_c_30d",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius (trailing 30 days)"
-    },
-    {
-      "name": "temp_min_c_7d",
-      "type": "decimal",
-      "comment": "Lowest temperature recorded in transit, Celsius (trailing 7 days)"
-    },
-    {
-      "name": "co2_kg_7d",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg (trailing 7 days)"
-    },
-    {
-      "name": "prev_temperature_class",
-      "type": "string",
-      "comment": "Temperature control class label (previous)"
-    },
-    {
-      "name": "base_rate_amount",
-      "type": "decimal",
-      "comment": "Base rate charged, USD"
-    },
-    {
-      "name": "prev_region_cd",
-      "type": "string",
-      "comment": "Operating region code (previous)"
-    },
-    {
-      "name": "avg_speed_kmh_90d",
-      "type": "decimal",
-      "comment": "Mean speed over the leg in km/h (trailing 90 days)"
-    },
-    {
-      "name": "prev_amount_band",
-      "type": "string",
-      "comment": "Declared shipment size band label (previous)"
-    },
-    {
-      "name": "region_cd",
-      "type": "string",
-      "comment": "Operating region code"
-    },
-    {
-      "name": "declared_value_90d",
-      "type": "decimal",
-      "comment": "Customs declared value of the goods, USD (trailing 90 days)"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code billed for the shipment"
-    },
-    {
-      "name": "driver_ref_90d",
-      "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it (trailing 90 days)"
-    },
-    {
-      "name": "prev_exception_cd",
-      "type": "string",
-      "comment": "Exception code recorded on the leg, if any (previous)"
-    },
-    {
-      "name": "parent_container_id",
-      "type": "string",
-      "comment": "Reference to the container carrying the load (parent)"
-    },
-    {
-      "name": "handoffs_7d",
-      "type": "integer",
-      "comment": "Number of hub handoffs (trailing 7 days)"
-    },
-    {
-      "name": "damage_cnt",
-      "type": "integer",
-      "comment": "Pieces reported damaged"
-    },
-    {
-      "name": "dwell_hrs_30d",
-      "type": "decimal",
-      "comment": "Hours the shipment waited at a hub (trailing 30 days)"
-    },
-    {
-      "name": "delay_mins_30d",
-      "type": "decimal",
-      "comment": "Minutes late versus the plan (trailing 30 days)"
-    },
-    {
-      "name": "on_time_rate_7d",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1) (trailing 7 days)"
-    },
-    {
-      "name": "avg_speed_kmh_7d",
-      "type": "decimal",
-      "comment": "Mean speed over the leg in km/h (trailing 7 days)"
-    },
-    {
-      "name": "on_time_rate",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1)"
-    },
-    {
-      "name": "distance_km",
-      "type": "decimal",
-      "comment": "Distance travelled in km"
-    },
-    {
-      "name": "mode_cd",
-      "type": "string",
-      "comment": "Transport mode code (air, sea, road, rail)"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Shipper volume segment label"
-    },
-    {
-      "name": "revenue_per_km_90d",
-      "type": "decimal",
-      "comment": "Revenue earned per km on the leg, USD (trailing 90 days)"
-    },
-    {
-      "name": "prev_mode_cd",
-      "type": "string",
-      "comment": "Transport mode code (air, sea, road, rail) (previous)"
-    },
-    {
-      "name": "temp_max_c",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius"
-    },
-    {
-      "name": "customs_duty_amt",
-      "type": "decimal",
-      "comment": "Customs duty paid, USD"
-    },
-    {
-      "name": "scan_cnt_7d",
-      "type": "integer",
-      "comment": "Number of scans recorded (trailing 7 days)"
-    },
-    {
-      "name": "load_factor_30d",
-      "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1) (trailing 30 days)"
-    },
-    {
-      "name": "price_tier",
-      "type": "string",
-      "comment": "Contract price tier label (bronze, silver, gold)"
-    },
-    {
-      "name": "distance_km_90d",
-      "type": "decimal",
-      "comment": "Distance travelled in km (trailing 90 days)"
-    },
-    {
-      "name": "avg_speed_kmh_30d",
-      "type": "decimal",
-      "comment": "Mean speed over the leg in km/h (trailing 30 days)"
-    },
-    {
-      "name": "created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created"
-    },
-    {
-      "name": "prev_service_level_cd",
-      "type": "string",
-      "comment": "Service level code (economy, standard, express) (previous)"
-    },
-    {
-      "name": "load_factor_7d",
-      "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1) (trailing 7 days)"
-    },
-    {
-      "name": "dwell_hrs_90d",
-      "type": "decimal",
-      "comment": "Hours the shipment waited at a hub (trailing 90 days)"
-    },
-    {
-      "name": "prev_sum_insured_band",
-      "type": "string",
-      "comment": "Insured sum band label (previous)"
-    },
-    {
-      "name": "transit_days_7d",
-      "type": "decimal",
-      "comment": "Days in transit (trailing 7 days)"
-    },
-    {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows"
-    },
-    {
-      "name": "fuel_l_90d",
-      "type": "decimal",
-      "comment": "Fuel used in litres (trailing 90 days)"
-    },
-    {
-      "name": "customs_duty_amt_30d",
-      "type": "decimal",
-      "comment": "Customs duty paid, USD (trailing 30 days)"
-    },
-    {
-      "name": "fuel_l_30d",
-      "type": "decimal",
-      "comment": "Fuel used in litres (trailing 30 days)"
-    },
-    {
-      "name": "temp_max_c_90d",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius (trailing 90 days)"
-    },
-    {
-      "name": "prev_equip_size",
-      "type": "string",
-      "comment": "Container size label (20ft, 40ft) (previous)"
-    },
-    {
-      "name": "prev_pkg_type_cd",
-      "type": "string",
-      "comment": "Package type code (previous)"
+      "comment": "Units loaded onto the vehicle (trailing 30 days)"
     },
     {
       "name": "first_pkg_type_cd",
@@ -815,14 +30,139 @@
       "comment": "Package type code (first recorded)"
     },
     {
-      "name": "first_created_ts",
-      "type": "timestamp",
-      "comment": "When the row was created (first)"
+      "name": "hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material"
     },
     {
-      "name": "pkg_type_cd",
+      "name": "fuel_l",
+      "type": "decimal",
+      "comment": "Fuel used in litres"
+    },
+    {
+      "name": "handling_cost_7d",
+      "type": "decimal",
+      "comment": "Hub handling cost, USD (trailing 7 days)"
+    },
+    {
+      "name": "total_volume_m3_7d",
+      "type": "decimal",
+      "comment": "Total volume in cubic metres (trailing 7 days)"
+    },
+    {
+      "name": "cube_m3",
+      "type": "decimal",
+      "comment": "Volume in cubic metres"
+    },
+    {
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
+    },
+    {
+      "name": "base_price",
+      "type": "decimal",
+      "comment": "Quoted base price for the lane, USD"
+    },
+    {
+      "name": "region_cd",
       "type": "string",
-      "comment": "Package type code"
+      "comment": "Operating region code"
+    },
+    {
+      "name": "fuel_surcharge_amt",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD"
+    },
+    {
+      "name": "driver_ref_7d",
+      "type": "string",
+      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it (trailing 7 days)"
+    },
+    {
+      "name": "num_scans",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "goods_value_7d",
+      "type": "decimal",
+      "comment": "Value of the goods carried, USD (trailing 7 days)"
+    },
+    {
+      "name": "weight_total_kg",
+      "type": "decimal",
+      "comment": "Total weight in kg"
+    },
+    {
+      "name": "total_pieces",
+      "type": "integer",
+      "comment": "Total pieces in the shipment"
+    },
+    {
+      "name": "transit_days_7d",
+      "type": "decimal",
+      "comment": "Days in transit (trailing 7 days)"
+    },
+    {
+      "name": "fuel_cost",
+      "type": "decimal",
+      "comment": "Fuel cost for the leg, USD"
+    },
+    {
+      "name": "prev_sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label (previous)"
+    },
+    {
+      "name": "created_ts",
+      "type": "timestamp",
+      "comment": "When the row was created"
+    },
+    {
+      "name": "first_service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express) (first recorded)"
+    },
+    {
+      "name": "damage_cnt",
+      "type": "integer",
+      "comment": "Pieces reported damaged"
+    },
+    {
+      "name": "declared_value",
+      "type": "decimal",
+      "comment": "Customs declared value of the goods, USD"
+    },
+    {
+      "name": "customs_cleared_dt",
+      "type": "date",
+      "comment": "Date customs clearance completed"
+    },
+    {
+      "name": "avg_pallet_wt_kg_7d",
+      "type": "decimal",
+      "comment": "Mean pallet weight in kg (trailing 7 days)"
+    },
+    {
+      "name": "route_id",
+      "type": "string",
+      "comment": "Reference to the planned route"
+    },
+    {
+      "name": "prev_amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label (previous)"
+    },
+    {
+      "name": "container_id",
+      "type": "string",
+      "comment": "Reference to the container carrying the load"
+    },
+    {
+      "name": "prev_exception_cd",
+      "type": "string",
+      "comment": "Exception code recorded on the leg, if any (previous)"
     },
     {
       "name": "vehicle_id",
@@ -830,49 +170,14 @@
       "comment": "Reference to the vehicle used"
     },
     {
-      "name": "lead_time_hrs_90d",
+      "name": "fuel_cost_30d",
       "type": "decimal",
-      "comment": "Hours between booking and pickup (trailing 90 days)"
+      "comment": "Fuel cost for the leg, USD (trailing 30 days)"
     },
     {
-      "name": "prev_cost_center_cd",
-      "type": "string",
-      "comment": "Cost center code billed for the shipment (previous)"
-    },
-    {
-      "name": "cube_m3_7d",
-      "type": "decimal",
-      "comment": "Volume in cubic metres (trailing 7 days)"
-    },
-    {
-      "name": "co2_kg_30d",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg (trailing 30 days)"
-    },
-    {
-      "name": "temperature_class",
-      "type": "string",
-      "comment": "Temperature control class label"
-    },
-    {
-      "name": "damage_cnt_7d",
+      "name": "stop_cnt_7d",
       "type": "integer",
-      "comment": "Pieces reported damaged (trailing 7 days)"
-    },
-    {
-      "name": "delay_mins",
-      "type": "decimal",
-      "comment": "Minutes late versus the plan"
-    },
-    {
-      "name": "base_rate_amount_7d",
-      "type": "decimal",
-      "comment": "Base rate charged, USD (trailing 7 days)"
-    },
-    {
-      "name": "amount_band",
-      "type": "string",
-      "comment": "Declared shipment size band label"
+      "comment": "Number of intermediate stops (trailing 7 days)"
     },
     {
       "name": "origin_country_cd",
@@ -880,44 +185,29 @@
       "comment": "Origin country code"
     },
     {
-      "name": "driver_ref_30d",
+      "name": "claim_ref_7d",
       "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it (trailing 30 days)"
+      "comment": "Populated when a claim was filed; analysts count claims from it (trailing 7 days)"
     },
     {
-      "name": "temp_max_c_30d",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius (trailing 30 days)"
-    },
-    {
-      "name": "freight_cost",
-      "type": "decimal",
-      "comment": "Freight charge billed, USD"
-    },
-    {
-      "name": "load_factor_90d",
-      "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1) (trailing 90 days)"
-    },
-    {
-      "name": "load_factor",
-      "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1)"
-    },
-    {
-      "name": "first_dest_country_cd",
+      "name": "prev_equip_size",
       "type": "string",
-      "comment": "Destination country code (first recorded)"
+      "comment": "Container size label (20ft, 40ft) (previous)"
     },
     {
-      "name": "driver_ref",
-      "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+      "name": "revenue_usd",
+      "type": "decimal",
+      "comment": "Revenue earned on the shipment, USD"
     },
     {
-      "name": "pickup_ts",
-      "type": "timestamp",
-      "comment": "When the shipment was picked up"
+      "name": "temp_min_c_30d",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius (trailing 30 days)"
+    },
+    {
+      "name": "handling_cost",
+      "type": "decimal",
+      "comment": "Hub handling cost, USD"
     },
     {
       "name": "parent_carrier_id",
@@ -925,9 +215,329 @@
       "comment": "Reference to the carrier moving the shipment (parent)"
     },
     {
-      "name": "revenue_per_km_30d",
+      "name": "mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail)"
+    },
+    {
+      "name": "prev_total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label (previous)"
+    },
+    {
+      "name": "handoffs_7d",
+      "type": "integer",
+      "comment": "Number of hub handoffs (trailing 7 days)"
+    },
+    {
+      "name": "revenue_usd_7d",
       "type": "decimal",
-      "comment": "Revenue earned per km on the leg, USD (trailing 30 days)"
+      "comment": "Revenue earned on the shipment, USD (trailing 7 days)"
+    },
+    {
+      "name": "claim_ref",
+      "type": "string",
+      "comment": "Populated when a claim was filed; analysts count claims from it"
+    },
+    {
+      "name": "net_revenue_7d",
+      "type": "decimal",
+      "comment": "Revenue after carrier payout, USD (trailing 7 days)"
+    },
+    {
+      "name": "cube_m3_30d",
+      "type": "decimal",
+      "comment": "Volume in cubic metres (trailing 30 days)"
+    },
+    {
+      "name": "avg_pallet_wt_kg",
+      "type": "decimal",
+      "comment": "Mean pallet weight in kg"
+    },
+    {
+      "name": "first_hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material (first recorded)"
+    },
+    {
+      "name": "temp_max_c_7d",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius (trailing 7 days)"
+    },
+    {
+      "name": "claim_amount",
+      "type": "decimal",
+      "comment": "Amount claimed for loss or damage, USD"
+    },
+    {
+      "name": "claim_amount_7d",
+      "type": "decimal",
+      "comment": "Amount claimed for loss or damage, USD (trailing 7 days)"
+    },
+    {
+      "name": "avg_stop_mins_7d",
+      "type": "decimal",
+      "comment": "Mean minutes spent per stop (trailing 7 days)"
+    },
+    {
+      "name": "avg_stop_mins",
+      "type": "decimal",
+      "comment": "Mean minutes spent per stop"
+    },
+    {
+      "name": "arrived_dt",
+      "type": "date",
+      "comment": "Date the shipment arrived at the destination hub"
+    },
+    {
+      "name": "pickup_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was picked up"
+    },
+    {
+      "name": "temp_max_c",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "customs_duty_amt_7d",
+      "type": "decimal",
+      "comment": "Customs duty paid, USD (trailing 7 days)"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Handling priority label"
+    },
+    {
+      "name": "temp_min_c_7d",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius (trailing 7 days)"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "goods_value",
+      "type": "decimal",
+      "comment": "Value of the goods carried, USD"
+    },
+    {
+      "name": "fuel_l_7d",
+      "type": "decimal",
+      "comment": "Fuel used in litres (trailing 7 days)"
+    },
+    {
+      "name": "first_total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label (first recorded)"
+    },
+    {
+      "name": "batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows"
+    },
+    {
+      "name": "shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "exception_cd",
+      "type": "string",
+      "comment": "Exception code recorded on the leg, if any"
+    },
+    {
+      "name": "total_charge_7d",
+      "type": "decimal",
+      "comment": "Total billed for the shipment, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_mode_cd",
+      "type": "string",
+      "comment": "Transport mode code (air, sea, road, rail) (previous)"
+    },
+    {
+      "name": "parent_vehicle_id",
+      "type": "string",
+      "comment": "Reference to the vehicle used (parent)"
+    },
+    {
+      "name": "pallet_count_7d",
+      "type": "integer",
+      "comment": "Number of pallets (trailing 7 days)"
+    },
+    {
+      "name": "cargo_value_7d",
+      "type": "decimal",
+      "comment": "Value of the cargo, USD (trailing 7 days)"
+    },
+    {
+      "name": "piece_qty_7d",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment (trailing 7 days)"
+    },
+    {
+      "name": "departed_dt",
+      "type": "date",
+      "comment": "Date the shipment departed the origin hub"
+    },
+    {
+      "name": "delivery_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was delivered"
+    },
+    {
+      "name": "parent_container_id",
+      "type": "string",
+      "comment": "Reference to the container carrying the load (parent)"
+    },
+    {
+      "name": "total_pieces_7d",
+      "type": "integer",
+      "comment": "Total pieces in the shipment (trailing 7 days)"
+    },
+    {
+      "name": "load_factor_7d",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "base_rate_amount",
+      "type": "decimal",
+      "comment": "Base rate charged, USD"
+    },
+    {
+      "name": "package_count_30d",
+      "type": "integer",
+      "comment": "Number of packages (trailing 30 days)"
+    },
+    {
+      "name": "dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code"
+    },
+    {
+      "name": "first_dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code (first recorded)"
+    },
+    {
+      "name": "pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code"
+    },
+    {
+      "name": "parent_dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends (parent)"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "accessorial_amount_7d",
+      "type": "decimal",
+      "comment": "Accessorial charges billed, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_delivery_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was delivered (first)"
+    },
+    {
+      "name": "base_rate_amount_7d",
+      "type": "decimal",
+      "comment": "Base rate charged, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_incoterm_cd",
+      "type": "string",
+      "comment": "Incoterm code of the contract (previous)"
+    },
+    {
+      "name": "total_pieces_30d",
+      "type": "integer",
+      "comment": "Total pieces in the shipment (trailing 30 days)"
+    },
+    {
+      "name": "prev_origin_country_cd",
+      "type": "string",
+      "comment": "Origin country code (previous)"
+    },
+    {
+      "name": "prev_status_cd",
+      "type": "string",
+      "comment": "Shipment status code (previous)"
+    },
+    {
+      "name": "prev_service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express) (previous)"
+    },
+    {
+      "name": "co2_kg_7d",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg (trailing 7 days)"
+    },
+    {
+      "name": "dwell_hrs",
+      "type": "decimal",
+      "comment": "Hours the shipment waited at a hub"
+    },
+    {
+      "name": "first_amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label (first recorded)"
+    },
+    {
+      "name": "cargo_value",
+      "type": "decimal",
+      "comment": "Value of the cargo, USD"
+    },
+    {
+      "name": "freight_cost_7d",
+      "type": "decimal",
+      "comment": "Freight charge billed, USD (trailing 7 days)"
+    },
+    {
+      "name": "storage_amount_7d",
+      "type": "decimal",
+      "comment": "Storage charges billed, USD (trailing 7 days)"
+    },
+    {
+      "name": "first_origin_country_cd",
+      "type": "string",
+      "comment": "Origin country code (first recorded)"
+    },
+    {
+      "name": "first_pickup_ts",
+      "type": "timestamp",
+      "comment": "When the shipment was picked up (first)"
+    },
+    {
+      "name": "total_volume_m3",
+      "type": "decimal",
+      "comment": "Total volume in cubic metres"
+    },
+    {
+      "name": "accessorial_amount",
+      "type": "decimal",
+      "comment": "Accessorial charges billed, USD"
+    },
+    {
+      "name": "revenue_per_km",
+      "type": "decimal",
+      "comment": "Revenue earned per km on the leg, USD"
+    },
+    {
+      "name": "distance_km_7d",
+      "type": "decimal",
+      "comment": "Distance travelled in km (trailing 7 days)"
     },
     {
       "name": "handoffs",
@@ -935,24 +545,414 @@
       "comment": "Number of hub handoffs"
     },
     {
-      "name": "scan_cnt_90d",
-      "type": "integer",
-      "comment": "Number of scans recorded (trailing 90 days)"
+      "name": "fuel_cost_7d",
+      "type": "decimal",
+      "comment": "Fuel cost for the leg, USD (trailing 7 days)"
     },
     {
-      "name": "stop_cnt_30d",
-      "type": "integer",
-      "comment": "Number of intermediate stops (trailing 30 days)"
+      "name": "transit_days",
+      "type": "decimal",
+      "comment": "Days in transit"
     },
     {
-      "name": "claim_ref_30d",
+      "name": "storage_amount_30d",
+      "type": "decimal",
+      "comment": "Storage charges billed, USD (trailing 30 days)"
+    },
+    {
+      "name": "total_weight_kg_30d",
+      "type": "decimal",
+      "comment": "Gross weight in kg (trailing 30 days)"
+    },
+    {
+      "name": "total_weight_kg",
+      "type": "decimal",
+      "comment": "Gross weight in kg"
+    },
+    {
+      "name": "driver_id",
       "type": "string",
-      "comment": "Populated when a claim was filed; analysts count claims from it (trailing 30 days)"
+      "comment": "Reference to the driver assigned"
+    },
+    {
+      "name": "temp_min_c",
+      "type": "decimal",
+      "comment": "Lowest temperature recorded in transit, Celsius"
+    },
+    {
+      "name": "package_count_7d",
+      "type": "integer",
+      "comment": "Number of packages (trailing 7 days)"
+    },
+    {
+      "name": "total_charge_30d",
+      "type": "decimal",
+      "comment": "Total billed for the shipment, USD (trailing 30 days)"
+    },
+    {
+      "name": "qty_loaded_7d",
+      "type": "integer",
+      "comment": "Units loaded onto the vehicle (trailing 7 days)"
+    },
+    {
+      "name": "first_cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment (first recorded)"
+    },
+    {
+      "name": "prev_batch_num",
+      "type": "string",
+      "comment": "Load batch label, used only for grouping rows (previous)"
+    },
+    {
+      "name": "utilization_pct_7d",
+      "type": "decimal",
+      "comment": "Percentage of hub capacity used (trailing 7 days)"
+    },
+    {
+      "name": "net_revenue_30d",
+      "type": "decimal",
+      "comment": "Revenue after carrier payout, USD (trailing 30 days)"
+    },
+    {
+      "name": "service_level_cd",
+      "type": "string",
+      "comment": "Service level code (economy, standard, express)"
+    },
+    {
+      "name": "weight_total_kg_7d",
+      "type": "decimal",
+      "comment": "Total weight in kg (trailing 7 days)"
+    },
+    {
+      "name": "lead_time_hrs",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup"
+    },
+    {
+      "name": "equip_size",
+      "type": "string",
+      "comment": "Container size label (20ft, 40ft)"
+    },
+    {
+      "name": "damage_cnt_7d",
+      "type": "integer",
+      "comment": "Pieces reported damaged (trailing 7 days)"
+    },
+    {
+      "name": "scan_cnt",
+      "type": "integer",
+      "comment": "Number of scans recorded"
+    },
+    {
+      "name": "parent_route_id",
+      "type": "string",
+      "comment": "Reference to the planned route (parent)"
+    },
+    {
+      "name": "toll_cost_7d",
+      "type": "decimal",
+      "comment": "Road tolls paid, USD (trailing 7 days)"
+    },
+    {
+      "name": "num_scans_7d",
+      "type": "integer",
+      "comment": "Number of scans recorded (trailing 7 days)"
+    },
+    {
+      "name": "declared_value_7d",
+      "type": "decimal",
+      "comment": "Customs declared value of the goods, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label (previous)"
+    },
+    {
+      "name": "fuel_surcharge_amt_7d",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD (trailing 7 days)"
+    },
+    {
+      "name": "lead_time_hrs_7d",
+      "type": "decimal",
+      "comment": "Hours between booking and pickup (trailing 7 days)"
+    },
+    {
+      "name": "temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label"
+    },
+    {
+      "name": "avg_speed_kmh_7d",
+      "type": "decimal",
+      "comment": "Mean speed over the leg in km/h (trailing 7 days)"
+    },
+    {
+      "name": "prev_price_tier",
+      "type": "string",
+      "comment": "Contract price tier label (bronze, silver, gold) (previous)"
+    },
+    {
+      "name": "co2_kg",
+      "type": "decimal",
+      "comment": "Estimated CO2 emissions in kg"
+    },
+    {
+      "name": "total_weight_kg_7d",
+      "type": "decimal",
+      "comment": "Gross weight in kg (trailing 7 days)"
+    },
+    {
+      "name": "prev_dest_country_cd",
+      "type": "string",
+      "comment": "Destination country code (previous)"
+    },
+    {
+      "name": "revenue_per_km_30d",
+      "type": "decimal",
+      "comment": "Revenue earned per km on the leg, USD (trailing 30 days)"
+    },
+    {
+      "name": "qty_loaded",
+      "type": "integer",
+      "comment": "Units loaded onto the vehicle"
+    },
+    {
+      "name": "revenue_per_km_7d",
+      "type": "decimal",
+      "comment": "Revenue earned per km on the leg, USD (trailing 7 days)"
+    },
+    {
+      "name": "origin_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment started"
+    },
+    {
+      "name": "incoterm_cd",
+      "type": "string",
+      "comment": "Incoterm code of the contract"
+    },
+    {
+      "name": "scan_ts",
+      "type": "timestamp",
+      "comment": "When the latest scan happened"
+    },
+    {
+      "name": "parent_origin_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment started (parent)"
     },
     {
       "name": "eta_ts",
       "type": "timestamp",
       "comment": "Estimated time of arrival"
+    },
+    {
+      "name": "cube_m3_7d",
+      "type": "decimal",
+      "comment": "Volume in cubic metres (trailing 7 days)"
+    },
+    {
+      "name": "first_departed_dt",
+      "type": "date",
+      "comment": "Date the shipment departed the origin hub (first)"
+    },
+    {
+      "name": "on_time_rate_7d",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1) (trailing 7 days)"
+    },
+    {
+      "name": "driver_ref",
+      "type": "string",
+      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+    },
+    {
+      "name": "storage_amount",
+      "type": "decimal",
+      "comment": "Storage charges billed, USD"
+    },
+    {
+      "name": "delay_mins_7d",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan (trailing 7 days)"
+    },
+    {
+      "name": "pallet_count",
+      "type": "integer",
+      "comment": "Number of pallets"
+    },
+    {
+      "name": "package_count",
+      "type": "integer",
+      "comment": "Number of packages"
+    },
+    {
+      "name": "delay_mins",
+      "type": "decimal",
+      "comment": "Minutes late versus the plan"
+    },
+    {
+      "name": "total_segment",
+      "type": "string",
+      "comment": "Shipper volume segment label"
+    },
+    {
+      "name": "customs_duty_amt_30d",
+      "type": "decimal",
+      "comment": "Customs duty paid, USD (trailing 30 days)"
+    },
+    {
+      "name": "utilization_pct",
+      "type": "decimal",
+      "comment": "Percentage of hub capacity used"
+    },
+    {
+      "name": "customs_duty_amt",
+      "type": "decimal",
+      "comment": "Customs duty paid, USD"
+    },
+    {
+      "name": "temp_max_c_30d",
+      "type": "decimal",
+      "comment": "Highest temperature recorded in transit, Celsius (trailing 30 days)"
+    },
+    {
+      "name": "prev_region_cd",
+      "type": "string",
+      "comment": "Operating region code (previous)"
+    },
+    {
+      "name": "carrier_id",
+      "type": "string",
+      "comment": "Reference to the carrier moving the shipment"
+    },
+    {
+      "name": "first_temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label (first recorded)"
+    },
+    {
+      "name": "num_scans_30d",
+      "type": "integer",
+      "comment": "Number of scans recorded (trailing 30 days)"
+    },
+    {
+      "name": "insured_amount_7d",
+      "type": "decimal",
+      "comment": "Insured amount, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_priority",
+      "type": "string",
+      "comment": "Handling priority label (previous)"
+    },
+    {
+      "name": "scan_cnt_7d",
+      "type": "integer",
+      "comment": "Number of scans recorded (trailing 7 days)"
+    },
+    {
+      "name": "distance_km",
+      "type": "decimal",
+      "comment": "Distance travelled in km"
+    },
+    {
+      "name": "price_tier",
+      "type": "string",
+      "comment": "Contract price tier label (bronze, silver, gold)"
+    },
+    {
+      "name": "avg_speed_kmh",
+      "type": "decimal",
+      "comment": "Mean speed over the leg in km/h"
+    },
+    {
+      "name": "prev_cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment (previous)"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Declared shipment size band label"
+    },
+    {
+      "name": "on_time_rate",
+      "type": "decimal",
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
+    },
+    {
+      "name": "dwell_hrs_7d",
+      "type": "decimal",
+      "comment": "Hours the shipment waited at a hub (trailing 7 days)"
+    },
+    {
+      "name": "freight_cost",
+      "type": "decimal",
+      "comment": "Freight charge billed, USD"
+    },
+    {
+      "name": "net_revenue",
+      "type": "decimal",
+      "comment": "Revenue after carrier payout, USD"
+    },
+    {
+      "name": "parent_shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer (parent)"
+    },
+    {
+      "name": "first_sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label (first recorded)"
+    },
+    {
+      "name": "base_price_7d",
+      "type": "decimal",
+      "comment": "Quoted base price for the lane, USD (trailing 7 days)"
+    },
+    {
+      "name": "prev_pkg_type_cd",
+      "type": "string",
+      "comment": "Package type code (previous)"
+    },
+    {
+      "name": "insured_amount",
+      "type": "decimal",
+      "comment": "Insured amount, USD"
+    },
+    {
+      "name": "first_priority",
+      "type": "string",
+      "comment": "Handling priority label (first recorded)"
+    },
+    {
+      "name": "prev_hazmat_flg",
+      "type": "boolean",
+      "comment": "True when the shipment carries hazardous material (previous)"
+    },
+    {
+      "name": "load_factor",
+      "type": "decimal",
+      "comment": "Share of vehicle capacity used (0-1)"
+    },
+    {
+      "name": "total_charge",
+      "type": "decimal",
+      "comment": "Total billed for the shipment, USD"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Cost center code billed for the shipment"
     }
   ]
 }

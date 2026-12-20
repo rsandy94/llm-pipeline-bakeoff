@@ -25,44 +25,9 @@
       "comment": "Destination country code"
     },
     {
-      "name": "fulfil_hrs",
-      "type": "decimal",
-      "comment": "Hours from payment to pick completion"
-    },
-    {
-      "name": "sales_rep_id",
+      "name": "buyer_ref",
       "type": "string",
-      "comment": "Reference to the sales associate"
-    },
-    {
-      "name": "tax_amt",
-      "type": "decimal",
-      "comment": "Tax charged on the order, USD"
-    },
-    {
-      "name": "item_qty",
-      "type": "integer",
-      "comment": "Units ordered"
-    },
-    {
-      "name": "gross_amount",
-      "type": "decimal",
-      "comment": "Gross order value before discounts, USD"
-    },
-    {
-      "name": "zip_cd",
-      "type": "string",
-      "comment": "Destination postal code"
-    },
-    {
-      "name": "cost_center_cd",
-      "type": "string",
-      "comment": "Internal cost center code the order is charged to"
-    },
-    {
-      "name": "line_total",
-      "type": "decimal",
-      "comment": "Extended line value, USD"
+      "comment": "Hashed ID of the buyer, populated on every purchase; analysts count unique buyers from it"
     },
     {
       "name": "packaging_wt_kg",
@@ -70,19 +35,29 @@
       "comment": "Packaging weight in kg"
     },
     {
+      "name": "payment_amount",
+      "type": "decimal",
+      "comment": "Amount captured at payment, USD"
+    },
+    {
       "name": "updated_ts",
       "type": "timestamp",
       "comment": "When the row was last updated"
     },
     {
-      "name": "avg_item_value",
+      "name": "unit_price",
       "type": "decimal",
-      "comment": "Mean value of the items in the order, USD"
+      "comment": "List price per unit at order time, USD"
     },
     {
-      "name": "priority",
+      "name": "zip_cd",
       "type": "string",
-      "comment": "Fulfilment priority label (standard, express)"
+      "comment": "Destination postal code"
+    },
+    {
+      "name": "discount_amt",
+      "type": "decimal",
+      "comment": "Discount applied to the order, USD"
     },
     {
       "name": "net_amt",
@@ -90,9 +65,34 @@
       "comment": "Order value after discounts, USD"
     },
     {
+      "name": "sales_rep_id",
+      "type": "string",
+      "comment": "Reference to the sales associate"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "comment": "Fulfilment priority label (standard, express)"
+    },
+    {
       "name": "product_id",
       "type": "string",
       "comment": "Reference to the product sold"
+    },
+    {
+      "name": "shipping_cost",
+      "type": "decimal",
+      "comment": "Shipping charge billed to the customer, USD"
+    },
+    {
+      "name": "cost_center_cd",
+      "type": "string",
+      "comment": "Internal cost center code the order is charged to"
+    },
+    {
+      "name": "num_items",
+      "type": "integer",
+      "comment": "Number of distinct items in the order"
     }
   ]
 }

@@ -3,66 +3,66 @@ semantic_models:
   description: 'Synthetic logistics table: claims.'
   model: ref('claims')
   defaults:
-    agg_time_dimension: scan_ts
+    agg_time_dimension: created_ts
   entities:
   - name: claim
     type: primary
     expr: claim_id
-  - name: route
-    type: foreign
-    expr: route_id
   - name: vehicle
     type: foreign
     expr: vehicle_id
+  - name: shipper
+    type: foreign
+    expr: shipper_id
   dimensions:
+  - name: region_cd
+    type: categorical
+  - name: service_level_cd
+    type: categorical
+  - name: sum_insured_band
+    type: categorical
+  - name: mode_cd
+    type: categorical
   - name: price_tier
     type: categorical
-  - name: priority
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: dest_country_cd
-    type: categorical
-  - name: batch_num
-    type: categorical
-  - name: scan_ts
+  - name: created_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: fuel_surcharge_amt
-    description: Fuel surcharge billed, USD
-    agg: sum
-    expr: fuel_surcharge_amt
-  - name: utilization_pct
-    description: Percentage of hub capacity used
-    agg: average
-    expr: utilization_pct
-  - name: dwell_hrs
-    description: Hours the shipment waited at a hub
-    agg: average
-    expr: dwell_hrs
   - name: temp_min_c
     description: Lowest temperature recorded in transit, Celsius
     agg: min
     expr: temp_min_c
-  - name: piece_qty
-    description: Number of pieces in the shipment
+  - name: revenue_usd
+    description: Revenue earned on the shipment, USD
     agg: sum
-    expr: piece_qty
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
-    agg: sum
-    expr: co2_kg
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
+    expr: revenue_usd
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
     agg: average
-    expr: lead_time_hrs
-  - name: scan_cnt
-    description: Number of scans recorded
+    expr: load_factor
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
     agg: sum
-    expr: scan_cnt
-  - name: claim_ref
-    description: Populated when a claim was filed; analysts count claims from it
-    agg: count
-    expr: claim_ref
+    expr: claim_amount
+  - name: package_count
+    description: Number of packages
+    agg: sum
+    expr: package_count
+  - name: damage_cnt
+    description: Pieces reported damaged
+    agg: sum
+    expr: damage_cnt
+  - name: base_price
+    description: Quoted base price for the lane, USD
+    agg: average
+    expr: base_price
+  - name: total_pieces
+    description: Total pieces in the shipment
+    agg: sum
+    expr: total_pieces
+  - name: revenue_per_km
+    description: Revenue earned per km on the leg, USD
+    agg: average
+    expr: revenue_per_km

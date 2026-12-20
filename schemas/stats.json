@@ -5,24 +5,24 @@
   "columns": 3042,
   "measures": 1677,
   "dimensions": 1048,
-  "measures_dodging_narrow": 0.93,
-  "dims_matching_narrow": 0.091,
-  "measures_dodging_medium": 0.852,
-  "dims_matching_medium": 0.175,
-  "measures_dodging_broad": 0.785,
-  "dims_matching_broad": 0.239,
+  "measures_dodging_narrow": 0.761,
+  "dims_matching_narrow": 0.086,
+  "measures_dodging_medium": 0.616,
+  "dims_matching_medium": 0.162,
+  "measures_dodging_broad": 0.433,
+  "dims_matching_broad": 0.225,
   "per_domain_measures_dodging_broad": {
-    "retail": 0.742,
-    "logistics": 0.763,
-    "saas": 0.839,
-    "events": 0.792
+    "retail": 0.392,
+    "logistics": 0.418,
+    "saas": 0.485,
+    "events": 0.435
   },
   "agg_counts": {
-    "average": 619,
-    "sum": 824,
-    "max": 57,
-    "count_distinct": 59,
-    "count": 57,
-    "min": 61
+    "average": 474,
+    "count_distinct": 30,
+    "sum": 1076,
+    "max": 32,
+    "count": 33,
+    "min": 32
   }
 }

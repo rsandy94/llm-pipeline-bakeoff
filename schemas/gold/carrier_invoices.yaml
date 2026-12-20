@@ -3,105 +3,105 @@ semantic_models:
   description: 'Synthetic logistics table: carrier invoices.'
   model: ref('carrier_invoices')
   defaults:
-    agg_time_dimension: scan_ts
+    agg_time_dimension: created_ts
   entities:
   - name: carrier_invoice
     type: primary
     expr: carrier_invoice_id
-  - name: dest_hub
+  - name: vehicle
     type: foreign
-    expr: dest_hub_id
-  - name: container
+    expr: vehicle_id
+  - name: driver
     type: foreign
-    expr: container_id
-  - name: carrier
+    expr: driver_id
+  - name: shipper
     type: foreign
-    expr: carrier_id
+    expr: shipper_id
   dimensions:
-  - name: status_cd
+  - name: service_level_cd
     type: categorical
-  - name: sum_insured_band
-    type: categorical
-  - name: hazmat_flg
-    type: categorical
-  - name: mode_cd
-    type: categorical
-  - name: dest_country_cd
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: exception_cd
+  - name: equip_size
     type: categorical
   - name: price_tier
     type: categorical
+  - name: sum_insured_band
+    type: categorical
+  - name: pkg_type_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
   - name: batch_num
     type: categorical
-  - name: scan_ts
+  - name: dest_country_cd
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: created_ts
     type: time
     type_params:
       time_granularity: day
-  - name: arrived_dt
+  - name: eta_ts
     type: time
     type_params:
       time_granularity: day
   measures:
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
+    agg: sum
+    expr: claim_amount
+  - name: utilization_pct
+    description: Percentage of hub capacity used
+    agg: average
+    expr: utilization_pct
+  - name: avg_pallet_wt_kg
+    description: Mean pallet weight in kg
+    agg: average
+    expr: avg_pallet_wt_kg
+  - name: accessorial_amount
+    description: Accessorial charges billed, USD
+    agg: sum
+    expr: accessorial_amount
   - name: scan_cnt
     description: Number of scans recorded
     agg: sum
     expr: scan_cnt
-  - name: base_rate_amount
-    description: Base rate charged, USD
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
     agg: sum
-    expr: base_rate_amount
-  - name: damage_cnt
-    description: Pieces reported damaged
+    expr: customs_duty_amt
+  - name: cargo_value
+    description: Value of the cargo, USD
     agg: sum
-    expr: damage_cnt
-  - name: temp_max_c
-    description: Highest temperature recorded in transit, Celsius
-    agg: max
-    expr: temp_max_c
-  - name: avg_speed_kmh
-    description: Mean speed over the leg in km/h
-    agg: average
-    expr: avg_speed_kmh
-  - name: cube_m3
-    description: Volume in cubic metres
+    expr: cargo_value
+  - name: piece_qty
+    description: Number of pieces in the shipment
     agg: sum
-    expr: cube_m3
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: distance_km
-    description: Distance travelled in km
+    expr: piece_qty
+  - name: net_revenue
+    description: Revenue after carrier payout, USD
     agg: sum
-    expr: distance_km
-  - name: claim_ref
-    description: Populated when a claim was filed; analysts count claims from it
-    agg: count
-    expr: claim_ref
-  - name: transit_days
-    description: Days in transit
-    agg: average
-    expr: transit_days
-  - name: delay_mins
-    description: Minutes late versus the plan
-    agg: average
-    expr: delay_mins
+    expr: net_revenue
+  - name: driver_ref
+    description: Driver on the leg, always populated; analysts count distinct drivers from it
+    agg: count_distinct
+    expr: driver_ref
+  - name: total_pieces
+    description: Total pieces in the shipment
+    agg: sum
+    expr: total_pieces
+  - name: fuel_surcharge_amt
+    description: Fuel surcharge billed, USD
+    agg: sum
+    expr: fuel_surcharge_amt
   - name: stop_cnt
     description: Number of intermediate stops
     agg: sum
     expr: stop_cnt
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
+  - name: delay_mins
+    description: Minutes late versus the plan
     agg: average
-    expr: on_time_rate
-  - name: revenue_per_km
-    description: Revenue earned per km on the leg, USD
-    agg: average
-    expr: revenue_per_km
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
-    agg: average
-    expr: lead_time_hrs
+    expr: delay_mins
+  - name: cube_m3
+    description: Volume in cubic metres
+    agg: sum
+    expr: cube_m3

@@ -3,91 +3,91 @@ semantic_models:
   description: 'Synthetic events table: sessions.'
   model: ref('sessions')
   defaults:
-    agg_time_dimension: received_ts
+    agg_time_dimension: session_start_ts
   entities:
   - name: session
     type: primary
     expr: session_id
-  - name: page
+  - name: campaign
     type: foreign
-    expr: page_id
+    expr: campaign_id
   - name: experiment
     type: foreign
     expr: experiment_id
-  - name: account
+  - name: page
     type: foreign
-    expr: account_id
+    expr: page_id
   dimensions:
-  - name: value_bucket
+  - name: country_cd
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: batch_num
     type: categorical
   - name: priority
     type: categorical
   - name: referrer_cd
     type: categorical
+  - name: consent_cd
+    type: categorical
   - name: browser_cd
     type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: event_type
-    type: categorical
-  - name: platform_cd
-    type: categorical
-  - name: os_cd
-    type: categorical
-  - name: received_ts
+  - name: session_start_ts
     type: time
     type_params:
       time_granularity: day
-  - name: first_seen_dt
+  - name: event_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: bytes_recv
-    description: Bytes received by the client
+  - name: compute_cost
+    description: Compute cost of serving the event, USD
     agg: sum
-    expr: bytes_recv
-  - name: total_events
-    description: Events seen in the session
-    agg: sum
-    expr: total_events
-  - name: frames_dropped
-    description: Frames dropped while rendering
-    agg: sum
-    expr: frames_dropped
+    expr: compute_cost
   - name: page_views
     description: Pages viewed
     agg: sum
     expr: page_views
-  - name: crash_cnt
-    description: Crashes recorded
+  - name: revenue_usd
+    description: Revenue attributed to the event, USD
     agg: sum
-    expr: crash_cnt
+    expr: revenue_usd
+  - name: search_count
+    description: Searches run
+    agg: sum
+    expr: search_count
+  - name: session_count
+    description: Sessions recorded
+    agg: sum
+    expr: session_count
+  - name: refund_amount
+    description: Refund tied to the event, USD
+    agg: sum
+    expr: refund_amount
+  - name: event_cnt
+    description: Events recorded in the row
+    agg: sum
+    expr: event_cnt
   - name: cart_value
     description: Value of the cart at the time of the event, USD
     agg: sum
     expr: cart_value
-  - name: scroll_depth_pct
-    description: Percentage of the page scrolled
-    agg: average
-    expr: scroll_depth_pct
-  - name: bytes_sent
-    description: Bytes sent by the client
+  - name: ad_cost
+    description: Advertising cost attributed to the event, USD
     agg: sum
-    expr: bytes_sent
-  - name: load_ms
-    description: Page or screen load time in ms
+    expr: ad_cost
+  - name: avg_latency_ms
+    description: Mean network latency in ms
     agg: average
-    expr: load_ms
-  - name: retention_factor
-    description: Modelled retention multiplier for the user
+    expr: avg_latency_ms
+  - name: item_price
+    description: Price of the item in the event, USD
     agg: average
-    expr: retention_factor
-  - name: ttfb_ms
-    description: Time to first byte in ms
-    agg: average
-    expr: ttfb_ms
-  - name: duration_secs
-    description: Event or session duration in seconds
-    agg: average
-    expr: duration_secs
+    expr: item_price
+  - name: error_cnt
+    description: Errors recorded
+    agg: sum
+    expr: error_cnt

@@ -3,67 +3,67 @@ semantic_models:
   description: 'Synthetic saas table: subscriptions.'
   model: ref('subscriptions')
   defaults:
-    agg_time_dimension: paid_ts
+    agg_time_dimension: renewed_dt
   entities:
   - name: subscription
     type: primary
     expr: subscription_id
-  - name: org
-    type: foreign
-    expr: org_id
-  - name: account
-    type: foreign
-    expr: account_id
-  - name: coupon
-    type: foreign
-    expr: coupon_id
-  - name: plan
-    type: foreign
-    expr: plan_id
-  - name: invoice
-    type: foreign
-    expr: invoice_id
   - name: user
     type: foreign
     expr: user_id
+  - name: sales_rep
+    type: foreign
+    expr: sales_rep_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
+  - name: plan
+    type: foreign
+    expr: plan_id
+  - name: account
+    type: foreign
+    expr: account_id
+  - name: org
+    type: foreign
+    expr: org_id
   dimensions:
-  - name: batch_num
-    type: categorical
-  - name: tax_cd
-    type: categorical
-  - name: price_tier
-    type: categorical
-  - name: region_cd
-    type: categorical
-  - name: currency_cd
-    type: categorical
-  - name: amount_band
-    type: categorical
-  - name: is_trial_flg
-    type: categorical
-  - name: signup_channel_cd
-    type: categorical
-  - name: plan_tier
+  - name: status_cd
     type: categorical
   - name: churn_reason_cd
     type: categorical
-  - name: status_cd
-    type: categorical
-  - name: dunning_stage
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: billing_cycle_cd
-    type: categorical
-  - name: industry_cd
-    type: categorical
-  - name: total_segment
+  - name: tax_cd
     type: categorical
   - name: payment_method_cd
     type: categorical
+  - name: total_segment
+    type: categorical
   - name: size
     type: categorical
-  - name: paid_ts
+  - name: signup_channel_cd
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: dunning_stage
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: industry_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: billing_cycle_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: renewed_dt
     type: time
     type_params:
       time_granularity: day
@@ -71,136 +71,136 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: paid_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: trial_start_dt
+    type: time
+    type_params:
+      time_granularity: day
   - name: created_ts
     type: time
     type_params:
       time_granularity: day
-  - name: cancelled_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: period_start_dt
-    type: time
-    type_params:
-      time_granularity: day
   measures:
-  - name: invoice_total
-    description: Total invoiced, USD
+  - name: support_cost
+    description: Support cost attributed to the account, USD
     agg: sum
-    expr: invoice_total
-  - name: api_calls
-    description: API calls made in the period
-    agg: sum
-    expr: api_calls
-  - name: support_tickets
-    description: Support tickets opened in the period
-    agg: sum
-    expr: support_tickets
-  - name: churn_rate
-    description: Account's modelled probability of churning (0-1)
-    agg: average
-    expr: churn_rate
-  - name: gross_margin_pct
-    description: Gross margin percentage on the account
-    agg: average
-    expr: gross_margin_pct
-  - name: ltv
-    description: Predicted account lifetime value, USD
-    agg: average
-    expr: ltv
-  - name: payer_ref
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
-    agg: count_distinct
-    expr: payer_ref
-  - name: arr_amt
-    description: Annualised recurring revenue, USD
-    agg: sum
-    expr: arr_amt
-  - name: seat_utilization_pct
-    description: Percentage of purchased seats in active use
-    agg: average
-    expr: seat_utilization_pct
-  - name: mrr_amt
-    description: Monthly recurring revenue, USD
-    agg: sum
-    expr: mrr_amt
-  - name: overage_cost
-    description: Overage charge, USD
-    agg: sum
-    expr: overage_cost
-  - name: unit_price
-    description: Price per seat per period, USD
-    agg: average
-    expr: unit_price
-  - name: expansion_factor
-    description: Ratio of current to initial contract size
-    agg: average
-    expr: expansion_factor
-  - name: storage_gb
-    description: Storage used in GB
-    agg: sum
-    expr: storage_gb
-  - name: discount_pct
-    description: Discount percentage applied
-    agg: average
-    expr: discount_pct
-  - name: discount_amt
-    description: Discount applied, USD
-    agg: sum
-    expr: discount_amt
-  - name: subtotal_amount
-    description: Invoice subtotal before tax, USD
-    agg: sum
-    expr: subtotal_amount
-  - name: nrr_pct
-    description: Net revenue retention percentage for the account
-    agg: average
-    expr: nrr_pct
-  - name: peak_seats
-    description: Highest number of seats active in the period
-    agg: max
-    expr: peak_seats
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
-  - name: refund_amt
-    description: Refunds issued, USD
-    agg: sum
-    expr: refund_amt
-  - name: days_to_pay
-    description: Days from invoice to payment
-    agg: average
-    expr: days_to_pay
-  - name: credit_amt
-    description: Credits issued, USD
-    agg: sum
-    expr: credit_amt
-  - name: seat_qty
-    description: Seats billed
-    agg: sum
-    expr: seat_qty
-  - name: proration_factor
-    description: Share of the period billed after proration (0-1)
-    agg: average
-    expr: proration_factor
-  - name: tax_amt
-    description: Tax on the invoice, USD
-    agg: sum
-    expr: tax_amt
-  - name: cac
-    description: Customer acquisition cost attributed to the account, USD
-    agg: average
-    expr: cac
-  - name: min_commit_units
-    description: Minimum committed usage units in the contract
-    agg: min
-    expr: min_commit_units
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
+    expr: support_cost
   - name: usage_units
     description: Metered usage units consumed
     agg: sum
     expr: usage_units
+  - name: amount_due
+    description: Amount due on the invoice, USD
+    agg: sum
+    expr: amount_due
+  - name: seat_utilization_pct
+    description: Percentage of purchased seats in active use
+    agg: average
+    expr: seat_utilization_pct
+  - name: payer_ref
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
+    agg: count_distinct
+    expr: payer_ref
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: churn_rate
+    description: Account's modelled probability of churning (0-1)
+    agg: average
+    expr: churn_rate
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: num_licenses
+    description: Licenses issued
+    agg: sum
+    expr: num_licenses
+  - name: login_count
+    description: Logins in the period
+    agg: sum
+    expr: login_count
+  - name: days_to_pay
+    description: Days from invoice to payment
+    agg: average
+    expr: days_to_pay
+  - name: invoice_amount
+    description: Invoice amount before credits, USD
+    agg: sum
+    expr: invoice_amount
+  - name: lifetime_value
+    description: Customer lifetime value to date, USD
+    agg: average
+    expr: lifetime_value
+  - name: tax_amount
+    description: Tax on the invoice, USD
+    agg: sum
+    expr: tax_amount
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: total_credits
+    description: Total credits granted to the account, USD
+    agg: sum
+    expr: total_credits
+  - name: net_revenue
+    description: Revenue after refunds and credits, USD
+    agg: sum
+    expr: net_revenue
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: avg_invoice_gap_days
+    description: Mean days between invoices
+    agg: average
+    expr: avg_invoice_gap_days
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor
+  - name: total_seats
+    description: Total seats provisioned
+    agg: sum
+    expr: total_seats
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
+    agg: average
+    expr: proration_factor
+  - name: credit_amt
+    description: Credits issued, USD
+    agg: sum
+    expr: credit_amt
+  - name: base_price
+    description: Base plan price, USD
+    agg: average
+    expr: base_price
+  - name: ltv
+    description: Predicted account lifetime value, USD
+    agg: average
+    expr: ltv

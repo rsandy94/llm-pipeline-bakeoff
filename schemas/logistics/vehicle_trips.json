@@ -10,74 +10,14 @@
       "comment": "Unique identifier of the vehicle trip row"
     },
     {
-      "name": "lead_time_hrs",
-      "type": "decimal",
-      "comment": "Hours between booking and pickup"
-    },
-    {
       "name": "created_ts",
       "type": "timestamp",
       "comment": "When the row was created"
     },
     {
-      "name": "equip_size",
-      "type": "string",
-      "comment": "Container size label (20ft, 40ft)"
-    },
-    {
-      "name": "service_level_cd",
-      "type": "string",
-      "comment": "Service level code (economy, standard, express)"
-    },
-    {
-      "name": "priority",
-      "type": "string",
-      "comment": "Handling priority label"
-    },
-    {
-      "name": "stop_cnt",
-      "type": "integer",
-      "comment": "Number of intermediate stops"
-    },
-    {
-      "name": "load_factor",
+      "name": "claim_amount",
       "type": "decimal",
-      "comment": "Share of vehicle capacity used (0-1)"
-    },
-    {
-      "name": "on_time_rate",
-      "type": "decimal",
-      "comment": "Share of the lane's shipments delivered on time (0-1)"
-    },
-    {
-      "name": "freight_cost",
-      "type": "decimal",
-      "comment": "Freight charge billed, USD"
-    },
-    {
-      "name": "piece_qty",
-      "type": "integer",
-      "comment": "Number of pieces in the shipment"
-    },
-    {
-      "name": "dest_hub_id",
-      "type": "string",
-      "comment": "Reference to the hub where the shipment ends"
-    },
-    {
-      "name": "co2_kg",
-      "type": "decimal",
-      "comment": "Estimated CO2 emissions in kg"
-    },
-    {
-      "name": "handoffs",
-      "type": "integer",
-      "comment": "Number of hub handoffs"
-    },
-    {
-      "name": "carrier_id",
-      "type": "string",
-      "comment": "Reference to the carrier moving the shipment"
+      "comment": "Amount claimed for loss or damage, USD"
     },
     {
       "name": "cube_m3",
@@ -85,24 +25,24 @@
       "comment": "Volume in cubic metres"
     },
     {
-      "name": "status_cd",
+      "name": "equip_size",
       "type": "string",
-      "comment": "Shipment status code"
+      "comment": "Container size label (20ft, 40ft)"
     },
     {
-      "name": "total_segment",
+      "name": "region_cd",
       "type": "string",
-      "comment": "Shipper volume segment label"
+      "comment": "Operating region code"
     },
     {
-      "name": "driver_ref",
+      "name": "exception_cd",
       "type": "string",
-      "comment": "Driver on the leg, always populated; analysts count distinct drivers from it"
+      "comment": "Exception code recorded on the leg, if any"
     },
     {
-      "name": "batch_num",
-      "type": "string",
-      "comment": "Load batch label, used only for grouping rows"
+      "name": "scan_cnt",
+      "type": "integer",
+      "comment": "Number of scans recorded"
     },
     {
       "name": "container_id",
@@ -110,29 +50,89 @@
       "comment": "Reference to the container carrying the load"
     },
     {
-      "name": "pkg_type_cd",
-      "type": "string",
-      "comment": "Package type code"
-    },
-    {
-      "name": "fuel_l",
+      "name": "on_time_rate",
       "type": "decimal",
-      "comment": "Fuel used in litres"
+      "comment": "Share of the lane's shipments delivered on time (0-1)"
     },
     {
-      "name": "temp_max_c",
-      "type": "decimal",
-      "comment": "Highest temperature recorded in transit, Celsius"
+      "name": "stop_cnt",
+      "type": "integer",
+      "comment": "Number of intermediate stops"
     },
     {
-      "name": "amount_band",
+      "name": "batch_num",
       "type": "string",
-      "comment": "Declared shipment size band label"
+      "comment": "Load batch label, used only for grouping rows"
     },
     {
-      "name": "scan_ts",
+      "name": "origin_country_cd",
+      "type": "string",
+      "comment": "Origin country code"
+    },
+    {
+      "name": "total_volume_m3",
+      "type": "decimal",
+      "comment": "Total volume in cubic metres"
+    },
+    {
+      "name": "pickup_ts",
       "type": "timestamp",
-      "comment": "When the latest scan happened"
+      "comment": "When the shipment was picked up"
+    },
+    {
+      "name": "qty_loaded",
+      "type": "integer",
+      "comment": "Units loaded onto the vehicle"
+    },
+    {
+      "name": "fuel_surcharge_amt",
+      "type": "decimal",
+      "comment": "Fuel surcharge billed, USD"
+    },
+    {
+      "name": "total_charge",
+      "type": "decimal",
+      "comment": "Total billed for the shipment, USD"
+    },
+    {
+      "name": "customs_duty_amt",
+      "type": "decimal",
+      "comment": "Customs duty paid, USD"
+    },
+    {
+      "name": "insured_amount",
+      "type": "decimal",
+      "comment": "Insured amount, USD"
+    },
+    {
+      "name": "dest_hub_id",
+      "type": "string",
+      "comment": "Reference to the hub where the shipment ends"
+    },
+    {
+      "name": "sum_insured_band",
+      "type": "string",
+      "comment": "Insured sum band label"
+    },
+    {
+      "name": "shipper_id",
+      "type": "string",
+      "comment": "Reference to the shipping customer"
+    },
+    {
+      "name": "piece_qty",
+      "type": "integer",
+      "comment": "Number of pieces in the shipment"
+    },
+    {
+      "name": "temperature_class",
+      "type": "string",
+      "comment": "Temperature control class label"
+    },
+    {
+      "name": "status_cd",
+      "type": "string",
+      "comment": "Shipment status code"
     }
   ]
 }

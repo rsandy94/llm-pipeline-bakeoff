@@ -3,7 +3,7 @@ semantic_models:
   description: 'Synthetic saas table: usage records.'
   model: ref('usage_records')
   defaults:
-    agg_time_dimension: renewed_dt
+    agg_time_dimension: period_start_dt
   entities:
   - name: usage_record
     type: primary
@@ -11,58 +11,58 @@ semantic_models:
   - name: account
     type: foreign
     expr: account_id
-  - name: invoice
+  - name: subscription
     type: foreign
-    expr: invoice_id
+    expr: subscription_id
   dimensions:
-  - name: tax_cd
-    type: categorical
-  - name: status_cd
-    type: categorical
   - name: amount_band
     type: categorical
-  - name: total_segment
+  - name: size
     type: categorical
   - name: is_trial_flg
     type: categorical
-  - name: renewed_dt
+  - name: priority
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: period_start_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: days_to_pay
-    description: Days from invoice to payment
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: mrr_amt
+    description: Monthly recurring revenue, USD
+    agg: sum
+    expr: mrr_amt
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: total_seats
+    description: Total seats provisioned
+    agg: sum
+    expr: total_seats
+  - name: project_count
+    description: Projects created in the period
+    agg: sum
+    expr: project_count
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
     agg: average
-    expr: days_to_pay
-  - name: api_calls
-    description: API calls made in the period
+    expr: nrr_pct
+  - name: credit_amount
+    description: Credit issued, USD
     agg: sum
-    expr: api_calls
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
-  - name: subtotal_amount
-    description: Invoice subtotal before tax, USD
-    agg: sum
-    expr: subtotal_amount
-  - name: support_tickets
-    description: Support tickets opened in the period
-    agg: sum
-    expr: support_tickets
-  - name: credit_amt
-    description: Credits issued, USD
-    agg: sum
-    expr: credit_amt
-  - name: payment_attempts
-    description: Payment attempts made
-    agg: sum
-    expr: payment_attempts
-  - name: cac
-    description: Customer acquisition cost attributed to the account, USD
+    expr: credit_amount
+  - name: avg_invoice_gap_days
+    description: Mean days between invoices
     agg: average
-    expr: cac
-  - name: expansion_factor
-    description: Ratio of current to initial contract size
+    expr: avg_invoice_gap_days
+  - name: ltv
+    description: Predicted account lifetime value, USD
     agg: average
-    expr: expansion_factor
+    expr: ltv

@@ -10,29 +10,14 @@
       "comment": "Unique identifier of the usage record row"
     },
     {
-      "name": "days_to_pay",
+      "name": "arr_amt",
       "type": "decimal",
-      "comment": "Days from invoice to payment"
+      "comment": "Annualised recurring revenue, USD"
     },
     {
-      "name": "api_calls",
-      "type": "integer",
-      "comment": "API calls made in the period"
-    },
-    {
-      "name": "tax_cd",
-      "type": "string",
-      "comment": "Tax treatment code"
-    },
-    {
-      "name": "payment_ref",
-      "type": "string",
-      "comment": "Populated when payment succeeded; analysts count successful payments from it"
-    },
-    {
-      "name": "status_cd",
-      "type": "string",
-      "comment": "Record status code"
+      "name": "mrr_amt",
+      "type": "decimal",
+      "comment": "Monthly recurring revenue, USD"
     },
     {
       "name": "amount_band",
@@ -40,29 +25,24 @@
       "comment": "Invoice size band label"
     },
     {
-      "name": "subtotal_amount",
-      "type": "decimal",
-      "comment": "Invoice subtotal before tax, USD"
-    },
-    {
-      "name": "support_tickets",
+      "name": "dunning_cnt",
       "type": "integer",
-      "comment": "Support tickets opened in the period"
+      "comment": "Dunning notices sent"
     },
     {
-      "name": "credit_amt",
-      "type": "decimal",
-      "comment": "Credits issued, USD"
-    },
-    {
-      "name": "payment_attempts",
+      "name": "total_seats",
       "type": "integer",
-      "comment": "Payment attempts made"
+      "comment": "Total seats provisioned"
     },
     {
-      "name": "cac",
-      "type": "decimal",
-      "comment": "Customer acquisition cost attributed to the account, USD"
+      "name": "project_count",
+      "type": "integer",
+      "comment": "Projects created in the period"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "comment": "Company size label (small, mid, large)"
     },
     {
       "name": "account_id",
@@ -70,14 +50,9 @@
       "comment": "Reference to the customer account"
     },
     {
-      "name": "invoice_id",
-      "type": "string",
-      "comment": "Reference to the related invoice"
-    },
-    {
-      "name": "total_segment",
-      "type": "string",
-      "comment": "Account spend segment label"
+      "name": "nrr_pct",
+      "type": "decimal",
+      "comment": "Net revenue retention percentage for the account"
     },
     {
       "name": "is_trial_flg",
@@ -85,14 +60,39 @@
       "comment": "True while the account is on a trial"
     },
     {
-      "name": "renewed_dt",
-      "type": "date",
-      "comment": "Date of the latest renewal"
+      "name": "priority",
+      "type": "string",
+      "comment": "Support priority label"
     },
     {
-      "name": "expansion_factor",
+      "name": "credit_amount",
       "type": "decimal",
-      "comment": "Ratio of current to initial contract size"
+      "comment": "Credit issued, USD"
+    },
+    {
+      "name": "avg_invoice_gap_days",
+      "type": "decimal",
+      "comment": "Mean days between invoices"
+    },
+    {
+      "name": "ltv",
+      "type": "decimal",
+      "comment": "Predicted account lifetime value, USD"
+    },
+    {
+      "name": "region_cd",
+      "type": "string",
+      "comment": "Billing region code"
+    },
+    {
+      "name": "period_start_dt",
+      "type": "date",
+      "comment": "First day of the billing period"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "comment": "Reference to the subscription"
     }
   ]
 }

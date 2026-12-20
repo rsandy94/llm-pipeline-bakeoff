@@ -3,277 +3,241 @@ semantic_models:
   description: Synthetic saas feature table, one row per entity.
   model: ref('saas_account_features')
   defaults:
-    agg_time_dimension: first_period_end_dt
+    agg_time_dimension: paid_ts
   entities:
   - name: account
     type: primary
     expr: account_id
-  - name: related_user
+  - name: subscription
     type: foreign
-    expr: related_user_id
-  - name: parent_coupon
+    expr: subscription_id
+  - name: related_org
     type: foreign
-    expr: parent_coupon_id
+    expr: related_org_id
   - name: related_account
     type: foreign
     expr: related_account_id
-  - name: parent_user
+  - name: parent_coupon
     type: foreign
-    expr: parent_user_id
+    expr: parent_coupon_id
+  - name: related_invoice
+    type: foreign
+    expr: related_invoice_id
+  - name: parent_account
+    type: foreign
+    expr: parent_account_id
+  - name: parent_subscription
+    type: foreign
+    expr: parent_subscription_id
+  - name: related_subscription
+    type: foreign
+    expr: related_subscription_id
+  - name: parent_sales_rep
+    type: foreign
+    expr: parent_sales_rep_id
   - name: plan
     type: foreign
     expr: plan_id
   - name: related_sales_rep
     type: foreign
     expr: related_sales_rep_id
-  - name: parent_invoice
-    type: foreign
-    expr: parent_invoice_id
-  - name: parent_sales_rep
-    type: foreign
-    expr: parent_sales_rep_id
-  - name: related_org
-    type: foreign
-    expr: related_org_id
-  - name: parent_org
-    type: foreign
-    expr: parent_org_id
-  - name: parent_subscription
-    type: foreign
-    expr: parent_subscription_id
   - name: sales_rep
     type: foreign
     expr: sales_rep_id
-  - name: related_invoice
+  - name: parent_org
     type: foreign
-    expr: related_invoice_id
-  - name: coupon
-    type: foreign
-    expr: coupon_id
-  - name: related_coupon
-    type: foreign
-    expr: related_coupon_id
-  - name: org
-    type: foreign
-    expr: org_id
-  - name: parent_plan
-    type: foreign
-    expr: parent_plan_id
+    expr: parent_org_id
   - name: related_plan
     type: foreign
     expr: related_plan_id
+  - name: related_coupon
+    type: foreign
+    expr: related_coupon_id
+  - name: related_user
+    type: foreign
+    expr: related_user_id
   - name: user
     type: foreign
     expr: user_id
-  - name: subscription
+  - name: coupon
     type: foreign
-    expr: subscription_id
-  - name: prior_org
+    expr: coupon_id
+  - name: org
     type: foreign
-    expr: prior_org_id
+    expr: org_id
+  - name: parent_invoice
+    type: foreign
+    expr: parent_invoice_id
+  - name: parent_user
+    type: foreign
+    expr: parent_user_id
   - name: invoice
     type: foreign
     expr: invoice_id
-  - name: related_subscription
+  - name: prior_invoice
     type: foreign
-    expr: related_subscription_id
-  - name: parent_account
+    expr: prior_invoice_id
+  - name: parent_plan
     type: foreign
-    expr: parent_account_id
+    expr: parent_plan_id
   dimensions:
-  - name: last_price_tier
-    type: categorical
-  - name: first_plan_tier
-    type: categorical
-  - name: first_region_cd
-    type: categorical
-  - name: billing_cycle_cd
-    type: categorical
-  - name: prev_price_tier
-    type: categorical
-  - name: prev_size
-    type: categorical
-  - name: prev_signup_channel_cd
-    type: categorical
-  - name: last_size
-    type: categorical
-  - name: first_price_tier
-    type: categorical
-  - name: first_total_segment
-    type: categorical
-  - name: last_plan_tier
-    type: categorical
-  - name: last_amount_band
-    type: categorical
-  - name: first_batch_num
-    type: categorical
   - name: first_billing_cycle_cd
-    type: categorical
-  - name: churn_reason_cd
-    type: categorical
-  - name: prev_batch_num
-    type: categorical
-  - name: first_dunning_stage
-    type: categorical
-  - name: last_tax_cd
-    type: categorical
-  - name: first_is_trial_flg
-    type: categorical
-  - name: first_priority
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: signup_channel_cd
-    type: categorical
-  - name: last_billing_cycle_cd
-    type: categorical
-  - name: last_batch_num
-    type: categorical
-  - name: price_tier
-    type: categorical
-  - name: prev_status_cd
-    type: categorical
-  - name: orig_plan_tier
-    type: categorical
-  - name: prev_dunning_stage
-    type: categorical
-  - name: last_is_trial_flg
-    type: categorical
-  - name: last_status_cd
-    type: categorical
-  - name: first_churn_reason_cd
-    type: categorical
-  - name: industry_cd
-    type: categorical
-  - name: amount_band
-    type: categorical
-  - name: prev_billing_cycle_cd
-    type: categorical
-  - name: last_industry_cd
-    type: categorical
-  - name: first_currency_cd
-    type: categorical
-  - name: last_churn_reason_cd
-    type: categorical
-  - name: currency_cd
-    type: categorical
-  - name: prev_priority
-    type: categorical
-  - name: orig_price_tier
-    type: categorical
-  - name: last_total_segment
-    type: categorical
-  - name: last_region_cd
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: last_cost_center_cd
-    type: categorical
-  - name: size
-    type: categorical
-  - name: first_industry_cd
-    type: categorical
-  - name: prev_industry_cd
-    type: categorical
-  - name: last_payment_method_cd
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: prev_region_cd
-    type: categorical
-  - name: prev_payment_method_cd
-    type: categorical
-  - name: last_priority
-    type: categorical
-  - name: prev_amount_band
-    type: categorical
-  - name: first_status_cd
-    type: categorical
-  - name: first_cost_center_cd
-    type: categorical
-  - name: payment_method_cd
-    type: categorical
-  - name: first_tax_cd
-    type: categorical
-  - name: tax_cd
-    type: categorical
-  - name: first_size
-    type: categorical
-  - name: total_segment
-    type: categorical
-  - name: last_dunning_stage
-    type: categorical
-  - name: prev_tax_cd
-    type: categorical
-  - name: prev_total_segment
-    type: categorical
-  - name: region_cd
-    type: categorical
-  - name: last_currency_cd
-    type: categorical
-  - name: first_payment_method_cd
-    type: categorical
-  - name: prev_cost_center_cd
-    type: categorical
-  - name: plan_tier
-    type: categorical
-  - name: is_trial_flg
-    type: categorical
-  - name: first_signup_channel_cd
-    type: categorical
-  - name: prev_plan_tier
-    type: categorical
-  - name: prev_currency_cd
-    type: categorical
-  - name: first_amount_band
     type: categorical
   - name: prev_is_trial_flg
     type: categorical
+  - name: last_price_tier
+    type: categorical
+  - name: last_priority
+    type: categorical
+  - name: last_plan_tier
+    type: categorical
+  - name: first_priority
+    type: categorical
+  - name: industry_cd
+    type: categorical
+  - name: prev_billing_cycle_cd
+    type: categorical
+  - name: first_dunning_stage
+    type: categorical
+  - name: first_total_segment
+    type: categorical
+  - name: prev_batch_num
+    type: categorical
+  - name: first_is_trial_flg
+    type: categorical
+  - name: first_cost_center_cd
+    type: categorical
+  - name: prev_price_tier
+    type: categorical
+  - name: last_region_cd
+    type: categorical
+  - name: first_status_cd
+    type: categorical
+  - name: size
+    type: categorical
+  - name: last_currency_cd
+    type: categorical
+  - name: last_tax_cd
+    type: categorical
+  - name: prev_cost_center_cd
+    type: categorical
+  - name: prev_status_cd
+    type: categorical
+  - name: first_payment_method_cd
+    type: categorical
+  - name: last_is_trial_flg
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: prev_region_cd
+    type: categorical
   - name: last_signup_channel_cd
     type: categorical
-  - name: prev_churn_reason_cd
+  - name: first_size
+    type: categorical
+  - name: payment_method_cd
+    type: categorical
+  - name: prev_total_segment
+    type: categorical
+  - name: billing_cycle_cd
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: prev_payment_method_cd
+    type: categorical
+  - name: churn_reason_cd
+    type: categorical
+  - name: first_amount_band
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: prev_amount_band
+    type: categorical
+  - name: last_churn_reason_cd
+    type: categorical
+  - name: is_trial_flg
+    type: categorical
+  - name: last_total_segment
     type: categorical
   - name: dunning_stage
     type: categorical
+  - name: first_region_cd
+    type: categorical
+  - name: plan_tier
+    type: categorical
+  - name: last_batch_num
+    type: categorical
+  - name: first_price_tier
+    type: categorical
+  - name: prev_dunning_stage
+    type: categorical
+  - name: last_status_cd
+    type: categorical
+  - name: prev_industry_cd
+    type: categorical
+  - name: last_billing_cycle_cd
+    type: categorical
+  - name: first_tax_cd
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: prev_currency_cd
+    type: categorical
+  - name: first_plan_tier
+    type: categorical
+  - name: prev_priority
+    type: categorical
+  - name: price_tier
+    type: categorical
+  - name: orig_churn_reason_cd
+    type: categorical
+  - name: tax_cd
+    type: categorical
   - name: batch_num
     type: categorical
-  - name: first_period_end_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_cancelled_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: trial_start_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: created_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: period_end_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_renewed_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_created_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: period_start_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_trial_start_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_period_start_dt
+  - name: prev_signup_channel_cd
+    type: categorical
+  - name: first_currency_cd
+    type: categorical
+  - name: prev_churn_reason_cd
+    type: categorical
+  - name: prev_size
+    type: categorical
+  - name: last_cost_center_cd
+    type: categorical
+  - name: last_industry_cd
+    type: categorical
+  - name: last_payment_method_cd
+    type: categorical
+  - name: prev_tax_cd
+    type: categorical
+  - name: orig_dunning_stage
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: first_signup_channel_cd
+    type: categorical
+  - name: first_batch_num
+    type: categorical
+  - name: currency_cd
+    type: categorical
+  - name: last_dunning_stage
+    type: categorical
+  - name: last_amount_band
+    type: categorical
+  - name: first_churn_reason_cd
+    type: categorical
+  - name: last_size
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: prev_plan_tier
+    type: categorical
+  - name: first_industry_cd
+    type: categorical
+  - name: paid_ts
     type: time
     type_params:
       time_granularity: day
@@ -281,19 +245,7 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: billed_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_billed_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: last_cancelled_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: last_renewed_dt
+  - name: created_ts
     type: time
     type_params:
       time_granularity: day
@@ -301,728 +253,776 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: period_end_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: billed_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_period_start_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_cancelled_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: period_start_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_created_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_period_end_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: last_period_end_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: trial_start_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: last_renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
   - name: first_paid_ts
     type: time
     type_params:
       time_granularity: day
-  - name: paid_ts
+  - name: first_renewed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_billed_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_trial_start_dt
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
-  - name: days_to_pay_90d
-    description: Days from invoice to payment (trailing 90 days)
-    agg: average
-    expr: days_to_pay_90d
-  - name: support_tickets_180d
-    description: Support tickets opened in the period (trailing 180 days)
-    agg: sum
-    expr: support_tickets_180d
-  - name: invoice_total
-    description: Total invoiced, USD
-    agg: sum
-    expr: invoice_total
-  - name: min_commit_units
-    description: Minimum committed usage units in the contract
-    agg: min
-    expr: min_commit_units
-  - name: nrr_pct_90d
-    description: Net revenue retention percentage for the account (trailing 90 days)
-    agg: average
-    expr: nrr_pct_90d
-  - name: credit_amt_7d
-    description: Credits issued, USD (trailing 7 days)
-    agg: sum
-    expr: credit_amt_7d
-  - name: peak_seats_90d
-    description: Highest number of seats active in the period (trailing 90 days)
-    agg: max
-    expr: peak_seats_90d
-  - name: gross_margin_pct_30d
-    description: Gross margin percentage on the account (trailing 30 days)
-    agg: average
-    expr: gross_margin_pct_30d
-  - name: api_calls_30d
-    description: API calls made in the period (trailing 30 days)
-    agg: sum
-    expr: api_calls_30d
-  - name: days_to_pay
-    description: Days from invoice to payment
-    agg: average
-    expr: days_to_pay
-  - name: payer_ref_365d
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 365 days)
-    agg: count_distinct
-    expr: payer_ref_365d
-  - name: seat_utilization_pct_365d
-    description: Percentage of purchased seats in active use (trailing 365 days)
-    agg: average
-    expr: seat_utilization_pct_365d
-  - name: ltv_180d
-    description: Predicted account lifetime value, USD (trailing 180 days)
-    agg: average
-    expr: ltv_180d
-  - name: arr_amt_180d
-    description: Annualised recurring revenue, USD (trailing 180 days)
-    agg: sum
-    expr: arr_amt_180d
-  - name: gross_margin_pct_7d
-    description: Gross margin percentage on the account (trailing 7 days)
-    agg: average
-    expr: gross_margin_pct_7d
-  - name: payer_ref_7d
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 7 days)
-    agg: count_distinct
-    expr: payer_ref_7d
-  - name: usage_units_7d
-    description: Metered usage units consumed (trailing 7 days)
-    agg: sum
-    expr: usage_units_7d
-  - name: proration_factor_90d
-    description: Share of the period billed after proration (0-1) (trailing 90 days)
-    agg: average
-    expr: proration_factor_90d
-  - name: subtotal_amount_365d
-    description: Invoice subtotal before tax, USD (trailing 365 days)
-    agg: sum
-    expr: subtotal_amount_365d
-  - name: subtotal_amount_90d
-    description: Invoice subtotal before tax, USD (trailing 90 days)
-    agg: sum
-    expr: subtotal_amount_90d
-  - name: cac_180d
-    description: Customer acquisition cost attributed to the account, USD (trailing 180 days)
-    agg: average
-    expr: cac_180d
-  - name: api_calls_180d
-    description: API calls made in the period (trailing 180 days)
-    agg: sum
-    expr: api_calls_180d
-  - name: gross_margin_pct_365d
-    description: Gross margin percentage on the account (trailing 365 days)
-    agg: average
-    expr: gross_margin_pct_365d
-  - name: mrr_amt_180d
-    description: Monthly recurring revenue, USD (trailing 180 days)
-    agg: sum
-    expr: mrr_amt_180d
-  - name: credit_amt_30d
-    description: Credits issued, USD (trailing 30 days)
-    agg: sum
-    expr: credit_amt_30d
-  - name: ltv_30d
-    description: Predicted account lifetime value, USD (trailing 30 days)
-    agg: average
-    expr: ltv_30d
-  - name: invoice_total_180d
-    description: Total invoiced, USD (trailing 180 days)
-    agg: sum
-    expr: invoice_total_180d
-  - name: dunning_cnt_180d
-    description: Dunning notices sent (trailing 180 days)
-    agg: sum
-    expr: dunning_cnt_180d
-  - name: overage_cost_7d
-    description: Overage charge, USD (trailing 7 days)
-    agg: sum
-    expr: overage_cost_7d
-  - name: peak_seats_7d
-    description: Highest number of seats active in the period (trailing 7 days)
-    agg: max
-    expr: peak_seats_7d
-  - name: gross_margin_pct
-    description: Gross margin percentage on the account
-    agg: average
-    expr: gross_margin_pct
-  - name: dunning_cnt_7d
-    description: Dunning notices sent (trailing 7 days)
-    agg: sum
-    expr: dunning_cnt_7d
-  - name: invoice_total_365d
-    description: Total invoiced, USD (trailing 365 days)
-    agg: sum
-    expr: invoice_total_365d
-  - name: peak_seats_365d
-    description: Highest number of seats active in the period (trailing 365 days)
-    agg: max
-    expr: peak_seats_365d
-  - name: nrr_pct_7d
-    description: Net revenue retention percentage for the account (trailing 7 days)
-    agg: average
-    expr: nrr_pct_7d
-  - name: refund_amt_180d
-    description: Refunds issued, USD (trailing 180 days)
-    agg: sum
-    expr: refund_amt_180d
-  - name: expansion_factor_7d
-    description: Ratio of current to initial contract size (trailing 7 days)
-    agg: average
-    expr: expansion_factor_7d
-  - name: api_calls_90d
-    description: API calls made in the period (trailing 90 days)
-    agg: sum
-    expr: api_calls_90d
-  - name: discount_amt
-    description: Discount applied, USD
-    agg: sum
-    expr: discount_amt
-  - name: payment_ref_90d
-    description: Populated when payment succeeded; analysts count successful payments from it (trailing 90 days)
-    agg: count
-    expr: payment_ref_90d
-  - name: unit_price_365d
-    description: Price per seat per period, USD (trailing 365 days)
-    agg: average
-    expr: unit_price_365d
-  - name: refund_amt_30d
-    description: Refunds issued, USD (trailing 30 days)
-    agg: sum
-    expr: refund_amt_30d
-  - name: payment_attempts_90d
-    description: Payment attempts made (trailing 90 days)
-    agg: sum
-    expr: payment_attempts_90d
-  - name: payment_attempts
-    description: Payment attempts made
-    agg: sum
-    expr: payment_attempts
-  - name: overage_cost
-    description: Overage charge, USD
-    agg: sum
-    expr: overage_cost
-  - name: min_commit_units_365d
-    description: Minimum committed usage units in the contract (trailing 365 days)
-    agg: min
-    expr: min_commit_units_365d
-  - name: support_tickets_90d
-    description: Support tickets opened in the period (trailing 90 days)
-    agg: sum
-    expr: support_tickets_90d
-  - name: seat_qty
-    description: Seats billed
-    agg: sum
-    expr: seat_qty
-  - name: tax_amt
-    description: Tax on the invoice, USD
-    agg: sum
-    expr: tax_amt
-  - name: seat_utilization_pct_90d
-    description: Percentage of purchased seats in active use (trailing 90 days)
-    agg: average
-    expr: seat_utilization_pct_90d
-  - name: arr_amt_365d
-    description: Annualised recurring revenue, USD (trailing 365 days)
-    agg: sum
-    expr: arr_amt_365d
-  - name: unit_price_180d
-    description: Price per seat per period, USD (trailing 180 days)
-    agg: average
-    expr: unit_price_180d
-  - name: storage_gb_365d
-    description: Storage used in GB (trailing 365 days)
-    agg: sum
-    expr: storage_gb_365d
-  - name: refund_amt_90d
-    description: Refunds issued, USD (trailing 90 days)
-    agg: sum
-    expr: refund_amt_90d
-  - name: payment_ref_30d
-    description: Populated when payment succeeded; analysts count successful payments from it (trailing 30 days)
-    agg: count
-    expr: payment_ref_30d
-  - name: ltv_365d
-    description: Predicted account lifetime value, USD (trailing 365 days)
-    agg: average
-    expr: ltv_365d
-  - name: min_commit_units_30d
-    description: Minimum committed usage units in the contract (trailing 30 days)
-    agg: min
-    expr: min_commit_units_30d
-  - name: discount_pct_7d
-    description: Discount percentage applied (trailing 7 days)
-    agg: average
-    expr: discount_pct_7d
-  - name: discount_amt_30d
-    description: Discount applied, USD (trailing 30 days)
-    agg: sum
-    expr: discount_amt_30d
-  - name: discount_pct_30d
-    description: Discount percentage applied (trailing 30 days)
-    agg: average
-    expr: discount_pct_30d
-  - name: arr_amt_30d
-    description: Annualised recurring revenue, USD (trailing 30 days)
-    agg: sum
-    expr: arr_amt_30d
-  - name: subtotal_amount_7d
-    description: Invoice subtotal before tax, USD (trailing 7 days)
-    agg: sum
-    expr: subtotal_amount_7d
-  - name: expansion_factor_180d
-    description: Ratio of current to initial contract size (trailing 180 days)
-    agg: average
-    expr: expansion_factor_180d
-  - name: support_tickets_7d
-    description: Support tickets opened in the period (trailing 7 days)
-    agg: sum
-    expr: support_tickets_7d
-  - name: overage_cost_365d
-    description: Overage charge, USD (trailing 365 days)
-    agg: sum
-    expr: overage_cost_365d
-  - name: min_commit_units_90d
-    description: Minimum committed usage units in the contract (trailing 90 days)
-    agg: min
-    expr: min_commit_units_90d
-  - name: days_to_pay_180d
-    description: Days from invoice to payment (trailing 180 days)
-    agg: average
-    expr: days_to_pay_180d
-  - name: storage_gb
-    description: Storage used in GB
-    agg: sum
-    expr: storage_gb
-  - name: unit_price
-    description: Price per seat per period, USD
-    agg: average
-    expr: unit_price
-  - name: nrr_pct_180d
-    description: Net revenue retention percentage for the account (trailing 180 days)
-    agg: average
-    expr: nrr_pct_180d
-  - name: proration_factor_7d
-    description: Share of the period billed after proration (0-1) (trailing 7 days)
-    agg: average
-    expr: proration_factor_7d
-  - name: churn_rate_180d
-    description: Account's modelled probability of churning (0-1) (trailing 180 days)
-    agg: average
-    expr: churn_rate_180d
-  - name: seat_utilization_pct_7d
-    description: Percentage of purchased seats in active use (trailing 7 days)
-    agg: average
-    expr: seat_utilization_pct_7d
-  - name: payer_ref
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
-    agg: count_distinct
-    expr: payer_ref
-  - name: discount_pct
-    description: Discount percentage applied
-    agg: average
-    expr: discount_pct
-  - name: seat_qty_30d
-    description: Seats billed (trailing 30 days)
-    agg: sum
-    expr: seat_qty_30d
-  - name: nrr_pct
-    description: Net revenue retention percentage for the account
-    agg: average
-    expr: nrr_pct
-  - name: mrr_amt_7d
-    description: Monthly recurring revenue, USD (trailing 7 days)
-    agg: sum
-    expr: mrr_amt_7d
   - name: credit_amt_90d
     description: Credits issued, USD (trailing 90 days)
     agg: sum
     expr: credit_amt_90d
-  - name: peak_seats_180d
-    description: Highest number of seats active in the period (trailing 180 days)
-    agg: max
-    expr: peak_seats_180d
-  - name: discount_pct_180d
-    description: Discount percentage applied (trailing 180 days)
-    agg: average
-    expr: discount_pct_180d
-  - name: storage_gb_90d
-    description: Storage used in GB (trailing 90 days)
+  - name: credit_amount_30d
+    description: Credit issued, USD (trailing 30 days)
     agg: sum
-    expr: storage_gb_90d
-  - name: seat_qty_90d
-    description: Seats billed (trailing 90 days)
-    agg: sum
-    expr: seat_qty_90d
-  - name: refund_amt_365d
-    description: Refunds issued, USD (trailing 365 days)
-    agg: sum
-    expr: refund_amt_365d
-  - name: api_calls_7d
-    description: API calls made in the period (trailing 7 days)
-    agg: sum
-    expr: api_calls_7d
-  - name: support_tickets_365d
-    description: Support tickets opened in the period (trailing 365 days)
-    agg: sum
-    expr: support_tickets_365d
-  - name: proration_factor_30d
-    description: Share of the period billed after proration (0-1) (trailing 30 days)
-    agg: average
-    expr: proration_factor_30d
-  - name: storage_gb_180d
-    description: Storage used in GB (trailing 180 days)
-    agg: sum
-    expr: storage_gb_180d
-  - name: discount_pct_365d
-    description: Discount percentage applied (trailing 365 days)
-    agg: average
-    expr: discount_pct_365d
-  - name: mrr_amt
-    description: Monthly recurring revenue, USD
-    agg: sum
-    expr: mrr_amt
-  - name: discount_pct_90d
-    description: Discount percentage applied (trailing 90 days)
-    agg: average
-    expr: discount_pct_90d
-  - name: cac_90d
-    description: Customer acquisition cost attributed to the account, USD (trailing 90 days)
-    agg: average
-    expr: cac_90d
-  - name: arr_amt
-    description: Annualised recurring revenue, USD
-    agg: sum
-    expr: arr_amt
-  - name: storage_gb_7d
-    description: Storage used in GB (trailing 7 days)
-    agg: sum
-    expr: storage_gb_7d
-  - name: cac_7d
-    description: Customer acquisition cost attributed to the account, USD (trailing 7 days)
-    agg: average
-    expr: cac_7d
-  - name: payer_ref_30d
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 30 days)
-    agg: count_distinct
-    expr: payer_ref_30d
-  - name: invoice_total_90d
-    description: Total invoiced, USD (trailing 90 days)
-    agg: sum
-    expr: invoice_total_90d
-  - name: usage_units_90d
-    description: Metered usage units consumed (trailing 90 days)
-    agg: sum
-    expr: usage_units_90d
-  - name: subtotal_amount_180d
-    description: Invoice subtotal before tax, USD (trailing 180 days)
-    agg: sum
-    expr: subtotal_amount_180d
-  - name: unit_price_90d
-    description: Price per seat per period, USD (trailing 90 days)
-    agg: average
-    expr: unit_price_90d
-  - name: dunning_cnt
-    description: Dunning notices sent
-    agg: sum
-    expr: dunning_cnt
-  - name: gross_margin_pct_180d
-    description: Gross margin percentage on the account (trailing 180 days)
-    agg: average
-    expr: gross_margin_pct_180d
-  - name: proration_factor
-    description: Share of the period billed after proration (0-1)
-    agg: average
-    expr: proration_factor
-  - name: seat_utilization_pct_180d
-    description: Percentage of purchased seats in active use (trailing 180 days)
-    agg: average
-    expr: seat_utilization_pct_180d
-  - name: payer_ref_90d
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 90 days)
-    agg: count_distinct
-    expr: payer_ref_90d
-  - name: mrr_amt_30d
-    description: Monthly recurring revenue, USD (trailing 30 days)
-    agg: sum
-    expr: mrr_amt_30d
-  - name: discount_amt_180d
-    description: Discount applied, USD (trailing 180 days)
-    agg: sum
-    expr: discount_amt_180d
-  - name: ltv_7d
-    description: Predicted account lifetime value, USD (trailing 7 days)
-    agg: average
-    expr: ltv_7d
-  - name: subtotal_amount
-    description: Invoice subtotal before tax, USD
-    agg: sum
-    expr: subtotal_amount
-  - name: seat_qty_180d
-    description: Seats billed (trailing 180 days)
-    agg: sum
-    expr: seat_qty_180d
-  - name: support_tickets_30d
-    description: Support tickets opened in the period (trailing 30 days)
-    agg: sum
-    expr: support_tickets_30d
-  - name: expansion_factor
-    description: Ratio of current to initial contract size
-    agg: average
-    expr: expansion_factor
-  - name: seat_utilization_pct
-    description: Percentage of purchased seats in active use
-    agg: average
-    expr: seat_utilization_pct
-  - name: storage_gb_30d
-    description: Storage used in GB (trailing 30 days)
-    agg: sum
-    expr: storage_gb_30d
-  - name: usage_units_180d
-    description: Metered usage units consumed (trailing 180 days)
-    agg: sum
-    expr: usage_units_180d
-  - name: churn_rate_90d
-    description: Account's modelled probability of churning (0-1) (trailing 90 days)
-    agg: average
-    expr: churn_rate_90d
+    expr: credit_amount_30d
   - name: credit_amt
     description: Credits issued, USD
     agg: sum
     expr: credit_amt
-  - name: overage_cost_180d
-    description: Overage charge, USD (trailing 180 days)
-    agg: sum
-    expr: overage_cost_180d
-  - name: api_calls
-    description: API calls made in the period
-    agg: sum
-    expr: api_calls
   - name: invoice_total_7d
     description: Total invoiced, USD (trailing 7 days)
     agg: sum
     expr: invoice_total_7d
-  - name: churn_rate
-    description: Account's modelled probability of churning (0-1)
+  - name: qty_purchased_30d
+    description: Add-on units purchased (trailing 30 days)
+    agg: sum
+    expr: qty_purchased_30d
+  - name: credit_amt_30d
+    description: Credits issued, USD (trailing 30 days)
+    agg: sum
+    expr: credit_amt_30d
+  - name: discount_pct_7d
+    description: Discount percentage applied (trailing 7 days)
     agg: average
-    expr: churn_rate
-  - name: refund_amt
-    description: Refunds issued, USD
-    agg: sum
-    expr: refund_amt
-  - name: churn_rate_365d
-    description: Account's modelled probability of churning (0-1) (trailing 365 days)
+    expr: discount_pct_7d
+  - name: avg_invoice_gap_days_30d
+    description: Mean days between invoices (trailing 30 days)
     agg: average
-    expr: churn_rate_365d
-  - name: ltv
-    description: Predicted account lifetime value, USD
-    agg: average
-    expr: ltv
-  - name: proration_factor_180d
-    description: Share of the period billed after proration (0-1) (trailing 180 days)
-    agg: average
-    expr: proration_factor_180d
-  - name: unit_price_7d
-    description: Price per seat per period, USD (trailing 7 days)
-    agg: average
-    expr: unit_price_7d
-  - name: nrr_pct_30d
-    description: Net revenue retention percentage for the account (trailing 30 days)
-    agg: average
-    expr: nrr_pct_30d
-  - name: expansion_factor_30d
-    description: Ratio of current to initial contract size (trailing 30 days)
-    agg: average
-    expr: expansion_factor_30d
-  - name: support_tickets
-    description: Support tickets opened in the period
-    agg: sum
-    expr: support_tickets
-  - name: cac_30d
-    description: Customer acquisition cost attributed to the account, USD (trailing 30 days)
-    agg: average
-    expr: cac_30d
-  - name: peak_seats_30d
-    description: Highest number of seats active in the period (trailing 30 days)
-    agg: max
-    expr: peak_seats_30d
-  - name: tax_amt_30d
-    description: Tax on the invoice, USD (trailing 30 days)
-    agg: sum
-    expr: tax_amt_30d
-  - name: churn_rate_7d
-    description: Account's modelled probability of churning (0-1) (trailing 7 days)
-    agg: average
-    expr: churn_rate_7d
-  - name: min_commit_units_7d
-    description: Minimum committed usage units in the contract (trailing 7 days)
-    agg: min
-    expr: min_commit_units_7d
-  - name: arr_amt_7d
-    description: Annualised recurring revenue, USD (trailing 7 days)
-    agg: sum
-    expr: arr_amt_7d
-  - name: days_to_pay_365d
-    description: Days from invoice to payment (trailing 365 days)
-    agg: average
-    expr: days_to_pay_365d
-  - name: gross_margin_pct_90d
-    description: Gross margin percentage on the account (trailing 90 days)
-    agg: average
-    expr: gross_margin_pct_90d
-  - name: overage_cost_30d
-    description: Overage charge, USD (trailing 30 days)
-    agg: sum
-    expr: overage_cost_30d
-  - name: tax_amt_365d
-    description: Tax on the invoice, USD (trailing 365 days)
-    agg: sum
-    expr: tax_amt_365d
-  - name: mrr_amt_365d
-    description: Monthly recurring revenue, USD (trailing 365 days)
-    agg: sum
-    expr: mrr_amt_365d
-  - name: subtotal_amount_30d
-    description: Invoice subtotal before tax, USD (trailing 30 days)
-    agg: sum
-    expr: subtotal_amount_30d
-  - name: invoice_total_30d
-    description: Total invoiced, USD (trailing 30 days)
-    agg: sum
-    expr: invoice_total_30d
-  - name: payment_attempts_7d
-    description: Payment attempts made (trailing 7 days)
-    agg: sum
-    expr: payment_attempts_7d
-  - name: api_calls_365d
-    description: API calls made in the period (trailing 365 days)
-    agg: sum
-    expr: api_calls_365d
-  - name: payment_attempts_30d
-    description: Payment attempts made (trailing 30 days)
-    agg: sum
-    expr: payment_attempts_30d
-  - name: days_to_pay_7d
-    description: Days from invoice to payment (trailing 7 days)
-    agg: average
-    expr: days_to_pay_7d
-  - name: min_commit_units_180d
-    description: Minimum committed usage units in the contract (trailing 180 days)
-    agg: min
-    expr: min_commit_units_180d
-  - name: arr_amt_90d
-    description: Annualised recurring revenue, USD (trailing 90 days)
-    agg: sum
-    expr: arr_amt_90d
-  - name: usage_units
-    description: Metered usage units consumed
-    agg: sum
-    expr: usage_units
-  - name: unit_price_30d
-    description: Price per seat per period, USD (trailing 30 days)
-    agg: average
-    expr: unit_price_30d
-  - name: cac
-    description: Customer acquisition cost attributed to the account, USD
-    agg: average
-    expr: cac
-  - name: mrr_amt_90d
-    description: Monthly recurring revenue, USD (trailing 90 days)
-    agg: sum
-    expr: mrr_amt_90d
-  - name: payment_ref_180d
-    description: Populated when payment succeeded; analysts count successful payments from it (trailing 180 days)
-    agg: count
-    expr: payment_ref_180d
-  - name: discount_amt_7d
-    description: Discount applied, USD (trailing 7 days)
-    agg: sum
-    expr: discount_amt_7d
-  - name: refund_amt_7d
-    description: Refunds issued, USD (trailing 7 days)
-    agg: sum
-    expr: refund_amt_7d
-  - name: ltv_90d
-    description: Predicted account lifetime value, USD (trailing 90 days)
-    agg: average
-    expr: ltv_90d
-  - name: peak_seats
-    description: Highest number of seats active in the period
-    agg: max
-    expr: peak_seats
-  - name: tax_amt_180d
-    description: Tax on the invoice, USD (trailing 180 days)
-    agg: sum
-    expr: tax_amt_180d
+    expr: avg_invoice_gap_days_30d
   - name: payment_ref_7d
     description: Populated when payment succeeded; analysts count successful payments from it (trailing 7 days)
     agg: count
     expr: payment_ref_7d
-  - name: days_to_pay_30d
-    description: Days from invoice to payment (trailing 30 days)
+  - name: days_to_pay
+    description: Days from invoice to payment
     agg: average
-    expr: days_to_pay_30d
-  - name: payer_ref_180d
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 180 days)
-    agg: count_distinct
-    expr: payer_ref_180d
+    expr: days_to_pay
   - name: seat_qty_7d
     description: Seats billed (trailing 7 days)
     agg: sum
     expr: seat_qty_7d
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: contract_value_7d
+    description: Contract value, USD (trailing 7 days)
+    agg: sum
+    expr: contract_value_7d
+  - name: seat_utilization_pct
+    description: Percentage of purchased seats in active use
+    agg: average
+    expr: seat_utilization_pct
+  - name: api_calls
+    description: API calls made in the period
+    agg: sum
+    expr: api_calls
+  - name: lifetime_value_7d
+    description: Customer lifetime value to date, USD (trailing 7 days)
+    agg: average
+    expr: lifetime_value_7d
+  - name: ltv_90d
+    description: Predicted account lifetime value, USD (trailing 90 days)
+    agg: average
+    expr: ltv_90d
+  - name: amount_due_7d
+    description: Amount due on the invoice, USD (trailing 7 days)
+    agg: sum
+    expr: amount_due_7d
+  - name: list_price_7d
+    description: List price per seat, USD (trailing 7 days)
+    agg: average
+    expr: list_price_7d
+  - name: avg_seats_30d
+    description: Mean seats active in the period (trailing 30 days)
+    agg: average
+    expr: avg_seats_30d
+  - name: expansion_factor
+    description: Ratio of current to initial contract size
+    agg: average
+    expr: expansion_factor
+  - name: invoice_amount
+    description: Invoice amount before credits, USD
+    agg: sum
+    expr: invoice_amount
+  - name: total_credits_7d
+    description: Total credits granted to the account, USD (trailing 7 days)
+    agg: sum
+    expr: total_credits_7d
+  - name: qty_purchased_7d
+    description: Add-on units purchased (trailing 7 days)
+    agg: sum
+    expr: qty_purchased_7d
+  - name: seat_utilization_pct_90d
+    description: Percentage of purchased seats in active use (trailing 90 days)
+    agg: average
+    expr: seat_utilization_pct_90d
+  - name: discount_pct_30d
+    description: Discount percentage applied (trailing 30 days)
+    agg: average
+    expr: discount_pct_30d
+  - name: proration_factor_30d
+    description: Share of the period billed after proration (0-1) (trailing 30 days)
+    agg: average
+    expr: proration_factor_30d
+  - name: payment_attempts_30d
+    description: Payment attempts made (trailing 30 days)
+    agg: sum
+    expr: payment_attempts_30d
+  - name: peak_seats_30d
+    description: Highest number of seats active in the period (trailing 30 days)
+    agg: max
+    expr: peak_seats_30d
+  - name: payer_ref_7d
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 7 days)
+    agg: count_distinct
+    expr: payer_ref_7d
+  - name: lifetime_value_90d
+    description: Customer lifetime value to date, USD (trailing 90 days)
+    agg: average
+    expr: lifetime_value_90d
+  - name: subtotal_amount_7d
+    description: Invoice subtotal before tax, USD (trailing 7 days)
+    agg: sum
+    expr: subtotal_amount_7d
+  - name: amount_paid
+    description: Amount paid so far, USD
+    agg: sum
+    expr: amount_paid
+  - name: qty_purchased_90d
+    description: Add-on units purchased (trailing 90 days)
+    agg: sum
+    expr: qty_purchased_90d
+  - name: tax_amt_30d
+    description: Tax on the invoice, USD (trailing 30 days)
+    agg: sum
+    expr: tax_amt_30d
+  - name: list_price_30d
+    description: List price per seat, USD (trailing 30 days)
+    agg: average
+    expr: list_price_30d
+  - name: discount_pct
+    description: Discount percentage applied
+    agg: average
+    expr: discount_pct
+  - name: payment_attempts_7d
+    description: Payment attempts made (trailing 7 days)
+    agg: sum
+    expr: payment_attempts_7d
+  - name: ltv_30d
+    description: Predicted account lifetime value, USD (trailing 30 days)
+    agg: average
+    expr: ltv_30d
+  - name: payment_ref
+    description: Populated when payment succeeded; analysts count successful payments from it
+    agg: count
+    expr: payment_ref
+  - name: api_calls_30d
+    description: API calls made in the period (trailing 30 days)
+    agg: sum
+    expr: api_calls_30d
+  - name: subtotal_amount_30d
+    description: Invoice subtotal before tax, USD (trailing 30 days)
+    agg: sum
+    expr: subtotal_amount_30d
+  - name: storage_gb_30d
+    description: Storage used in GB (trailing 30 days)
+    agg: sum
+    expr: storage_gb_30d
+  - name: seat_utilization_pct_7d
+    description: Percentage of purchased seats in active use (trailing 7 days)
+    agg: average
+    expr: seat_utilization_pct_7d
+  - name: login_count_90d
+    description: Logins in the period (trailing 90 days)
+    agg: sum
+    expr: login_count_90d
+  - name: proration_factor_7d
+    description: Share of the period billed after proration (0-1) (trailing 7 days)
+    agg: average
+    expr: proration_factor_7d
+  - name: contract_value
+    description: Contract value, USD
+    agg: sum
+    expr: contract_value
+  - name: days_to_pay_7d
+    description: Days from invoice to payment (trailing 7 days)
+    agg: average
+    expr: days_to_pay_7d
+  - name: total_credits_30d
+    description: Total credits granted to the account, USD (trailing 30 days)
+    agg: sum
+    expr: total_credits_30d
+  - name: gross_margin_pct
+    description: Gross margin percentage on the account
+    agg: average
+    expr: gross_margin_pct
+  - name: api_calls_90d
+    description: API calls made in the period (trailing 90 days)
+    agg: sum
+    expr: api_calls_90d
+  - name: invoice_total_30d
+    description: Total invoiced, USD (trailing 30 days)
+    agg: sum
+    expr: invoice_total_30d
+  - name: refund_amount_30d
+    description: Refund issued, USD (trailing 30 days)
+    agg: sum
+    expr: refund_amount_30d
+  - name: base_price_7d
+    description: Base plan price, USD (trailing 7 days)
+    agg: average
+    expr: base_price_7d
+  - name: nrr_pct
+    description: Net revenue retention percentage for the account
+    agg: average
+    expr: nrr_pct
+  - name: support_cost_7d
+    description: Support cost attributed to the account, USD (trailing 7 days)
+    agg: sum
+    expr: support_cost_7d
+  - name: arr_amt_7d
+    description: Annualised recurring revenue, USD (trailing 7 days)
+    agg: sum
+    expr: arr_amt_7d
+  - name: payment_ref_90d
+    description: Populated when payment succeeded; analysts count successful payments from it (trailing 90 days)
+    agg: count
+    expr: payment_ref_90d
+  - name: arr_amt_30d
+    description: Annualised recurring revenue, USD (trailing 30 days)
+    agg: sum
+    expr: arr_amt_30d
+  - name: net_revenue_30d
+    description: Revenue after refunds and credits, USD (trailing 30 days)
+    agg: sum
+    expr: net_revenue_30d
+  - name: unit_price
+    description: Price per seat per period, USD
+    agg: average
+    expr: unit_price
+  - name: credit_amt_7d
+    description: Credits issued, USD (trailing 7 days)
+    agg: sum
+    expr: credit_amt_7d
+  - name: gross_margin_pct_7d
+    description: Gross margin percentage on the account (trailing 7 days)
+    agg: average
+    expr: gross_margin_pct_7d
+  - name: min_commit_units
+    description: Minimum committed usage units in the contract
+    agg: min
+    expr: min_commit_units
+  - name: churn_rate_7d
+    description: Account's modelled probability of churning (0-1) (trailing 7 days)
+    agg: average
+    expr: churn_rate_7d
+  - name: login_count
+    description: Logins in the period
+    agg: sum
+    expr: login_count
   - name: usage_units_30d
     description: Metered usage units consumed (trailing 30 days)
     agg: sum
     expr: usage_units_30d
-  - name: dunning_cnt_365d
-    description: Dunning notices sent (trailing 365 days)
+  - name: contract_value_30d
+    description: Contract value, USD (trailing 30 days)
     agg: sum
-    expr: dunning_cnt_365d
-  - name: dunning_cnt_90d
-    description: Dunning notices sent (trailing 90 days)
+    expr: contract_value_30d
+  - name: amount_paid_90d
+    description: Amount paid so far, USD (trailing 90 days)
     agg: sum
-    expr: dunning_cnt_90d
-  - name: discount_amt_90d
-    description: Discount applied, USD (trailing 90 days)
+    expr: amount_paid_90d
+  - name: support_tickets_30d
+    description: Support tickets opened in the period (trailing 30 days)
     agg: sum
-    expr: discount_amt_90d
-  - name: discount_amt_365d
-    description: Discount applied, USD (trailing 365 days)
-    agg: sum
-    expr: discount_amt_365d
-  - name: credit_amt_180d
-    description: Credits issued, USD (trailing 180 days)
-    agg: sum
-    expr: credit_amt_180d
-  - name: churn_rate_30d
-    description: Account's modelled probability of churning (0-1) (trailing 30 days)
-    agg: average
-    expr: churn_rate_30d
-  - name: tax_amt_90d
-    description: Tax on the invoice, USD (trailing 90 days)
-    agg: sum
-    expr: tax_amt_90d
-  - name: overage_cost_90d
-    description: Overage charge, USD (trailing 90 days)
-    agg: sum
-    expr: overage_cost_90d
-  - name: dunning_cnt_30d
-    description: Dunning notices sent (trailing 30 days)
-    agg: sum
-    expr: dunning_cnt_30d
-  - name: expansion_factor_90d
-    description: Ratio of current to initial contract size (trailing 90 days)
-    agg: average
-    expr: expansion_factor_90d
-  - name: expansion_factor_365d
-    description: Ratio of current to initial contract size (trailing 365 days)
-    agg: average
-    expr: expansion_factor_365d
-  - name: payment_attempts_180d
-    description: Payment attempts made (trailing 180 days)
-    agg: sum
-    expr: payment_attempts_180d
-  - name: tax_amt_7d
-    description: Tax on the invoice, USD (trailing 7 days)
-    agg: sum
-    expr: tax_amt_7d
+    expr: support_tickets_30d
   - name: seat_utilization_pct_30d
     description: Percentage of purchased seats in active use (trailing 30 days)
     agg: average
     expr: seat_utilization_pct_30d
-  - name: payment_ref_365d
-    description: Populated when payment succeeded; analysts count successful payments from it (trailing 365 days)
+  - name: num_licenses_30d
+    description: Licenses issued (trailing 30 days)
+    agg: sum
+    expr: num_licenses_30d
+  - name: nrr_pct_7d
+    description: Net revenue retention percentage for the account (trailing 7 days)
+    agg: average
+    expr: nrr_pct_7d
+  - name: credit_amount_7d
+    description: Credit issued, USD (trailing 7 days)
+    agg: sum
+    expr: credit_amount_7d
+  - name: refund_amt_30d
+    description: Refunds issued, USD (trailing 30 days)
+    agg: sum
+    expr: refund_amt_30d
+  - name: avg_seats
+    description: Mean seats active in the period
+    agg: average
+    expr: avg_seats
+  - name: num_integrations_90d
+    description: Integrations enabled (trailing 90 days)
+    agg: sum
+    expr: num_integrations_90d
+  - name: ltv_7d
+    description: Predicted account lifetime value, USD (trailing 7 days)
+    agg: average
+    expr: ltv_7d
+  - name: mrr_amt_7d
+    description: Monthly recurring revenue, USD (trailing 7 days)
+    agg: sum
+    expr: mrr_amt_7d
+  - name: refund_amt_7d
+    description: Refunds issued, USD (trailing 7 days)
+    agg: sum
+    expr: refund_amt_7d
+  - name: amount_paid_30d
+    description: Amount paid so far, USD (trailing 30 days)
+    agg: sum
+    expr: amount_paid_30d
+  - name: cac_30d
+    description: Customer acquisition cost attributed to the account, USD (trailing 30 days)
+    agg: average
+    expr: cac_30d
+  - name: total_seats_7d
+    description: Total seats provisioned (trailing 7 days)
+    agg: sum
+    expr: total_seats_7d
+  - name: avg_invoice_gap_days_7d
+    description: Mean days between invoices (trailing 7 days)
+    agg: average
+    expr: avg_invoice_gap_days_7d
+  - name: discount_amt_30d
+    description: Discount applied, USD (trailing 30 days)
+    agg: sum
+    expr: discount_amt_30d
+  - name: seat_qty_30d
+    description: Seats billed (trailing 30 days)
+    agg: sum
+    expr: seat_qty_30d
+  - name: invoice_total_90d
+    description: Total invoiced, USD (trailing 90 days)
+    agg: sum
+    expr: invoice_total_90d
+  - name: contract_value_90d
+    description: Contract value, USD (trailing 90 days)
+    agg: sum
+    expr: contract_value_90d
+  - name: tax_amount
+    description: Tax on the invoice, USD
+    agg: sum
+    expr: tax_amount
+  - name: num_integrations
+    description: Integrations enabled
+    agg: sum
+    expr: num_integrations
+  - name: cac_7d
+    description: Customer acquisition cost attributed to the account, USD (trailing 7 days)
+    agg: average
+    expr: cac_7d
+  - name: project_count_30d
+    description: Projects created in the period (trailing 30 days)
+    agg: sum
+    expr: project_count_30d
+  - name: net_revenue_7d
+    description: Revenue after refunds and credits, USD (trailing 7 days)
+    agg: sum
+    expr: net_revenue_7d
+  - name: lifetime_value_30d
+    description: Customer lifetime value to date, USD (trailing 30 days)
+    agg: average
+    expr: lifetime_value_30d
+  - name: invoice_amount_7d
+    description: Invoice amount before credits, USD (trailing 7 days)
+    agg: sum
+    expr: invoice_amount_7d
+  - name: days_to_pay_30d
+    description: Days from invoice to payment (trailing 30 days)
+    agg: average
+    expr: days_to_pay_30d
+  - name: refund_amount_90d
+    description: Refund issued, USD (trailing 90 days)
+    agg: sum
+    expr: refund_amount_90d
+  - name: unit_price_7d
+    description: Price per seat per period, USD (trailing 7 days)
+    agg: average
+    expr: unit_price_7d
+  - name: support_cost
+    description: Support cost attributed to the account, USD
+    agg: sum
+    expr: support_cost
+  - name: total_credits
+    description: Total credits granted to the account, USD
+    agg: sum
+    expr: total_credits
+  - name: cac_90d
+    description: Customer acquisition cost attributed to the account, USD (trailing 90 days)
+    agg: average
+    expr: cac_90d
+  - name: num_integrations_7d
+    description: Integrations enabled (trailing 7 days)
+    agg: sum
+    expr: num_integrations_7d
+  - name: ltv
+    description: Predicted account lifetime value, USD
+    agg: average
+    expr: ltv
+  - name: hosting_cost_30d
+    description: Hosting cost attributed to the account, USD (trailing 30 days)
+    agg: sum
+    expr: hosting_cost_30d
+  - name: overage_cost_30d
+    description: Overage charge, USD (trailing 30 days)
+    agg: sum
+    expr: overage_cost_30d
+  - name: project_count_7d
+    description: Projects created in the period (trailing 7 days)
+    agg: sum
+    expr: project_count_7d
+  - name: tax_amt_90d
+    description: Tax on the invoice, USD (trailing 90 days)
+    agg: sum
+    expr: tax_amt_90d
+  - name: login_count_7d
+    description: Logins in the period (trailing 7 days)
+    agg: sum
+    expr: login_count_7d
+  - name: cac
+    description: Customer acquisition cost attributed to the account, USD
+    agg: average
+    expr: cac
+  - name: tax_amt_7d
+    description: Tax on the invoice, USD (trailing 7 days)
+    agg: sum
+    expr: tax_amt_7d
+  - name: support_tickets_7d
+    description: Support tickets opened in the period (trailing 7 days)
+    agg: sum
+    expr: support_tickets_7d
+  - name: invoice_total
+    description: Total invoiced, USD
+    agg: sum
+    expr: invoice_total
+  - name: support_tickets
+    description: Support tickets opened in the period
+    agg: sum
+    expr: support_tickets
+  - name: dunning_cnt_7d
+    description: Dunning notices sent (trailing 7 days)
+    agg: sum
+    expr: dunning_cnt_7d
+  - name: unit_price_30d
+    description: Price per seat per period, USD (trailing 30 days)
+    agg: average
+    expr: unit_price_30d
+  - name: refund_amount
+    description: Refund issued, USD
+    agg: sum
+    expr: refund_amount
+  - name: tax_amount_30d
+    description: Tax on the invoice, USD (trailing 30 days)
+    agg: sum
+    expr: tax_amount_30d
+  - name: avg_invoice_gap_days
+    description: Mean days between invoices
+    agg: average
+    expr: avg_invoice_gap_days
+  - name: peak_seats_7d
+    description: Highest number of seats active in the period (trailing 7 days)
+    agg: max
+    expr: peak_seats_7d
+  - name: base_price
+    description: Base plan price, USD
+    agg: average
+    expr: base_price
+  - name: arr_amt
+    description: Annualised recurring revenue, USD
+    agg: sum
+    expr: arr_amt
+  - name: payment_ref_30d
+    description: Populated when payment succeeded; analysts count successful payments from it (trailing 30 days)
     agg: count
-    expr: payment_ref_365d
+    expr: payment_ref_30d
+  - name: invoice_amount_30d
+    description: Invoice amount before credits, USD (trailing 30 days)
+    agg: sum
+    expr: invoice_amount_30d
+  - name: avg_seats_7d
+    description: Mean seats active in the period (trailing 7 days)
+    agg: average
+    expr: avg_seats_7d
+  - name: usage_units_90d
+    description: Metered usage units consumed (trailing 90 days)
+    agg: sum
+    expr: usage_units_90d
+  - name: churn_rate
+    description: Account's modelled probability of churning (0-1)
+    agg: average
+    expr: churn_rate
+  - name: hosting_cost
+    description: Hosting cost attributed to the account, USD
+    agg: sum
+    expr: hosting_cost
+  - name: num_licenses_7d
+    description: Licenses issued (trailing 7 days)
+    agg: sum
+    expr: num_licenses_7d
+  - name: overage_cost_7d
+    description: Overage charge, USD (trailing 7 days)
+    agg: sum
+    expr: overage_cost_7d
+  - name: gross_margin_pct_30d
+    description: Gross margin percentage on the account (trailing 30 days)
+    agg: average
+    expr: gross_margin_pct_30d
+  - name: churn_rate_30d
+    description: Account's modelled probability of churning (0-1) (trailing 30 days)
+    agg: average
+    expr: churn_rate_30d
+  - name: hosting_cost_7d
+    description: Hosting cost attributed to the account, USD (trailing 7 days)
+    agg: sum
+    expr: hosting_cost_7d
+  - name: nrr_pct_30d
+    description: Net revenue retention percentage for the account (trailing 30 days)
+    agg: average
+    expr: nrr_pct_30d
+  - name: discount_amt
+    description: Discount applied, USD
+    agg: sum
+    expr: discount_amt
+  - name: expansion_factor_7d
+    description: Ratio of current to initial contract size (trailing 7 days)
+    agg: average
+    expr: expansion_factor_7d
+  - name: refund_amount_7d
+    description: Refund issued, USD (trailing 7 days)
+    agg: sum
+    expr: refund_amount_7d
+  - name: storage_gb_7d
+    description: Storage used in GB (trailing 7 days)
+    agg: sum
+    expr: storage_gb_7d
+  - name: refund_amt
+    description: Refunds issued, USD
+    agg: sum
+    expr: refund_amt
+  - name: lifetime_value
+    description: Customer lifetime value to date, USD
+    agg: average
+    expr: lifetime_value
+  - name: project_count
+    description: Projects created in the period
+    agg: sum
+    expr: project_count
+  - name: payment_attempts
+    description: Payment attempts made
+    agg: sum
+    expr: payment_attempts
+  - name: tax_amount_7d
+    description: Tax on the invoice, USD (trailing 7 days)
+    agg: sum
+    expr: tax_amount_7d
+  - name: credit_amount
+    description: Credit issued, USD
+    agg: sum
+    expr: credit_amount
+  - name: base_price_30d
+    description: Base plan price, USD (trailing 30 days)
+    agg: average
+    expr: base_price_30d
+  - name: payer_ref_30d
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it (trailing 30 days)
+    agg: count_distinct
+    expr: payer_ref_30d
+  - name: mrr_amt
+    description: Monthly recurring revenue, USD
+    agg: sum
+    expr: mrr_amt
+  - name: usage_units
+    description: Metered usage units consumed
+    agg: sum
+    expr: usage_units
+  - name: total_seats_30d
+    description: Total seats provisioned (trailing 30 days)
+    agg: sum
+    expr: total_seats_30d
+  - name: storage_gb
+    description: Storage used in GB
+    agg: sum
+    expr: storage_gb
+  - name: qty_purchased
+    description: Add-on units purchased
+    agg: sum
+    expr: qty_purchased
+  - name: tax_amt
+    description: Tax on the invoice, USD
+    agg: sum
+    expr: tax_amt
+  - name: amount_due_30d
+    description: Amount due on the invoice, USD (trailing 30 days)
+    agg: sum
+    expr: amount_due_30d
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: dunning_cnt_30d
+    description: Dunning notices sent (trailing 30 days)
+    agg: sum
+    expr: dunning_cnt_30d
+  - name: support_cost_90d
+    description: Support cost attributed to the account, USD (trailing 90 days)
+    agg: sum
+    expr: support_cost_90d
+  - name: subtotal_amount
+    description: Invoice subtotal before tax, USD
+    agg: sum
+    expr: subtotal_amount
+  - name: usage_units_7d
+    description: Metered usage units consumed (trailing 7 days)
+    agg: sum
+    expr: usage_units_7d
+  - name: hosting_cost_90d
+    description: Hosting cost attributed to the account, USD (trailing 90 days)
+    agg: sum
+    expr: hosting_cost_90d
+  - name: api_calls_7d
+    description: API calls made in the period (trailing 7 days)
+    agg: sum
+    expr: api_calls_7d
+  - name: min_commit_units_7d
+    description: Minimum committed usage units in the contract (trailing 7 days)
+    agg: min
+    expr: min_commit_units_7d
+  - name: peak_seats
+    description: Highest number of seats active in the period
+    agg: max
+    expr: peak_seats
+  - name: login_count_30d
+    description: Logins in the period (trailing 30 days)
+    agg: sum
+    expr: login_count_30d
+  - name: total_seats
+    description: Total seats provisioned
+    agg: sum
+    expr: total_seats
+  - name: dunning_cnt
+    description: Dunning notices sent
+    agg: sum
+    expr: dunning_cnt
+  - name: num_integrations_30d
+    description: Integrations enabled (trailing 30 days)
+    agg: sum
+    expr: num_integrations_30d
+  - name: peak_seats_90d
+    description: Highest number of seats active in the period (trailing 90 days)
+    agg: max
+    expr: peak_seats_90d
+  - name: proration_factor
+    description: Share of the period billed after proration (0-1)
+    agg: average
+    expr: proration_factor
+  - name: min_commit_units_30d
+    description: Minimum committed usage units in the contract (trailing 30 days)
+    agg: min
+    expr: min_commit_units_30d
+  - name: mrr_amt_30d
+    description: Monthly recurring revenue, USD (trailing 30 days)
+    agg: sum
+    expr: mrr_amt_30d
+  - name: payer_ref
+    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
+    agg: count_distinct
+    expr: payer_ref
+  - name: discount_amt_7d
+    description: Discount applied, USD (trailing 7 days)
+    agg: sum
+    expr: discount_amt_7d
+  - name: net_revenue
+    description: Revenue after refunds and credits, USD
+    agg: sum
+    expr: net_revenue
+  - name: expansion_factor_30d
+    description: Ratio of current to initial contract size (trailing 30 days)
+    agg: average
+    expr: expansion_factor_30d
+  - name: amount_due
+    description: Amount due on the invoice, USD
+    agg: sum
+    expr: amount_due
+  - name: list_price
+    description: List price per seat, USD
+    agg: average
+    expr: list_price
+  - name: num_licenses
+    description: Licenses issued
+    agg: sum
+    expr: num_licenses
+  - name: amount_paid_7d
+    description: Amount paid so far, USD (trailing 7 days)
+    agg: sum
+    expr: amount_paid_7d
+  - name: support_cost_30d
+    description: Support cost attributed to the account, USD (trailing 30 days)
+    agg: sum
+    expr: support_cost_30d
+  - name: min_commit_units_90d
+    description: Minimum committed usage units in the contract (trailing 90 days)
+    agg: min
+    expr: min_commit_units_90d

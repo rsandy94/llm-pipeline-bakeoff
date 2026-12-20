@@ -3,33 +3,33 @@ semantic_models:
   description: 'Synthetic saas table: credits refunds.'
   model: ref('credits_refunds')
   defaults:
-    agg_time_dimension: renewed_dt
+    agg_time_dimension: cancelled_dt
   entities:
   - name: credits_refund
     type: primary
     expr: credits_refund_id
-  - name: subscription
-    type: foreign
-    expr: subscription_id
   - name: plan
     type: foreign
     expr: plan_id
+  - name: invoice
+    type: foreign
+    expr: invoice_id
   dimensions:
-  - name: plan_tier
-    type: categorical
-  - name: size
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: cost_center_cd
+  - name: churn_reason_cd
     type: categorical
   - name: industry_cd
     type: categorical
-  - name: total_segment
+  - name: status_cd
     type: categorical
-  - name: billing_cycle_cd
+  - name: is_trial_flg
     type: categorical
-  - name: renewed_dt
+  - name: tax_cd
+    type: categorical
+  - name: signup_channel_cd
+    type: categorical
+  - name: size
+    type: categorical
+  - name: cancelled_dt
     type: time
     type_params:
       time_granularity: day
@@ -38,43 +38,43 @@ semantic_models:
     type_params:
       time_granularity: day
   measures:
-  - name: proration_factor
-    description: Share of the period billed after proration (0-1)
-    agg: average
-    expr: proration_factor
-  - name: arr_amt
-    description: Annualised recurring revenue, USD
+  - name: usage_units
+    description: Metered usage units consumed
     agg: sum
-    expr: arr_amt
-  - name: churn_rate
-    description: Account's modelled probability of churning (0-1)
-    agg: average
-    expr: churn_rate
+    expr: usage_units
   - name: discount_amt
     description: Discount applied, USD
     agg: sum
     expr: discount_amt
-  - name: gross_margin_pct
-    description: Gross margin percentage on the account
-    agg: average
-    expr: gross_margin_pct
-  - name: nrr_pct
-    description: Net revenue retention percentage for the account
-    agg: average
-    expr: nrr_pct
-  - name: discount_pct
-    description: Discount percentage applied
-    agg: average
-    expr: discount_pct
-  - name: payer_ref
-    description: Hashed ID of the payer, always populated; analysts count distinct payers from it
-    agg: count_distinct
-    expr: payer_ref
-  - name: credit_amt
-    description: Credits issued, USD
+  - name: amount_due
+    description: Amount due on the invoice, USD
     agg: sum
-    expr: credit_amt
-  - name: payment_ref
-    description: Populated when payment succeeded; analysts count successful payments from it
-    agg: count
-    expr: payment_ref
+    expr: amount_due
+  - name: unit_price
+    description: Price per seat per period, USD
+    agg: average
+    expr: unit_price
+  - name: base_price
+    description: Base plan price, USD
+    agg: average
+    expr: base_price
+  - name: seat_qty
+    description: Seats billed
+    agg: sum
+    expr: seat_qty
+  - name: total_credits
+    description: Total credits granted to the account, USD
+    agg: sum
+    expr: total_credits
+  - name: overage_cost
+    description: Overage charge, USD
+    agg: sum
+    expr: overage_cost
+  - name: contract_value
+    description: Contract value, USD
+    agg: sum
+    expr: contract_value
+  - name: total_seats
+    description: Total seats provisioned
+    agg: sum
+    expr: total_seats

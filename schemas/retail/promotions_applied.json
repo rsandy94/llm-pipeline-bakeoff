@@ -10,54 +10,29 @@
       "comment": "Unique identifier of the promotions applied row"
     },
     {
-      "name": "items_cnt",
-      "type": "integer",
-      "comment": "Number of line items in the order"
-    },
-    {
-      "name": "units_shipped",
-      "type": "integer",
-      "comment": "Units actually shipped"
-    },
-    {
-      "name": "is_gift_flg",
-      "type": "boolean",
-      "comment": "True when the order is marked as a gift"
-    },
-    {
-      "name": "payment_ts",
-      "type": "timestamp",
-      "comment": "When payment was captured"
-    },
-    {
-      "name": "device_type",
-      "type": "string",
-      "comment": "Device used to place the order"
-    },
-    {
-      "name": "zip_cd",
-      "type": "string",
-      "comment": "Destination postal code"
-    },
-    {
-      "name": "earliest_promise_days",
-      "type": "integer",
-      "comment": "Fastest delivery promise offered, in days"
-    },
-    {
-      "name": "cart_abandon_pct",
+      "name": "gross_amount",
       "type": "decimal",
-      "comment": "Percentage of the customer's carts abandoned in the last 90 days"
+      "comment": "Gross order value before discounts, USD"
     },
     {
-      "name": "currency_cd",
+      "name": "status_cd",
       "type": "string",
-      "comment": "ISO currency code of the order"
+      "comment": "Order lifecycle status code"
     },
     {
-      "name": "store_id",
+      "name": "peak_basket_size",
+      "type": "integer",
+      "comment": "Largest basket size seen in the session"
+    },
+    {
+      "name": "country_cd",
       "type": "string",
-      "comment": "Reference to the store that handled the sale"
+      "comment": "Destination country code"
+    },
+    {
+      "name": "tax_amt",
+      "type": "decimal",
+      "comment": "Tax charged on the order, USD"
     },
     {
       "name": "aov",
@@ -65,14 +40,39 @@
       "comment": "Customer's average order value to date, USD"
     },
     {
-      "name": "shipping_cost",
+      "name": "handling_cost",
       "type": "decimal",
-      "comment": "Shipping charge billed to the customer, USD"
+      "comment": "Warehouse handling cost for the order, USD"
     },
     {
-      "name": "avg_item_value",
+      "name": "unit_price",
       "type": "decimal",
-      "comment": "Mean value of the items in the order, USD"
+      "comment": "List price per unit at order time, USD"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "comment": "Reference to the customer who placed the order"
+    },
+    {
+      "name": "loyalty_tier",
+      "type": "string",
+      "comment": "Customer loyalty tier at the time of order"
+    },
+    {
+      "name": "order_ts",
+      "type": "timestamp",
+      "comment": "When the order was placed"
+    },
+    {
+      "name": "amount_band",
+      "type": "string",
+      "comment": "Order size band label (S, M, L, XL)"
+    },
+    {
+      "name": "order_revenue",
+      "type": "decimal",
+      "comment": "Recognised revenue for the order, USD"
     }
   ]
 }

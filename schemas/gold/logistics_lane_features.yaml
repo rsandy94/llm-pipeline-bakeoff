@@ -3,236 +3,224 @@ semantic_models:
   description: Synthetic logistics feature table, one row per entity.
   model: ref('logistics_lane_features')
   defaults:
-    agg_time_dimension: departed_dt
+    agg_time_dimension: first_delivery_ts
   entities:
   - name: lane
     type: primary
     expr: lane_id
-  - name: carrier
-    type: foreign
-    expr: carrier_id
-  - name: related_container
-    type: foreign
-    expr: related_container_id
-  - name: driver
-    type: foreign
-    expr: driver_id
-  - name: related_dest_hub
-    type: foreign
-    expr: related_dest_hub_id
-  - name: related_shipper
-    type: foreign
-    expr: related_shipper_id
-  - name: route
-    type: foreign
-    expr: route_id
-  - name: related_carrier
-    type: foreign
-    expr: related_carrier_id
-  - name: vehicle
-    type: foreign
-    expr: vehicle_id
-  - name: dest_hub
-    type: foreign
-    expr: dest_hub_id
-  - name: parent_shipper
-    type: foreign
-    expr: parent_shipper_id
-  - name: parent_driver
-    type: foreign
-    expr: parent_driver_id
-  - name: shipper
-    type: foreign
-    expr: shipper_id
-  - name: related_route
-    type: foreign
-    expr: related_route_id
-  - name: parent_vehicle
-    type: foreign
-    expr: parent_vehicle_id
-  - name: parent_origin_hub
-    type: foreign
-    expr: parent_origin_hub_id
-  - name: related_origin_hub
-    type: foreign
-    expr: related_origin_hub_id
-  - name: parent_route
-    type: foreign
-    expr: parent_route_id
-  - name: parent_dest_hub
-    type: foreign
-    expr: parent_dest_hub_id
   - name: parent_container
     type: foreign
     expr: parent_container_id
-  - name: origin_hub
+  - name: related_shipper
     type: foreign
-    expr: origin_hub_id
-  - name: parent_carrier
+    expr: related_shipper_id
+  - name: related_driver
     type: foreign
-    expr: parent_carrier_id
+    expr: related_driver_id
+  - name: parent_route
+    type: foreign
+    expr: parent_route_id
+  - name: related_route
+    type: foreign
+    expr: related_route_id
+  - name: driver
+    type: foreign
+    expr: driver_id
+  - name: dest_hub
+    type: foreign
+    expr: dest_hub_id
+  - name: carrier
+    type: foreign
+    expr: carrier_id
+  - name: related_vehicle
+    type: foreign
+    expr: related_vehicle_id
+  - name: related_carrier
+    type: foreign
+    expr: related_carrier_id
+  - name: related_dest_hub
+    type: foreign
+    expr: related_dest_hub_id
+  - name: vehicle
+    type: foreign
+    expr: vehicle_id
+  - name: shipper
+    type: foreign
+    expr: shipper_id
+  - name: parent_vehicle
+    type: foreign
+    expr: parent_vehicle_id
+  - name: route
+    type: foreign
+    expr: route_id
   - name: container
     type: foreign
     expr: container_id
+  - name: parent_carrier
+    type: foreign
+    expr: parent_carrier_id
+  - name: parent_driver
+    type: foreign
+    expr: parent_driver_id
+  - name: parent_origin_hub
+    type: foreign
+    expr: parent_origin_hub_id
+  - name: parent_dest_hub
+    type: foreign
+    expr: parent_dest_hub_id
+  - name: parent_shipper
+    type: foreign
+    expr: parent_shipper_id
+  - name: origin_hub
+    type: foreign
+    expr: origin_hub_id
   dimensions:
-  - name: first_equip_size
+  - name: first_pkg_type_cd
     type: categorical
-  - name: last_pkg_type_cd
-    type: categorical
-  - name: first_origin_country_cd
-    type: categorical
-  - name: last_incoterm_cd
-    type: categorical
-  - name: prev_pkg_type_cd
-    type: categorical
-  - name: origin_country_cd
-    type: categorical
-  - name: prev_region_cd
-    type: categorical
-  - name: first_region_cd
-    type: categorical
-  - name: first_mode_cd
-    type: categorical
-  - name: first_service_level_cd
-    type: categorical
-  - name: prev_service_level_cd
-    type: categorical
-  - name: first_hazmat_flg
-    type: categorical
-  - name: price_tier
-    type: categorical
-  - name: prev_origin_country_cd
+  - name: prev_sum_insured_band
     type: categorical
   - name: sum_insured_band
     type: categorical
-  - name: temperature_class
+  - name: last_exception_cd
     type: categorical
   - name: last_region_cd
     type: categorical
-  - name: last_equip_size
-    type: categorical
-  - name: first_sum_insured_band
-    type: categorical
-  - name: prev_dest_country_cd
-    type: categorical
-  - name: first_price_tier
-    type: categorical
-  - name: prev_mode_cd
-    type: categorical
-  - name: prev_equip_size
-    type: categorical
-  - name: first_pkg_type_cd
-    type: categorical
-  - name: prev_incoterm_cd
-    type: categorical
-  - name: prev_hazmat_flg
-    type: categorical
-  - name: prev_status_cd
-    type: categorical
-  - name: pkg_type_cd
-    type: categorical
-  - name: last_status_cd
-    type: categorical
-  - name: first_temperature_class
-    type: categorical
-  - name: last_exception_cd
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: last_service_level_cd
+  - name: last_amount_band
     type: categorical
   - name: first_incoterm_cd
     type: categorical
-  - name: mode_cd
+  - name: first_hazmat_flg
+    type: categorical
+  - name: last_sum_insured_band
+    type: categorical
+  - name: prev_region_cd
     type: categorical
   - name: last_temperature_class
     type: categorical
-  - name: priority
-    type: categorical
-  - name: incoterm_cd
-    type: categorical
-  - name: prev_price_tier
-    type: categorical
-  - name: last_batch_num
-    type: categorical
-  - name: batch_num
-    type: categorical
-  - name: first_status_cd
+  - name: prev_cost_center_cd
     type: categorical
   - name: last_price_tier
     type: categorical
-  - name: first_priority
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: first_dest_country_cd
-    type: categorical
-  - name: total_segment
-    type: categorical
-  - name: prev_exception_cd
-    type: categorical
-  - name: dest_country_cd
+  - name: equip_size
     type: categorical
   - name: exception_cd
     type: categorical
-  - name: service_level_cd
+  - name: last_incoterm_cd
     type: categorical
-  - name: amount_band
+  - name: first_temperature_class
+    type: categorical
+  - name: last_pkg_type_cd
+    type: categorical
+  - name: first_mode_cd
+    type: categorical
+  - name: temperature_class
+    type: categorical
+  - name: prev_exception_cd
+    type: categorical
+  - name: first_region_cd
+    type: categorical
+  - name: last_dest_country_cd
+    type: categorical
+  - name: dest_country_cd
+    type: categorical
+  - name: incoterm_cd
+    type: categorical
+  - name: last_origin_country_cd
+    type: categorical
+  - name: first_batch_num
+    type: categorical
+  - name: last_status_cd
+    type: categorical
+  - name: first_status_cd
     type: categorical
   - name: prev_priority
     type: categorical
-  - name: first_exception_cd
+  - name: pkg_type_cd
+    type: categorical
+  - name: prev_temperature_class
+    type: categorical
+  - name: total_segment
+    type: categorical
+  - name: prev_equip_size
+    type: categorical
+  - name: first_total_segment
+    type: categorical
+  - name: prev_price_tier
+    type: categorical
+  - name: region_cd
+    type: categorical
+  - name: prev_service_level_cd
     type: categorical
   - name: prev_amount_band
     type: categorical
   - name: last_mode_cd
     type: categorical
+  - name: first_origin_country_cd
+    type: categorical
   - name: prev_batch_num
-    type: categorical
-  - name: last_dest_country_cd
-    type: categorical
-  - name: prev_temperature_class
-    type: categorical
-  - name: first_batch_num
-    type: categorical
-  - name: first_total_segment
-    type: categorical
-  - name: last_amount_band
-    type: categorical
-  - name: first_amount_band
-    type: categorical
-  - name: last_cost_center_cd
-    type: categorical
-  - name: last_hazmat_flg
     type: categorical
   - name: first_cost_center_cd
     type: categorical
-  - name: prev_total_segment
+  - name: last_priority
     type: categorical
-  - name: prev_cost_center_cd
+  - name: first_sum_insured_band
     type: categorical
-  - name: prev_sum_insured_band
+  - name: prev_status_cd
     type: categorical
-  - name: region_cd
+  - name: price_tier
     type: categorical
-  - name: equip_size
+  - name: first_service_level_cd
+    type: categorical
+  - name: prev_incoterm_cd
+    type: categorical
+  - name: last_service_level_cd
+    type: categorical
+  - name: amount_band
+    type: categorical
+  - name: first_equip_size
+    type: categorical
+  - name: last_hazmat_flg
+    type: categorical
+  - name: last_batch_num
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: priority
+    type: categorical
+  - name: prev_dest_country_cd
+    type: categorical
+  - name: mode_cd
+    type: categorical
+  - name: first_amount_band
+    type: categorical
+  - name: first_dest_country_cd
     type: categorical
   - name: hazmat_flg
     type: categorical
-  - name: last_priority
+  - name: prev_mode_cd
     type: categorical
-  - name: departed_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: customs_cleared_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: delivery_ts
-    type: time
-    type_params:
-      time_granularity: day
+  - name: prev_total_segment
+    type: categorical
+  - name: prev_origin_country_cd
+    type: categorical
+  - name: prev_hazmat_flg
+    type: categorical
+  - name: service_level_cd
+    type: categorical
+  - name: batch_num
+    type: categorical
+  - name: origin_country_cd
+    type: categorical
+  - name: first_price_tier
+    type: categorical
+  - name: first_priority
+    type: categorical
+  - name: prev_pkg_type_cd
+    type: categorical
+  - name: status_cd
+    type: categorical
+  - name: first_exception_cd
+    type: categorical
   - name: first_delivery_ts
     type: time
     type_params:
@@ -241,11 +229,7 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: first_customs_cleared_dt
-    type: time
-    type_params:
-      time_granularity: day
-  - name: arrived_dt
+  - name: delivery_ts
     type: time
     type_params:
       time_granularity: day
@@ -253,7 +237,15 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: last_pickup_ts
+  - name: pickup_ts
+    type: time
+    type_params:
+      time_granularity: day
+  - name: departed_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: last_scan_ts
     type: time
     type_params:
       time_granularity: day
@@ -261,15 +253,11 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: first_eta_ts
+    type: time
+    type_params:
+      time_granularity: day
   - name: first_pickup_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_scan_ts
-    type: time
-    type_params:
-      time_granularity: day
-  - name: first_arrived_dt
     type: time
     type_params:
       time_granularity: day
@@ -277,11 +265,15 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: first_eta_ts
+  - name: arrived_dt
     type: time
     type_params:
       time_granularity: day
-  - name: pickup_ts
+  - name: first_arrived_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_customs_cleared_dt
     type: time
     type_params:
       time_granularity: day
@@ -289,459 +281,587 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
+  - name: customs_cleared_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: first_scan_ts
+    type: time
+    type_params:
+      time_granularity: day
   measures:
-  - name: co2_kg_30d
-    description: Estimated CO2 emissions in kg (trailing 30 days)
-    agg: sum
-    expr: co2_kg_30d
-  - name: base_rate_amount_180d
-    description: Base rate charged, USD (trailing 180 days)
-    agg: sum
-    expr: base_rate_amount_180d
-  - name: piece_qty_7d
-    description: Number of pieces in the shipment (trailing 7 days)
-    agg: sum
-    expr: piece_qty_7d
-  - name: freight_cost_180d
-    description: Freight charge billed, USD (trailing 180 days)
-    agg: sum
-    expr: freight_cost_180d
-  - name: utilization_pct_365d
-    description: Percentage of hub capacity used (trailing 365 days)
-    agg: average
-    expr: utilization_pct_365d
-  - name: fuel_surcharge_amt_365d
-    description: Fuel surcharge billed, USD (trailing 365 days)
-    agg: sum
-    expr: fuel_surcharge_amt_365d
-  - name: customs_duty_amt_90d
-    description: Customs duty paid, USD (trailing 90 days)
-    agg: sum
-    expr: customs_duty_amt_90d
-  - name: transit_days_180d
-    description: Days in transit (trailing 180 days)
-    agg: average
-    expr: transit_days_180d
-  - name: fuel_l_180d
-    description: Fuel used in litres (trailing 180 days)
-    agg: sum
-    expr: fuel_l_180d
   - name: fuel_l
     description: Fuel used in litres
     agg: sum
     expr: fuel_l
-  - name: piece_qty_90d
-    description: Number of pieces in the shipment (trailing 90 days)
-    agg: sum
-    expr: piece_qty_90d
-  - name: declared_value_90d
-    description: Customs declared value of the goods, USD (trailing 90 days)
-    agg: sum
-    expr: declared_value_90d
-  - name: scan_cnt_180d
-    description: Number of scans recorded (trailing 180 days)
-    agg: sum
-    expr: scan_cnt_180d
-  - name: stop_cnt_30d
-    description: Number of intermediate stops (trailing 30 days)
-    agg: sum
-    expr: stop_cnt_30d
-  - name: avg_speed_kmh
-    description: Mean speed over the leg in km/h
-    agg: average
-    expr: avg_speed_kmh
-  - name: scan_cnt_7d
-    description: Number of scans recorded (trailing 7 days)
-    agg: sum
-    expr: scan_cnt_7d
-  - name: base_rate_amount_7d
-    description: Base rate charged, USD (trailing 7 days)
-    agg: sum
-    expr: base_rate_amount_7d
-  - name: freight_cost_30d
-    description: Freight charge billed, USD (trailing 30 days)
-    agg: sum
-    expr: freight_cost_30d
-  - name: delay_mins_30d
-    description: Minutes late versus the plan (trailing 30 days)
-    agg: average
-    expr: delay_mins_30d
-  - name: declared_value_365d
-    description: Customs declared value of the goods, USD (trailing 365 days)
-    agg: sum
-    expr: declared_value_365d
-  - name: driver_ref
-    description: Driver on the leg, always populated; analysts count distinct drivers from it
-    agg: count_distinct
-    expr: driver_ref
-  - name: claim_ref_365d
-    description: Populated when a claim was filed; analysts count claims from it (trailing 365 days)
-    agg: count
-    expr: claim_ref_365d
-  - name: customs_duty_amt_30d
-    description: Customs duty paid, USD (trailing 30 days)
-    agg: sum
-    expr: customs_duty_amt_30d
-  - name: scan_cnt_90d
-    description: Number of scans recorded (trailing 90 days)
-    agg: sum
-    expr: scan_cnt_90d
-  - name: dwell_hrs_7d
-    description: Hours the shipment waited at a hub (trailing 7 days)
-    agg: average
-    expr: dwell_hrs_7d
-  - name: cube_m3_7d
-    description: Volume in cubic metres (trailing 7 days)
-    agg: sum
-    expr: cube_m3_7d
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
-    agg: average
-    expr: on_time_rate
-  - name: damage_cnt_90d
-    description: Pieces reported damaged (trailing 90 days)
-    agg: sum
-    expr: damage_cnt_90d
-  - name: load_factor_180d
-    description: Share of vehicle capacity used (0-1) (trailing 180 days)
-    agg: average
-    expr: load_factor_180d
-  - name: total_weight_kg
-    description: Gross weight in kg
-    agg: sum
-    expr: total_weight_kg
-  - name: total_weight_kg_30d
-    description: Gross weight in kg (trailing 30 days)
-    agg: sum
-    expr: total_weight_kg_30d
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
-    agg: average
-    expr: load_factor
-  - name: total_weight_kg_365d
-    description: Gross weight in kg (trailing 365 days)
-    agg: sum
-    expr: total_weight_kg_365d
-  - name: distance_km_180d
-    description: Distance travelled in km (trailing 180 days)
-    agg: sum
-    expr: distance_km_180d
-  - name: temp_min_c_365d
-    description: Lowest temperature recorded in transit, Celsius (trailing 365 days)
-    agg: min
-    expr: temp_min_c_365d
-  - name: load_factor_365d
-    description: Share of vehicle capacity used (0-1) (trailing 365 days)
-    agg: average
-    expr: load_factor_365d
-  - name: handoffs_365d
-    description: Number of hub handoffs (trailing 365 days)
-    agg: sum
-    expr: handoffs_365d
-  - name: dwell_hrs_30d
-    description: Hours the shipment waited at a hub (trailing 30 days)
-    agg: average
-    expr: dwell_hrs_30d
-  - name: base_rate_amount_30d
-    description: Base rate charged, USD (trailing 30 days)
-    agg: sum
-    expr: base_rate_amount_30d
-  - name: freight_cost
-    description: Freight charge billed, USD
-    agg: sum
-    expr: freight_cost
-  - name: temp_min_c_7d
-    description: Lowest temperature recorded in transit, Celsius (trailing 7 days)
-    agg: min
-    expr: temp_min_c_7d
-  - name: piece_qty_365d
-    description: Number of pieces in the shipment (trailing 365 days)
-    agg: sum
-    expr: piece_qty_365d
-  - name: lead_time_hrs_365d
-    description: Hours between booking and pickup (trailing 365 days)
-    agg: average
-    expr: lead_time_hrs_365d
-  - name: damage_cnt_365d
-    description: Pieces reported damaged (trailing 365 days)
-    agg: sum
-    expr: damage_cnt_365d
-  - name: temp_max_c_365d
-    description: Highest temperature recorded in transit, Celsius (trailing 365 days)
-    agg: max
-    expr: temp_max_c_365d
-  - name: driver_ref_365d
-    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 365 days)
-    agg: count_distinct
-    expr: driver_ref_365d
-  - name: scan_cnt
-    description: Number of scans recorded
-    agg: sum
-    expr: scan_cnt
-  - name: load_factor_90d
-    description: Share of vehicle capacity used (0-1) (trailing 90 days)
-    agg: average
-    expr: load_factor_90d
-  - name: distance_km_30d
-    description: Distance travelled in km (trailing 30 days)
-    agg: sum
-    expr: distance_km_30d
-  - name: customs_duty_amt_180d
-    description: Customs duty paid, USD (trailing 180 days)
-    agg: sum
-    expr: customs_duty_amt_180d
-  - name: utilization_pct_7d
-    description: Percentage of hub capacity used (trailing 7 days)
-    agg: average
-    expr: utilization_pct_7d
-  - name: revenue_per_km_180d
-    description: Revenue earned per km on the leg, USD (trailing 180 days)
-    agg: average
-    expr: revenue_per_km_180d
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: transit_days_7d
-    description: Days in transit (trailing 7 days)
-    agg: average
-    expr: transit_days_7d
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
-    agg: sum
-    expr: co2_kg
-  - name: lead_time_hrs
-    description: Hours between booking and pickup
-    agg: average
-    expr: lead_time_hrs
-  - name: on_time_rate_180d
-    description: Share of the lane's shipments delivered on time (0-1) (trailing 180 days)
-    agg: average
-    expr: on_time_rate_180d
-  - name: temp_min_c_30d
-    description: Lowest temperature recorded in transit, Celsius (trailing 30 days)
-    agg: min
-    expr: temp_min_c_30d
-  - name: co2_kg_365d
-    description: Estimated CO2 emissions in kg (trailing 365 days)
-    agg: sum
-    expr: co2_kg_365d
-  - name: declared_value
-    description: Customs declared value of the goods, USD
-    agg: sum
-    expr: declared_value
-  - name: fuel_surcharge_amt_30d
-    description: Fuel surcharge billed, USD (trailing 30 days)
-    agg: sum
-    expr: fuel_surcharge_amt_30d
-  - name: dwell_hrs_365d
-    description: Hours the shipment waited at a hub (trailing 365 days)
-    agg: average
-    expr: dwell_hrs_365d
-  - name: temp_max_c_180d
-    description: Highest temperature recorded in transit, Celsius (trailing 180 days)
-    agg: max
-    expr: temp_max_c_180d
-  - name: transit_days_90d
-    description: Days in transit (trailing 90 days)
-    agg: average
-    expr: transit_days_90d
-  - name: revenue_per_km_7d
-    description: Revenue earned per km on the leg, USD (trailing 7 days)
-    agg: average
-    expr: revenue_per_km_7d
-  - name: customs_duty_amt
-    description: Customs duty paid, USD
-    agg: sum
-    expr: customs_duty_amt
-  - name: fuel_surcharge_amt_90d
-    description: Fuel surcharge billed, USD (trailing 90 days)
-    agg: sum
-    expr: fuel_surcharge_amt_90d
-  - name: piece_qty_180d
-    description: Number of pieces in the shipment (trailing 180 days)
-    agg: sum
-    expr: piece_qty_180d
-  - name: fuel_surcharge_amt
-    description: Fuel surcharge billed, USD
-    agg: sum
-    expr: fuel_surcharge_amt
-  - name: piece_qty
-    description: Number of pieces in the shipment
-    agg: sum
-    expr: piece_qty
-  - name: declared_value_7d
-    description: Customs declared value of the goods, USD (trailing 7 days)
-    agg: sum
-    expr: declared_value_7d
-  - name: customs_duty_amt_7d
-    description: Customs duty paid, USD (trailing 7 days)
-    agg: sum
-    expr: customs_duty_amt_7d
-  - name: driver_ref_90d
-    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 90 days)
-    agg: count_distinct
-    expr: driver_ref_90d
-  - name: temp_max_c_90d
-    description: Highest temperature recorded in transit, Celsius (trailing 90 days)
-    agg: max
-    expr: temp_max_c_90d
-  - name: fuel_surcharge_amt_180d
-    description: Fuel surcharge billed, USD (trailing 180 days)
-    agg: sum
-    expr: fuel_surcharge_amt_180d
-  - name: on_time_rate_7d
-    description: Share of the lane's shipments delivered on time (0-1) (trailing 7 days)
-    agg: average
-    expr: on_time_rate_7d
-  - name: base_rate_amount
-    description: Base rate charged, USD
-    agg: sum
-    expr: base_rate_amount
-  - name: temp_max_c_7d
-    description: Highest temperature recorded in transit, Celsius (trailing 7 days)
-    agg: max
-    expr: temp_max_c_7d
-  - name: utilization_pct
-    description: Percentage of hub capacity used
-    agg: average
-    expr: utilization_pct
-  - name: avg_speed_kmh_180d
-    description: Mean speed over the leg in km/h (trailing 180 days)
-    agg: average
-    expr: avg_speed_kmh_180d
-  - name: distance_km_7d
-    description: Distance travelled in km (trailing 7 days)
-    agg: sum
-    expr: distance_km_7d
-  - name: dwell_hrs
-    description: Hours the shipment waited at a hub
-    agg: average
-    expr: dwell_hrs
-  - name: total_weight_kg_90d
-    description: Gross weight in kg (trailing 90 days)
-    agg: sum
-    expr: total_weight_kg_90d
-  - name: fuel_surcharge_amt_7d
-    description: Fuel surcharge billed, USD (trailing 7 days)
-    agg: sum
-    expr: fuel_surcharge_amt_7d
-  - name: claim_ref_30d
-    description: Populated when a claim was filed; analysts count claims from it (trailing 30 days)
-    agg: count
-    expr: claim_ref_30d
-  - name: delay_mins_180d
-    description: Minutes late versus the plan (trailing 180 days)
-    agg: average
-    expr: delay_mins_180d
-  - name: scan_cnt_30d
-    description: Number of scans recorded (trailing 30 days)
-    agg: sum
-    expr: scan_cnt_30d
-  - name: handoffs_90d
-    description: Number of hub handoffs (trailing 90 days)
-    agg: sum
-    expr: handoffs_90d
-  - name: on_time_rate_90d
-    description: Share of the lane's shipments delivered on time (0-1) (trailing 90 days)
-    agg: average
-    expr: on_time_rate_90d
-  - name: cube_m3_30d
-    description: Volume in cubic metres (trailing 30 days)
-    agg: sum
-    expr: cube_m3_30d
-  - name: cube_m3_90d
-    description: Volume in cubic metres (trailing 90 days)
-    agg: sum
-    expr: cube_m3_90d
-  - name: delay_mins_7d
-    description: Minutes late versus the plan (trailing 7 days)
-    agg: average
-    expr: delay_mins_7d
-  - name: avg_speed_kmh_90d
-    description: Mean speed over the leg in km/h (trailing 90 days)
-    agg: average
-    expr: avg_speed_kmh_90d
-  - name: delay_mins
-    description: Minutes late versus the plan
-    agg: average
-    expr: delay_mins
-  - name: cube_m3_365d
-    description: Volume in cubic metres (trailing 365 days)
-    agg: sum
-    expr: cube_m3_365d
-  - name: stop_cnt_7d
-    description: Number of intermediate stops (trailing 7 days)
-    agg: sum
-    expr: stop_cnt_7d
-  - name: declared_value_180d
-    description: Customs declared value of the goods, USD (trailing 180 days)
-    agg: sum
-    expr: declared_value_180d
-  - name: claim_ref
-    description: Populated when a claim was filed; analysts count claims from it
-    agg: count
-    expr: claim_ref
-  - name: avg_speed_kmh_7d
-    description: Mean speed over the leg in km/h (trailing 7 days)
-    agg: average
-    expr: avg_speed_kmh_7d
   - name: handoffs
     description: Number of hub handoffs
     agg: sum
     expr: handoffs
-  - name: lead_time_hrs_90d
-    description: Hours between booking and pickup (trailing 90 days)
-    agg: average
-    expr: lead_time_hrs_90d
-  - name: fuel_l_365d
-    description: Fuel used in litres (trailing 365 days)
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
     agg: sum
-    expr: fuel_l_365d
-  - name: handoffs_30d
-    description: Number of hub handoffs (trailing 30 days)
-    agg: sum
-    expr: handoffs_30d
-  - name: claim_ref_180d
-    description: Populated when a claim was filed; analysts count claims from it (trailing 180 days)
-    agg: count
-    expr: claim_ref_180d
-  - name: revenue_per_km
-    description: Revenue earned per km on the leg, USD
+    expr: customs_duty_amt
+  - name: transit_days
+    description: Days in transit
     agg: average
-    expr: revenue_per_km
+    expr: transit_days
+  - name: weight_total_kg_7d
+    description: Total weight in kg (trailing 7 days)
+    agg: sum
+    expr: weight_total_kg_7d
+  - name: delay_mins
+    description: Minutes late versus the plan
+    agg: average
+    expr: delay_mins
+  - name: load_factor_7d
+    description: Share of vehicle capacity used (0-1) (trailing 7 days)
+    agg: average
+    expr: load_factor_7d
+  - name: dwell_hrs
+    description: Hours the shipment waited at a hub
+    agg: average
+    expr: dwell_hrs
+  - name: handoffs_7d
+    description: Number of hub handoffs (trailing 7 days)
+    agg: sum
+    expr: handoffs_7d
+  - name: dwell_hrs_7d
+    description: Hours the shipment waited at a hub (trailing 7 days)
+    agg: average
+    expr: dwell_hrs_7d
+  - name: fuel_surcharge_amt
+    description: Fuel surcharge billed, USD
+    agg: sum
+    expr: fuel_surcharge_amt
+  - name: cube_m3_30d
+    description: Volume in cubic metres (trailing 30 days)
+    agg: sum
+    expr: cube_m3_30d
+  - name: total_pieces_90d
+    description: Total pieces in the shipment (trailing 90 days)
+    agg: sum
+    expr: total_pieces_90d
+  - name: scan_cnt_7d
+    description: Number of scans recorded (trailing 7 days)
+    agg: sum
+    expr: scan_cnt_7d
+  - name: handling_cost
+    description: Hub handling cost, USD
+    agg: sum
+    expr: handling_cost
+  - name: delay_mins_7d
+    description: Minutes late versus the plan (trailing 7 days)
+    agg: average
+    expr: delay_mins_7d
+  - name: scan_cnt_30d
+    description: Number of scans recorded (trailing 30 days)
+    agg: sum
+    expr: scan_cnt_30d
+  - name: delay_mins_30d
+    description: Minutes late versus the plan (trailing 30 days)
+    agg: average
+    expr: delay_mins_30d
+  - name: handling_cost_90d
+    description: Hub handling cost, USD (trailing 90 days)
+    agg: sum
+    expr: handling_cost_90d
+  - name: distance_km_30d
+    description: Distance travelled in km (trailing 30 days)
+    agg: sum
+    expr: distance_km_30d
+  - name: fuel_cost
+    description: Fuel cost for the leg, USD
+    agg: sum
+    expr: fuel_cost
+  - name: revenue_usd_30d
+    description: Revenue earned on the shipment, USD (trailing 30 days)
+    agg: sum
+    expr: revenue_usd_30d
+  - name: cube_m3_90d
+    description: Volume in cubic metres (trailing 90 days)
+    agg: sum
+    expr: cube_m3_90d
+  - name: damage_cnt_30d
+    description: Pieces reported damaged (trailing 30 days)
+    agg: sum
+    expr: damage_cnt_30d
+  - name: qty_loaded
+    description: Units loaded onto the vehicle
+    agg: sum
+    expr: qty_loaded
+  - name: pallet_count_7d
+    description: Number of pallets (trailing 7 days)
+    agg: sum
+    expr: pallet_count_7d
   - name: lead_time_hrs_30d
     description: Hours between booking and pickup (trailing 30 days)
     agg: average
     expr: lead_time_hrs_30d
-  - name: total_weight_kg_180d
-    description: Gross weight in kg (trailing 180 days)
+  - name: weight_total_kg_30d
+    description: Total weight in kg (trailing 30 days)
     agg: sum
-    expr: total_weight_kg_180d
-  - name: dwell_hrs_180d
-    description: Hours the shipment waited at a hub (trailing 180 days)
-    agg: average
-    expr: dwell_hrs_180d
-  - name: co2_kg_7d
-    description: Estimated CO2 emissions in kg (trailing 7 days)
+    expr: weight_total_kg_30d
+  - name: stop_cnt_30d
+    description: Number of intermediate stops (trailing 30 days)
     agg: sum
-    expr: co2_kg_7d
-  - name: co2_kg_90d
-    description: Estimated CO2 emissions in kg (trailing 90 days)
+    expr: stop_cnt_30d
+  - name: customs_duty_amt_7d
+    description: Customs duty paid, USD (trailing 7 days)
     agg: sum
-    expr: co2_kg_90d
+    expr: customs_duty_amt_7d
+  - name: piece_qty
+    description: Number of pieces in the shipment
+    agg: sum
+    expr: piece_qty
   - name: fuel_l_30d
     description: Fuel used in litres (trailing 30 days)
     agg: sum
     expr: fuel_l_30d
-  - name: base_rate_amount_365d
-    description: Base rate charged, USD (trailing 365 days)
+  - name: lead_time_hrs
+    description: Hours between booking and pickup
+    agg: average
+    expr: lead_time_hrs
+  - name: goods_value_7d
+    description: Value of the goods carried, USD (trailing 7 days)
     agg: sum
-    expr: base_rate_amount_365d
+    expr: goods_value_7d
+  - name: handoffs_30d
+    description: Number of hub handoffs (trailing 30 days)
+    agg: sum
+    expr: handoffs_30d
+  - name: total_charge_30d
+    description: Total billed for the shipment, USD (trailing 30 days)
+    agg: sum
+    expr: total_charge_30d
+  - name: temp_min_c_30d
+    description: Lowest temperature recorded in transit, Celsius (trailing 30 days)
+    agg: min
+    expr: temp_min_c_30d
+  - name: utilization_pct
+    description: Percentage of hub capacity used
+    agg: average
+    expr: utilization_pct
+  - name: distance_km
+    description: Distance travelled in km
+    agg: sum
+    expr: distance_km
+  - name: co2_kg
+    description: Estimated CO2 emissions in kg
+    agg: sum
+    expr: co2_kg
+  - name: scan_cnt
+    description: Number of scans recorded
+    agg: sum
+    expr: scan_cnt
+  - name: avg_speed_kmh
+    description: Mean speed over the leg in km/h
+    agg: average
+    expr: avg_speed_kmh
+  - name: avg_speed_kmh_30d
+    description: Mean speed over the leg in km/h (trailing 30 days)
+    agg: average
+    expr: avg_speed_kmh_30d
+  - name: package_count_7d
+    description: Number of packages (trailing 7 days)
+    agg: sum
+    expr: package_count_7d
+  - name: utilization_pct_30d
+    description: Percentage of hub capacity used (trailing 30 days)
+    agg: average
+    expr: utilization_pct_30d
+  - name: total_pieces
+    description: Total pieces in the shipment
+    agg: sum
+    expr: total_pieces
+  - name: package_count_30d
+    description: Number of packages (trailing 30 days)
+    agg: sum
+    expr: package_count_30d
+  - name: avg_stop_mins
+    description: Mean minutes spent per stop
+    agg: average
+    expr: avg_stop_mins
+  - name: total_volume_m3_7d
+    description: Total volume in cubic metres (trailing 7 days)
+    agg: sum
+    expr: total_volume_m3_7d
+  - name: avg_pallet_wt_kg
+    description: Mean pallet weight in kg
+    agg: average
+    expr: avg_pallet_wt_kg
+  - name: package_count
+    description: Number of packages
+    agg: sum
+    expr: package_count
+  - name: fuel_surcharge_amt_30d
+    description: Fuel surcharge billed, USD (trailing 30 days)
+    agg: sum
+    expr: fuel_surcharge_amt_30d
+  - name: driver_ref_90d
+    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 90 days)
+    agg: count_distinct
+    expr: driver_ref_90d
+  - name: goods_value_30d
+    description: Value of the goods carried, USD (trailing 30 days)
+    agg: sum
+    expr: goods_value_30d
+  - name: piece_qty_30d
+    description: Number of pieces in the shipment (trailing 30 days)
+    agg: sum
+    expr: piece_qty_30d
+  - name: temp_max_c_7d
+    description: Highest temperature recorded in transit, Celsius (trailing 7 days)
+    agg: max
+    expr: temp_max_c_7d
+  - name: damage_cnt_7d
+    description: Pieces reported damaged (trailing 7 days)
+    agg: sum
+    expr: damage_cnt_7d
+  - name: fuel_cost_30d
+    description: Fuel cost for the leg, USD (trailing 30 days)
+    agg: sum
+    expr: fuel_cost_30d
+  - name: toll_cost_7d
+    description: Road tolls paid, USD (trailing 7 days)
+    agg: sum
+    expr: toll_cost_7d
+  - name: co2_kg_7d
+    description: Estimated CO2 emissions in kg (trailing 7 days)
+    agg: sum
+    expr: co2_kg_7d
+  - name: storage_amount_7d
+    description: Storage charges billed, USD (trailing 7 days)
+    agg: sum
+    expr: storage_amount_7d
+  - name: temp_min_c_7d
+    description: Lowest temperature recorded in transit, Celsius (trailing 7 days)
+    agg: min
+    expr: temp_min_c_7d
+  - name: on_time_rate_7d
+    description: Share of the lane's shipments delivered on time (0-1) (trailing 7 days)
+    agg: average
+    expr: on_time_rate_7d
+  - name: on_time_rate_90d
+    description: Share of the lane's shipments delivered on time (0-1) (trailing 90 days)
+    agg: average
+    expr: on_time_rate_90d
+  - name: total_charge_7d
+    description: Total billed for the shipment, USD (trailing 7 days)
+    agg: sum
+    expr: total_charge_7d
+  - name: avg_speed_kmh_7d
+    description: Mean speed over the leg in km/h (trailing 7 days)
+    agg: average
+    expr: avg_speed_kmh_7d
+  - name: insured_amount_7d
+    description: Insured amount, USD (trailing 7 days)
+    agg: sum
+    expr: insured_amount_7d
+  - name: cargo_value_30d
+    description: Value of the cargo, USD (trailing 30 days)
+    agg: sum
+    expr: cargo_value_30d
+  - name: distance_km_7d
+    description: Distance travelled in km (trailing 7 days)
+    agg: sum
+    expr: distance_km_7d
+  - name: avg_pallet_wt_kg_90d
+    description: Mean pallet weight in kg (trailing 90 days)
+    agg: average
+    expr: avg_pallet_wt_kg_90d
+  - name: base_rate_amount
+    description: Base rate charged, USD
+    agg: sum
+    expr: base_rate_amount
+  - name: avg_stop_mins_7d
+    description: Mean minutes spent per stop (trailing 7 days)
+    agg: average
+    expr: avg_stop_mins_7d
+  - name: declared_value
+    description: Customs declared value of the goods, USD
+    agg: sum
+    expr: declared_value
+  - name: base_price
+    description: Quoted base price for the lane, USD
+    agg: average
+    expr: base_price
+  - name: pallet_count_30d
+    description: Number of pallets (trailing 30 days)
+    agg: sum
+    expr: pallet_count_30d
+  - name: total_volume_m3_90d
+    description: Total volume in cubic metres (trailing 90 days)
+    agg: sum
+    expr: total_volume_m3_90d
+  - name: claim_ref_30d
+    description: Populated when a claim was filed; analysts count claims from it (trailing 30 days)
+    agg: count
+    expr: claim_ref_30d
+  - name: cargo_value
+    description: Value of the cargo, USD
+    agg: sum
+    expr: cargo_value
+  - name: total_weight_kg_30d
+    description: Gross weight in kg (trailing 30 days)
+    agg: sum
+    expr: total_weight_kg_30d
+  - name: piece_qty_7d
+    description: Number of pieces in the shipment (trailing 7 days)
+    agg: sum
+    expr: piece_qty_7d
+  - name: revenue_usd_7d
+    description: Revenue earned on the shipment, USD (trailing 7 days)
+    agg: sum
+    expr: revenue_usd_7d
+  - name: transit_days_7d
+    description: Days in transit (trailing 7 days)
+    agg: average
+    expr: transit_days_7d
+  - name: claim_amount_30d
+    description: Amount claimed for loss or damage, USD (trailing 30 days)
+    agg: sum
+    expr: claim_amount_30d
+  - name: revenue_per_km_7d
+    description: Revenue earned per km on the leg, USD (trailing 7 days)
+    agg: average
+    expr: revenue_per_km_7d
+  - name: stop_cnt
+    description: Number of intermediate stops
+    agg: sum
+    expr: stop_cnt
+  - name: handling_cost_30d
+    description: Hub handling cost, USD (trailing 30 days)
+    agg: sum
+    expr: handling_cost_30d
+  - name: stop_cnt_7d
+    description: Number of intermediate stops (trailing 7 days)
+    agg: sum
+    expr: stop_cnt_7d
+  - name: total_charge
+    description: Total billed for the shipment, USD
+    agg: sum
+    expr: total_charge
+  - name: net_revenue_7d
+    description: Revenue after carrier payout, USD (trailing 7 days)
+    agg: sum
+    expr: net_revenue_7d
+  - name: temp_max_c
+    description: Highest temperature recorded in transit, Celsius
+    agg: max
+    expr: temp_max_c
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor
+  - name: driver_ref_30d
+    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 30 days)
+    agg: count_distinct
+    expr: driver_ref_30d
+  - name: temp_min_c
+    description: Lowest temperature recorded in transit, Celsius
+    agg: min
+    expr: temp_min_c
+  - name: accessorial_amount_30d
+    description: Accessorial charges billed, USD (trailing 30 days)
+    agg: sum
+    expr: accessorial_amount_30d
+  - name: claim_ref_7d
+    description: Populated when a claim was filed; analysts count claims from it (trailing 7 days)
+    agg: count
+    expr: claim_ref_7d
+  - name: accessorial_amount_90d
+    description: Accessorial charges billed, USD (trailing 90 days)
+    agg: sum
+    expr: accessorial_amount_90d
+  - name: dwell_hrs_30d
+    description: Hours the shipment waited at a hub (trailing 30 days)
+    agg: average
+    expr: dwell_hrs_30d
+  - name: qty_loaded_90d
+    description: Units loaded onto the vehicle (trailing 90 days)
+    agg: sum
+    expr: qty_loaded_90d
+  - name: qty_loaded_7d
+    description: Units loaded onto the vehicle (trailing 7 days)
+    agg: sum
+    expr: qty_loaded_7d
+  - name: accessorial_amount_7d
+    description: Accessorial charges billed, USD (trailing 7 days)
+    agg: sum
+    expr: accessorial_amount_7d
+  - name: insured_amount
+    description: Insured amount, USD
+    agg: sum
+    expr: insured_amount
+  - name: pallet_count
+    description: Number of pallets
+    agg: sum
+    expr: pallet_count
+  - name: qty_loaded_30d
+    description: Units loaded onto the vehicle (trailing 30 days)
+    agg: sum
+    expr: qty_loaded_30d
+  - name: cargo_value_90d
+    description: Value of the cargo, USD (trailing 90 days)
+    agg: sum
+    expr: cargo_value_90d
+  - name: net_revenue_30d
+    description: Revenue after carrier payout, USD (trailing 30 days)
+    agg: sum
+    expr: net_revenue_30d
+  - name: revenue_per_km_30d
+    description: Revenue earned per km on the leg, USD (trailing 30 days)
+    agg: average
+    expr: revenue_per_km_30d
+  - name: handling_cost_7d
+    description: Hub handling cost, USD (trailing 7 days)
+    agg: sum
+    expr: handling_cost_7d
+  - name: total_weight_kg
+    description: Gross weight in kg
+    agg: sum
+    expr: total_weight_kg
+  - name: revenue_usd
+    description: Revenue earned on the shipment, USD
+    agg: sum
+    expr: revenue_usd
+  - name: base_price_30d
+    description: Quoted base price for the lane, USD (trailing 30 days)
+    agg: average
+    expr: base_price_30d
+  - name: net_revenue
+    description: Revenue after carrier payout, USD
+    agg: sum
+    expr: net_revenue
+  - name: utilization_pct_7d
+    description: Percentage of hub capacity used (trailing 7 days)
+    agg: average
+    expr: utilization_pct_7d
+  - name: storage_amount_30d
+    description: Storage charges billed, USD (trailing 30 days)
+    agg: sum
+    expr: storage_amount_30d
+  - name: driver_ref
+    description: Driver on the leg, always populated; analysts count distinct drivers from it
+    agg: count_distinct
+    expr: driver_ref
+  - name: insured_amount_90d
+    description: Insured amount, USD (trailing 90 days)
+    agg: sum
+    expr: insured_amount_90d
+  - name: claim_amount
+    description: Amount claimed for loss or damage, USD
+    agg: sum
+    expr: claim_amount
+  - name: claim_ref
+    description: Populated when a claim was filed; analysts count claims from it
+    agg: count
+    expr: claim_ref
+  - name: total_volume_m3_30d
+    description: Total volume in cubic metres (trailing 30 days)
+    agg: sum
+    expr: total_volume_m3_30d
+  - name: on_time_rate_30d
+    description: Share of the lane's shipments delivered on time (0-1) (trailing 30 days)
+    agg: average
+    expr: on_time_rate_30d
+  - name: goods_value
+    description: Value of the goods carried, USD
+    agg: sum
+    expr: goods_value
+  - name: total_weight_kg_7d
+    description: Gross weight in kg (trailing 7 days)
+    agg: sum
+    expr: total_weight_kg_7d
+  - name: total_volume_m3
+    description: Total volume in cubic metres
+    agg: sum
+    expr: total_volume_m3
+  - name: utilization_pct_90d
+    description: Percentage of hub capacity used (trailing 90 days)
+    agg: average
+    expr: utilization_pct_90d
+  - name: base_rate_amount_30d
+    description: Base rate charged, USD (trailing 30 days)
+    agg: sum
+    expr: base_rate_amount_30d
+  - name: on_time_rate
+    description: Share of the lane's shipments delivered on time (0-1)
+    agg: average
+    expr: on_time_rate
+  - name: base_rate_amount_7d
+    description: Base rate charged, USD (trailing 7 days)
+    agg: sum
+    expr: base_rate_amount_7d
+  - name: damage_cnt
+    description: Pieces reported damaged
+    agg: sum
+    expr: damage_cnt
+  - name: distance_km_90d
+    description: Distance travelled in km (trailing 90 days)
+    agg: sum
+    expr: distance_km_90d
+  - name: fuel_surcharge_amt_7d
+    description: Fuel surcharge billed, USD (trailing 7 days)
+    agg: sum
+    expr: fuel_surcharge_amt_7d
+  - name: freight_cost_7d
+    description: Freight charge billed, USD (trailing 7 days)
+    agg: sum
+    expr: freight_cost_7d
+  - name: freight_cost_30d
+    description: Freight charge billed, USD (trailing 30 days)
+    agg: sum
+    expr: freight_cost_30d
+  - name: insured_amount_30d
+    description: Insured amount, USD (trailing 30 days)
+    agg: sum
+    expr: insured_amount_30d
+  - name: cargo_value_7d
+    description: Value of the cargo, USD (trailing 7 days)
+    agg: sum
+    expr: cargo_value_7d
+  - name: lead_time_hrs_7d
+    description: Hours between booking and pickup (trailing 7 days)
+    agg: average
+    expr: lead_time_hrs_7d
   - name: load_factor_30d
     description: Share of vehicle capacity used (0-1) (trailing 30 days)
     agg: average
     expr: load_factor_30d
+  - name: declared_value_30d
+    description: Customs declared value of the goods, USD (trailing 30 days)
+    agg: sum
+    expr: declared_value_30d
+  - name: num_scans
+    description: Number of scans recorded
+    agg: sum
+    expr: num_scans
+  - name: num_scans_7d
+    description: Number of scans recorded (trailing 7 days)
+    agg: sum
+    expr: num_scans_7d
+  - name: toll_cost_30d
+    description: Road tolls paid, USD (trailing 30 days)
+    agg: sum
+    expr: toll_cost_30d
+  - name: revenue_per_km
+    description: Revenue earned per km on the leg, USD
+    agg: average
+    expr: revenue_per_km
+  - name: avg_pallet_wt_kg_30d
+    description: Mean pallet weight in kg (trailing 30 days)
+    agg: average
+    expr: avg_pallet_wt_kg_30d
+  - name: cube_m3
+    description: Volume in cubic metres
+    agg: sum
+    expr: cube_m3
+  - name: storage_amount
+    description: Storage charges billed, USD
+    agg: sum
+    expr: storage_amount
   - name: driver_ref_7d
     description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 7 days)
     agg: count_distinct
@@ -750,211 +870,91 @@ semantic_models:
     description: Days in transit (trailing 30 days)
     agg: average
     expr: transit_days_30d
-  - name: claim_ref_7d
-    description: Populated when a claim was filed; analysts count claims from it (trailing 7 days)
-    agg: count
-    expr: claim_ref_7d
-  - name: lead_time_hrs_180d
-    description: Hours between booking and pickup (trailing 180 days)
-    agg: average
-    expr: lead_time_hrs_180d
-  - name: load_factor_7d
-    description: Share of vehicle capacity used (0-1) (trailing 7 days)
-    agg: average
-    expr: load_factor_7d
-  - name: co2_kg_180d
-    description: Estimated CO2 emissions in kg (trailing 180 days)
-    agg: sum
-    expr: co2_kg_180d
-  - name: driver_ref_30d
-    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 30 days)
-    agg: count_distinct
-    expr: driver_ref_30d
-  - name: declared_value_30d
-    description: Customs declared value of the goods, USD (trailing 30 days)
-    agg: sum
-    expr: declared_value_30d
-  - name: stop_cnt_365d
-    description: Number of intermediate stops (trailing 365 days)
-    agg: sum
-    expr: stop_cnt_365d
-  - name: cube_m3
-    description: Volume in cubic metres
-    agg: sum
-    expr: cube_m3
-  - name: damage_cnt
-    description: Pieces reported damaged
-    agg: sum
-    expr: damage_cnt
-  - name: revenue_per_km_365d
-    description: Revenue earned per km on the leg, USD (trailing 365 days)
-    agg: average
-    expr: revenue_per_km_365d
-  - name: freight_cost_7d
-    description: Freight charge billed, USD (trailing 7 days)
-    agg: sum
-    expr: freight_cost_7d
-  - name: freight_cost_365d
-    description: Freight charge billed, USD (trailing 365 days)
-    agg: sum
-    expr: freight_cost_365d
-  - name: lead_time_hrs_7d
-    description: Hours between booking and pickup (trailing 7 days)
-    agg: average
-    expr: lead_time_hrs_7d
-  - name: damage_cnt_30d
-    description: Pieces reported damaged (trailing 30 days)
-    agg: sum
-    expr: damage_cnt_30d
-  - name: total_weight_kg_7d
-    description: Gross weight in kg (trailing 7 days)
-    agg: sum
-    expr: total_weight_kg_7d
-  - name: handoffs_7d
-    description: Number of hub handoffs (trailing 7 days)
-    agg: sum
-    expr: handoffs_7d
-  - name: transit_days_365d
-    description: Days in transit (trailing 365 days)
-    agg: average
-    expr: transit_days_365d
-  - name: avg_speed_kmh_30d
-    description: Mean speed over the leg in km/h (trailing 30 days)
-    agg: average
-    expr: avg_speed_kmh_30d
-  - name: fuel_l_7d
-    description: Fuel used in litres (trailing 7 days)
-    agg: sum
-    expr: fuel_l_7d
-  - name: revenue_per_km_30d
-    description: Revenue earned per km on the leg, USD (trailing 30 days)
-    agg: average
-    expr: revenue_per_km_30d
-  - name: claim_ref_90d
-    description: Populated when a claim was filed; analysts count claims from it (trailing 90 days)
-    agg: count
-    expr: claim_ref_90d
-  - name: delay_mins_90d
-    description: Minutes late versus the plan (trailing 90 days)
-    agg: average
-    expr: delay_mins_90d
-  - name: damage_cnt_7d
-    description: Pieces reported damaged (trailing 7 days)
-    agg: sum
-    expr: damage_cnt_7d
-  - name: cube_m3_180d
-    description: Volume in cubic metres (trailing 180 days)
-    agg: sum
-    expr: cube_m3_180d
-  - name: stop_cnt_90d
-    description: Number of intermediate stops (trailing 90 days)
-    agg: sum
-    expr: stop_cnt_90d
-  - name: distance_km
-    description: Distance travelled in km
-    agg: sum
-    expr: distance_km
-  - name: distance_km_365d
-    description: Distance travelled in km (trailing 365 days)
-    agg: sum
-    expr: distance_km_365d
-  - name: customs_duty_amt_365d
-    description: Customs duty paid, USD (trailing 365 days)
-    agg: sum
-    expr: customs_duty_amt_365d
-  - name: fuel_l_90d
-    description: Fuel used in litres (trailing 90 days)
-    agg: sum
-    expr: fuel_l_90d
-  - name: avg_speed_kmh_365d
-    description: Mean speed over the leg in km/h (trailing 365 days)
-    agg: average
-    expr: avg_speed_kmh_365d
-  - name: freight_cost_90d
-    description: Freight charge billed, USD (trailing 90 days)
-    agg: sum
-    expr: freight_cost_90d
-  - name: temp_min_c_90d
-    description: Lowest temperature recorded in transit, Celsius (trailing 90 days)
-    agg: min
-    expr: temp_min_c_90d
-  - name: on_time_rate_30d
-    description: Share of the lane's shipments delivered on time (0-1) (trailing 30 days)
-    agg: average
-    expr: on_time_rate_30d
-  - name: revenue_per_km_90d
-    description: Revenue earned per km on the leg, USD (trailing 90 days)
-    agg: average
-    expr: revenue_per_km_90d
-  - name: utilization_pct_30d
-    description: Percentage of hub capacity used (trailing 30 days)
-    agg: average
-    expr: utilization_pct_30d
-  - name: piece_qty_30d
-    description: Number of pieces in the shipment (trailing 30 days)
-    agg: sum
-    expr: piece_qty_30d
-  - name: transit_days
-    description: Days in transit
-    agg: average
-    expr: transit_days
-  - name: utilization_pct_180d
-    description: Percentage of hub capacity used (trailing 180 days)
-    agg: average
-    expr: utilization_pct_180d
-  - name: stop_cnt_180d
-    description: Number of intermediate stops (trailing 180 days)
-    agg: sum
-    expr: stop_cnt_180d
-  - name: driver_ref_180d
-    description: Driver on the leg, always populated; analysts count distinct drivers from it (trailing 180 days)
-    agg: count_distinct
-    expr: driver_ref_180d
-  - name: temp_min_c_180d
-    description: Lowest temperature recorded in transit, Celsius (trailing 180 days)
-    agg: min
-    expr: temp_min_c_180d
   - name: temp_max_c_30d
     description: Highest temperature recorded in transit, Celsius (trailing 30 days)
     agg: max
     expr: temp_max_c_30d
-  - name: distance_km_90d
-    description: Distance travelled in km (trailing 90 days)
-    agg: sum
-    expr: distance_km_90d
-  - name: delay_mins_365d
-    description: Minutes late versus the plan (trailing 365 days)
+  - name: avg_speed_kmh_90d
+    description: Mean speed over the leg in km/h (trailing 90 days)
     agg: average
-    expr: delay_mins_365d
-  - name: stop_cnt
-    description: Number of intermediate stops
+    expr: avg_speed_kmh_90d
+  - name: co2_kg_30d
+    description: Estimated CO2 emissions in kg (trailing 30 days)
     agg: sum
-    expr: stop_cnt
-  - name: base_rate_amount_90d
-    description: Base rate charged, USD (trailing 90 days)
+    expr: co2_kg_30d
+  - name: claim_amount_7d
+    description: Amount claimed for loss or damage, USD (trailing 7 days)
     agg: sum
-    expr: base_rate_amount_90d
-  - name: damage_cnt_180d
-    description: Pieces reported damaged (trailing 180 days)
+    expr: claim_amount_7d
+  - name: claim_amount_90d
+    description: Amount claimed for loss or damage, USD (trailing 90 days)
     agg: sum
-    expr: damage_cnt_180d
-  - name: utilization_pct_90d
-    description: Percentage of hub capacity used (trailing 90 days)
+    expr: claim_amount_90d
+  - name: num_scans_30d
+    description: Number of scans recorded (trailing 30 days)
+    agg: sum
+    expr: num_scans_30d
+  - name: fuel_cost_7d
+    description: Fuel cost for the leg, USD (trailing 7 days)
+    agg: sum
+    expr: fuel_cost_7d
+  - name: damage_cnt_90d
+    description: Pieces reported damaged (trailing 90 days)
+    agg: sum
+    expr: damage_cnt_90d
+  - name: load_factor_90d
+    description: Share of vehicle capacity used (0-1) (trailing 90 days)
     agg: average
-    expr: utilization_pct_90d
-  - name: on_time_rate_365d
-    description: Share of the lane's shipments delivered on time (0-1) (trailing 365 days)
-    agg: average
-    expr: on_time_rate_365d
-  - name: handoffs_180d
-    description: Number of hub handoffs (trailing 180 days)
+    expr: load_factor_90d
+  - name: total_pieces_7d
+    description: Total pieces in the shipment (trailing 7 days)
     agg: sum
-    expr: handoffs_180d
-  - name: temp_max_c
-    description: Highest temperature recorded in transit, Celsius
-    agg: max
-    expr: temp_max_c
-  - name: dwell_hrs_90d
-    description: Hours the shipment waited at a hub (trailing 90 days)
+    expr: total_pieces_7d
+  - name: cube_m3_7d
+    description: Volume in cubic metres (trailing 7 days)
+    agg: sum
+    expr: cube_m3_7d
+  - name: declared_value_7d
+    description: Customs declared value of the goods, USD (trailing 7 days)
+    agg: sum
+    expr: declared_value_7d
+  - name: toll_cost
+    description: Road tolls paid, USD
+    agg: sum
+    expr: toll_cost
+  - name: customs_duty_amt_30d
+    description: Customs duty paid, USD (trailing 30 days)
+    agg: sum
+    expr: customs_duty_amt_30d
+  - name: base_price_7d
+    description: Quoted base price for the lane, USD (trailing 7 days)
     agg: average
-    expr: dwell_hrs_90d
+    expr: base_price_7d
+  - name: accessorial_amount
+    description: Accessorial charges billed, USD
+    agg: sum
+    expr: accessorial_amount
+  - name: total_pieces_30d
+    description: Total pieces in the shipment (trailing 30 days)
+    agg: sum
+    expr: total_pieces_30d
+  - name: avg_pallet_wt_kg_7d
+    description: Mean pallet weight in kg (trailing 7 days)
+    agg: average
+    expr: avg_pallet_wt_kg_7d
+  - name: fuel_l_7d
+    description: Fuel used in litres (trailing 7 days)
+    agg: sum
+    expr: fuel_l_7d
+  - name: weight_total_kg
+    description: Total weight in kg
+    agg: sum
+    expr: weight_total_kg
+  - name: avg_stop_mins_30d
+    description: Mean minutes spent per stop (trailing 30 days)
+    agg: average
+    expr: avg_stop_mins_30d
+  - name: freight_cost
+    description: Freight charge billed, USD
+    agg: sum
+    expr: freight_cost

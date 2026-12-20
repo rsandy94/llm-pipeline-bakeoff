@@ -3,53 +3,53 @@ semantic_models:
   description: 'Synthetic retail table: promotions applied.'
   model: ref('promotions_applied')
   defaults:
-    agg_time_dimension: payment_ts
+    agg_time_dimension: order_ts
   entities:
   - name: promotions_applied
     type: primary
     expr: promotions_applied_id
-  - name: store
+  - name: customer
     type: foreign
-    expr: store_id
+    expr: customer_id
   dimensions:
-  - name: is_gift_flg
+  - name: status_cd
     type: categorical
-  - name: device_type
+  - name: country_cd
     type: categorical
-  - name: zip_cd
+  - name: loyalty_tier
     type: categorical
-  - name: currency_cd
+  - name: amount_band
     type: categorical
-  - name: payment_ts
+  - name: order_ts
     type: time
     type_params:
       time_granularity: day
   measures:
-  - name: items_cnt
-    description: Number of line items in the order
+  - name: gross_amount
+    description: Gross order value before discounts, USD
     agg: sum
-    expr: items_cnt
-  - name: units_shipped
-    description: Units actually shipped
+    expr: gross_amount
+  - name: peak_basket_size
+    description: Largest basket size seen in the session
+    agg: max
+    expr: peak_basket_size
+  - name: tax_amt
+    description: Tax charged on the order, USD
     agg: sum
-    expr: units_shipped
-  - name: earliest_promise_days
-    description: Fastest delivery promise offered, in days
-    agg: min
-    expr: earliest_promise_days
-  - name: cart_abandon_pct
-    description: Percentage of the customer's carts abandoned in the last 90 days
-    agg: average
-    expr: cart_abandon_pct
+    expr: tax_amt
   - name: aov
     description: Customer's average order value to date, USD
     agg: average
     expr: aov
-  - name: shipping_cost
-    description: Shipping charge billed to the customer, USD
+  - name: handling_cost
+    description: Warehouse handling cost for the order, USD
     agg: sum
-    expr: shipping_cost
-  - name: avg_item_value
-    description: Mean value of the items in the order, USD
+    expr: handling_cost
+  - name: unit_price
+    description: List price per unit at order time, USD
     agg: average
-    expr: avg_item_value
+    expr: unit_price
+  - name: order_revenue
+    description: Recognised revenue for the order, USD
+    agg: sum
+    expr: order_revenue

@@ -8,42 +8,46 @@ semantic_models:
   - name: shipment_leg
     type: primary
     expr: shipment_leg_id
-  - name: carrier
+  - name: shipper
     type: foreign
-    expr: carrier_id
+    expr: shipper_id
+  - name: driver
+    type: foreign
+    expr: driver_id
   - name: origin_hub
     type: foreign
     expr: origin_hub_id
-  - name: container
-    type: foreign
-    expr: container_id
   - name: dest_hub
     type: foreign
     expr: dest_hub_id
   dimensions:
-  - name: mode_cd
-    type: categorical
-  - name: cost_center_cd
-    type: categorical
-  - name: incoterm_cd
+  - name: total_segment
     type: categorical
   - name: pkg_type_cd
     type: categorical
+  - name: region_cd
+    type: categorical
+  - name: cost_center_cd
+    type: categorical
+  - name: exception_cd
+    type: categorical
   - name: dest_country_cd
     type: categorical
-  - name: total_segment
-    type: categorical
-  - name: status_cd
-    type: categorical
-  - name: batch_num
-    type: categorical
-  - name: priority
-    type: categorical
-  - name: sum_insured_band
+  - name: incoterm_cd
     type: categorical
   - name: amount_band
     type: categorical
+  - name: status_cd
+    type: categorical
+  - name: sum_insured_band
+    type: categorical
+  - name: priority
+    type: categorical
   - name: customs_cleared_dt
+    type: time
+    type_params:
+      time_granularity: day
+  - name: pickup_ts
     type: time
     type_params:
       time_granularity: day
@@ -51,76 +55,72 @@ semantic_models:
     type: time
     type_params:
       time_granularity: day
-  - name: eta_ts
-    type: time
-    type_params:
-      time_granularity: day
   measures:
-  - name: total_weight_kg
-    description: Gross weight in kg
+  - name: package_count
+    description: Number of packages
     agg: sum
-    expr: total_weight_kg
-  - name: utilization_pct
-    description: Percentage of hub capacity used
-    agg: average
-    expr: utilization_pct
-  - name: co2_kg
-    description: Estimated CO2 emissions in kg
+    expr: package_count
+  - name: customs_duty_amt
+    description: Customs duty paid, USD
     agg: sum
-    expr: co2_kg
+    expr: customs_duty_amt
   - name: lead_time_hrs
     description: Hours between booking and pickup
     agg: average
     expr: lead_time_hrs
-  - name: fuel_l
-    description: Fuel used in litres
-    agg: sum
-    expr: fuel_l
-  - name: freight_cost
-    description: Freight charge billed, USD
-    agg: sum
-    expr: freight_cost
-  - name: piece_qty
-    description: Number of pieces in the shipment
-    agg: sum
-    expr: piece_qty
-  - name: load_factor
-    description: Share of vehicle capacity used (0-1)
-    agg: average
-    expr: load_factor
-  - name: damage_cnt
-    description: Pieces reported damaged
-    agg: sum
-    expr: damage_cnt
-  - name: distance_km
-    description: Distance travelled in km
-    agg: sum
-    expr: distance_km
-  - name: cube_m3
-    description: Volume in cubic metres
-    agg: sum
-    expr: cube_m3
-  - name: temp_min_c
-    description: Lowest temperature recorded in transit, Celsius
-    agg: min
-    expr: temp_min_c
-  - name: on_time_rate
-    description: Share of the lane's shipments delivered on time (0-1)
-    agg: average
-    expr: on_time_rate
-  - name: temp_max_c
-    description: Highest temperature recorded in transit, Celsius
-    agg: max
-    expr: temp_max_c
-  - name: scan_cnt
-    description: Number of scans recorded
-    agg: sum
-    expr: scan_cnt
-  - name: delay_mins
-    description: Minutes late versus the plan
-    agg: average
-    expr: delay_mins
   - name: dwell_hrs
     description: Hours the shipment waited at a hub
     agg: average
     expr: dwell_hrs
+  - name: claim_ref
+    description: Populated when a claim was filed; analysts count claims from it
+    agg: count
+    expr: claim_ref
+  - name: load_factor
+    description: Share of vehicle capacity used (0-1)
+    agg: average
+    expr: load_factor
+  - name: base_rate_amount
+    description: Base rate charged, USD
+    agg: sum
+    expr: base_rate_amount
+  - name: stop_cnt
+    description: Number of intermediate stops
+    agg: sum
+    expr: stop_cnt
+  - name: total_charge
+    description: Total billed for the shipment, USD
+    agg: sum
+    expr: total_charge
+  - name: avg_pallet_wt_kg
+    description: Mean pallet weight in kg
+    agg: average
+    expr: avg_pallet_wt_kg
+  - name: cube_m3
+    description: Volume in cubic metres
+    agg: sum
+    expr: cube_m3
+  - name: net_revenue
+    description: Revenue after carrier payout, USD
+    agg: sum
+    expr: net_revenue
+  - name: declared_value
+    description: Customs declared value of the goods, USD
+    agg: sum
+    expr: declared_value
+  - name: revenue_usd
+    description: Revenue earned on the shipment, USD
+    agg: sum
+    expr: revenue_usd
+  - name: transit_days
+    description: Days in transit
+    agg: average
+    expr: transit_days
+  - name: base_price
+    description: Quoted base price for the lane, USD
+    agg: average
+    expr: base_price
+  - name: on_time_rate
+    description: Share of the lane's shipments delivered on time (0-1)
+    agg: average
+    expr: on_time_rate
