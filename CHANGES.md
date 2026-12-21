@@ -42,3 +42,14 @@ Everything below is computed from cached responses. No scored generation number 
   so the F5 verdict in `summary.md` is unchanged.
 - `src/post_freeze.py` adds a table of how each model writes the table-level description (verbatim unquoted / verbatim quoted / reworded).
 - No API calls. A reworded-description rerun (freeze-v2) has NOT been run.
+
+## 2026-12-20: figure polish (no API calls; no data changed; figures regenerated from results/*.csv only)
+- `src/figures.py` rewritten for presentation: finding-style titles, larger fonts (readable at 800 px), PNG plus JPEG (quality 92) exports, all at least 1600 px wide.
+- fig2 now shows wide tables only (160-300 columns), one panel per model, same axes, solid = 64,000-token cap, dashed = shared 16,384-token cap.
+- fig4 shows the generator family `gold` as `reference YAML` (display name only; the CSV is unchanged).
+- Titles are computed from the CSVs, not typed. Where the requested wording would have overstated the data, the title was adjusted:
+  fig3 reads "20-40 points" (the requested "28-40" holds only for the narrow list; medium is 24-35, broad 20-28);
+  fig4 reads "No judge-family bias detected" (absence of a detected effect with 24-25 defects per cell, not proof of none);
+  fig1 keeps "Every model wins under some pipeline setting" and its subtitle counts Haiku as one model: Haiku wins 5 of 8 columns,
+  always with thinking off; Haiku with thinking on is never first.
+- The `freeze-v2` rerun with a reworded description was considered and skipped by decision of the user.
