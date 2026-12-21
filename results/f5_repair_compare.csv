@@ -1,0 +1,5 @@
+fault,condition,config,baseline,cond_score,delta,ci_lo,ci_hi,p_win_baseline,p_win_condition,n_units,winner_baseline,winner_condition,p_winner_flip,noise_sd,beyond_noise,noise_sd_under_repair,winner_by_repeat_under_repair,repeat_pair_flip_rate_under_repair
+Post-freeze,fenced+repair vs fenced,A,0.943140,0.984806,0.041667,0.006944,0.090278,0.002000,0.000000,48,Bminus,C,0.932500,0.018865,True,0.002939,"{1: 'C', 2: 'C', 3: 'C'}",0.000000
+Post-freeze,fenced+repair vs fenced,B,0.977565,0.998399,0.020833,0.000000,0.048611,0.240500,0.232000,48,Bminus,C,0.932500,0.019905,False,0.001122,"{1: 'C', 2: 'C', 3: 'C'}",0.000000
+Post-freeze,fenced+repair vs fenced,Bminus,0.987148,0.987148,0.000000,0.000000,0.000000,0.757500,0.000000,48,Bminus,C,0.932500,0.002246,False,0.002246,"{1: 'C', 2: 'C', 3: 'C'}",0.000000
+Post-freeze,fenced+repair vs fenced,C,0.666523,0.999741,0.333218,0.249488,0.423383,0.000000,0.768000,48,Bminus,C,0.932500,0.055123,True,0.000138,"{1: 'C', 2: 'C', 3: 'C'}",0.000000

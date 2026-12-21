@@ -32,3 +32,13 @@ Everything below is computed from cached responses. No scored generation number 
    is not counted as a winner change in `summary.md`. `p_winner_flip` (bootstrap argmax) is unchanged and still breaks exact ties arbitrarily, so it is not meaningful for F3.
 4. `results/f4_position_bias.csv` (new): share of DECISIVE (non-tie) pairwise verdicts that picked the first-shown output, with Wilson 95% CIs, per judge, per judge x pair, and overall.
 5. `claims.md` gained rows for the new numbers; `tests/test_core.py` gained a tie test.
+
+## 2026-12-20: post-freeze extractor variant `fenced+repair` (free re-score; headline extractor stays `fenced`)
+- `src/extract.py`: new mode `fenced+repair` (in `POST_FREEZE_MODES`, not in `MODES`): same extraction as `fenced`, then quotes any plain
+  YAML scalar value containing ': ' (lines whose value is already quoted, a flow collection, a block scalar, an anchor/tag or a comment are untouched).
+- `src/score.py` scores it without the post-pass only (adds `repaired_lines` to scored rows); no existing scored number changed.
+- `src/analyze.py` writes `results/f5_repair.csv` (parse rate and role accuracy per config vs `fenced`, normal/wide/all) and
+  `results/f5_repair_compare.csv` (paired bootstrap vs `fenced`, same method as the other faults). It is NOT added to `headline.csv`,
+  so the F5 verdict in `summary.md` is unchanged.
+- `src/post_freeze.py` adds a table of how each model writes the table-level description (verbatim unquoted / verbatim quoted / reworded).
+- No API calls. A reworded-description rerun (freeze-v2) has NOT been run.

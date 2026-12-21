@@ -16,6 +16,15 @@ Raw excerpts below are model outputs about synthetic tables.
 | C | no ': ' in description | 24 | 0 | 0.0% |
 | C | table description has ': ' | 120 | 48 | 40.0% |
 
+## How each model writes the table-level description (normal tables, generous cap, all runs)
+
+| config | runs | copied verbatim, unquoted | copied verbatim, quoted | reworded / other | share copied verbatim |
+|---|---:|---:|---:|---:|---:|
+| A | 120 | 6 | 0 | 114 | 5.0% |
+| B | 120 | 3 | 3 | 114 | 5.0% |
+| Bminus | 120 | 0 | 0 | 120 | 0.0% |
+| C | 120 | 47 | 44 | 29 | 75.8% |
+
 ## Cause of each failure
 
 | config | cause | count | line copied the table description verbatim |

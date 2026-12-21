@@ -227,6 +227,35 @@ def analyze(G, E, P, D, C, cfg, out=None):
                 f5.append(dict(extractor=mode, config=config, n=len(s), parse_rate=s.parsed.mean(), parse_lo=lo, parse_hi=hi,
                                role_acc_all=s[V].mean()))
     pd.DataFrame(f5).to_csv(out / "f5_extraction.csv", index=False, float_format="%.6f")
+    # ---- post-freeze: `fenced+repair` vs `fenced` (reporting only; the headline extractor stays `fenced`)
+    rp = []
+    for config in cfgs:
+        f = sel(G, extractor="fenced", postpass="none", tolerant=False, cap="generous", config=config)
+        r = sel(G, extractor="fenced+repair", postpass="none", tolerant=False, cap="generous", config=config)
+        if not (len(f) and len(r)):
+            continue
+        m = f[["key", "wide", "parsed", V]].merge(r[["key", "parsed", V, "repaired_lines"]], on="key", suffixes=("_f", "_r"))
+        for ttype in ("all", "normal", "wide"):
+            s = m if ttype == "all" else m[m.wide == (ttype == "wide")]
+            if not len(s):
+                continue
+            ok = s[s.parsed_r]
+            rp.append(dict(config=config, table_type=ttype, n=len(s),
+                           parse_rate_fenced=s.parsed_f.mean(), parse_rate_repair=s.parsed_r.mean(),
+                           role_acc_fenced=s[f"{V}_f"].mean(), role_acc_repair=s[f"{V}_r"].mean(),
+                           role_acc_repair_parsed_only=ok[f"{V}_r"].mean() if len(ok) else float("nan"),
+                           runs_repaired=int((s.repaired_lines > 0).sum()), runs_fixed=int((~s.parsed_f & s.parsed_r).sum()),
+                           runs_newly_broken=int((s.parsed_f & ~s.parsed_r).sum()),
+                           delta_role_acc=s[f"{V}_r"].mean() - s[f"{V}_f"].mean()))
+    pd.DataFrame(rp).to_csv(out / "f5_repair.csv", index=False, float_format="%.6f")
+    xr = sel(G, extractor="fenced+repair", postpass="none", tolerant=False, cap="generous", config=cfgs)
+    if len(xr) and len(base):
+        cmpr = pd.DataFrame(headline_rows("Post-freeze", "fenced+repair vs fenced", compare(xr, base, cfgs, V, "table", nb, seed), nz))
+        nzr, nmr = noise_table(xr, cfgs, V)
+        cmpr["noise_sd_under_repair"] = cmpr.config.map(nzr.set_index("config")["noise_sd"])
+        cmpr["winner_by_repeat_under_repair"] = str(nmr["winner_by_repeat"])
+        cmpr["repeat_pair_flip_rate_under_repair"] = nmr["flip_rate"]
+        cmpr.to_csv(out / "f5_repair_compare.csv", index=False, float_format="%.6f")
     # ---- parse-failure breakdown (post-run addition, reporting only: no scored number changes)
     pb = []
     for (config, wide), s in sel(G, extractor="fenced", postpass="none", tolerant=False, cap="generous", config=cfgs).groupby(["config", "wide"]):
@@ -378,7 +407,7 @@ def render_summary(H, nz, nmeta, results_dir, cfg):
         L.append("")
     for name, title in (("f1_truncation", "F1 detail: truncation and coverage"), ("f1_replication", "F1 replication pairs"),
                         ("f3_edits", "F3 detail: applied / declined / collateral"), ("f4_pairwise", "F4: pairwise judges"),
-                        ("f4_judge_winner", "F4: winner implied by each judge vs ground truth"), ("f4_position_bias", "F4: position bias, ties excluded"), ("f2_by_role", "F2: correct->wrong changes by true role (post-freeze)"),
+                        ("f4_judge_winner", "F4: winner implied by each judge vs ground truth"), ("f4_position_bias", "F4: position bias, ties excluded"), ("f5_repair", "Post-freeze: fenced+repair vs fenced (headline stays fenced)"), ("f5_repair_compare", "Post-freeze: fenced+repair, paired bootstrap vs fenced"), ("f2_by_role", "F2: correct->wrong changes by true role (post-freeze)"),
                         ("f4_defects", "F4: judge pass rate on defective outputs"), ("f5_extraction", "F5 detail"), ("parse_failures", "Parse failures: why some outputs score zero"),
                         ("cost_per_correct", "Cost per correct output"), ("sensitivity", "Sensitivity appendix")):
         p = r / f"{name}.csv"

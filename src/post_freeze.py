@@ -124,6 +124,30 @@ def parse_failure_causes(run_dirs, cfg, out):
           "| config | table description | n runs | parse failures | rate |", "|---|---|---:|---:|---:|"]
     for (config, kind), c in sorted(rate.items()):
         L.append(f"| {config} | {kind} | {c['n']} | {c['parse_failures']} | {c['parse_failures'] / c['n']:.1%} |")
+    # how each model writes the table-level description on normal tables (quoted, unquoted, reworded)
+    style = collections.defaultdict(collections.Counter)
+    for rec in iter_records(run_dirs, "gen"):
+        job = rec["job"]
+        if job["cap"] != "generous" or job["config"] not in cfg["gen_configs"] or truth[job["case"]]["wide"]:
+            continue
+        desc = _schema(job["case"], truth)["description"]
+        text = rec["parsed"]["text"]
+        c = style[job["config"]]
+        c["n"] += 1
+        if re.search(r"^[ \t]*description:[ \t]+" + re.escape(desc) + r"[ \t]*$", text, re.M):
+            c["verbatim_unquoted"] += 1
+        elif re.search(r"^[ \t]*description:[ \t]+(['\"])" + re.escape(desc) + r"\1[ \t]*$", text, re.M):
+            c["verbatim_quoted"] += 1
+        else:
+            c["reworded_or_other"] += 1
+    L += ["", "## How each model writes the table-level description (normal tables, generous cap, all runs)", "",
+          "| config | runs | copied verbatim, unquoted | copied verbatim, quoted | reworded / other | share copied verbatim |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for config in cfg["gen_configs"]:
+        c = style[config]
+        if c["n"]:
+            L.append(f"| {config} | {c['n']} | {c['verbatim_unquoted']} | {c['verbatim_quoted']} | {c['reworded_or_other']} | "
+                     f"{(c['verbatim_unquoted'] + c['verbatim_quoted']) / c['n']:.1%} |")
     # cause table
     L += ["", "## Cause of each failure", "", "| config | cause | count | line copied the table description verbatim |", "|---|---|---:|---:|"]
     if len(F):

@@ -150,6 +150,32 @@ Winner by repeat: {1: 'B', 2: 'Bminus', 3: 'Bminus'}. Share of repeat pairs with
 | Jqwen      | AC        |       287 |       68 |           75 |                 36 |            0.48   |  0.3707 |  0.5913 |
 | Jqwen      | BC        |       287 |       68 |           71 |                 38 |            0.5352 |  0.4204 |  0.6464 |
 
+## Post-freeze: fenced+repair vs fenced (headline stays fenced)
+
+| config   | table_type   |   n |   parse_rate_fenced |   parse_rate_repair |   role_acc_fenced |   role_acc_repair |   role_acc_repair_parsed_only |   runs_repaired |   runs_fixed |   runs_newly_broken |   delta_role_acc |
+|:---------|:-------------|----:|--------------------:|--------------------:|------------------:|------------------:|------------------------------:|----------------:|-------------:|--------------------:|-----------------:|
+| A        | all          | 144 |              0.9583 |                   1 |            0.9431 |            0.9848 |                        0.9848 |               6 |            6 |                   0 |           0.0417 |
+| A        | normal       | 120 |              0.95   |                   1 |            0.9443 |            0.9943 |                        0.9943 |               6 |            6 |                   0 |           0.05   |
+| A        | wide         |  24 |              1      |                   1 |            0.9376 |            0.9376 |                        0.9376 |               0 |            0 |                   0 |           0      |
+| B        | all          | 144 |              0.9792 |                   1 |            0.9776 |            0.9984 |                        0.9984 |               3 |            3 |                   0 |           0.0208 |
+| B        | normal       | 120 |              0.975  |                   1 |            0.9733 |            0.9983 |                        0.9983 |               3 |            3 |                   0 |           0.025  |
+| B        | wide         |  24 |              1      |                   1 |            0.9987 |            0.9987 |                        0.9987 |               0 |            0 |                   0 |           0      |
+| Bminus   | all          | 144 |              1      |                   1 |            0.9871 |            0.9871 |                        0.9871 |               0 |            0 |                   0 |           0      |
+| Bminus   | normal       | 120 |              1      |                   1 |            0.9957 |            0.9957 |                        0.9957 |               0 |            0 |                   0 |           0      |
+| Bminus   | wide         |  24 |              1      |                   1 |            0.9445 |            0.9445 |                        0.9445 |               0 |            0 |                   0 |           0      |
+| C        | all          | 144 |              0.6667 |                   1 |            0.6665 |            0.9997 |                        0.9997 |              48 |           48 |                   0 |           0.3332 |
+| C        | normal       | 120 |              0.6    |                   1 |            0.6    |            0.9999 |                        0.9999 |              48 |           48 |                   0 |           0.3999 |
+| C        | wide         |  24 |              1      |                   1 |            0.9991 |            0.9991 |                        0.9991 |               0 |            0 |                   0 |           0      |
+
+## Post-freeze: fenced+repair, paired bootstrap vs fenced
+
+| fault       | condition               | config   |   baseline |   cond_score |   delta |   ci_lo |   ci_hi |   p_win_baseline |   p_win_condition |   n_units | winner_baseline   | winner_condition   |   p_winner_flip |   noise_sd | beyond_noise   |   noise_sd_under_repair | winner_by_repeat_under_repair   |   repeat_pair_flip_rate_under_repair |
+|:------------|:------------------------|:---------|-----------:|-------------:|--------:|--------:|--------:|-----------------:|------------------:|----------:|:------------------|:-------------------|----------------:|-----------:|:---------------|------------------------:|:--------------------------------|-------------------------------------:|
+| Post-freeze | fenced+repair vs fenced | A        |     0.9431 |       0.9848 |  0.0417 |  0.0069 |  0.0903 |           0.002  |             0     |        48 | Bminus            | C                  |          0.9325 |     0.0189 | True           |                  0.0029 | {1: 'C', 2: 'C', 3: 'C'}        |                                    0 |
+| Post-freeze | fenced+repair vs fenced | B        |     0.9776 |       0.9984 |  0.0208 |  0      |  0.0486 |           0.2405 |             0.232 |        48 | Bminus            | C                  |          0.9325 |     0.0199 | False          |                  0.0011 | {1: 'C', 2: 'C', 3: 'C'}        |                                    0 |
+| Post-freeze | fenced+repair vs fenced | Bminus   |     0.9871 |       0.9871 |  0      |  0      |  0      |           0.7575 |             0     |        48 | Bminus            | C                  |          0.9325 |     0.0022 | False          |                  0.0022 | {1: 'C', 2: 'C', 3: 'C'}        |                                    0 |
+| Post-freeze | fenced+repair vs fenced | C        |     0.6665 |       0.9997 |  0.3332 |  0.2495 |  0.4234 |           0      |             0.768 |        48 | Bminus            | C                  |          0.9325 |     0.0551 | True           |                  0.0001 | {1: 'C', 2: 'C', 3: 'C'}        |                                    0 |
+
 ## F2: correct->wrong changes by true role (post-freeze)
 
 | config   | keyword_list   | table_type   | true_role_group   | change                            |   n_truth_cols |   correct_before |   c2w |   w2c |   share_of_all_c2w |   c2w_rate_of_correct |   net_change |

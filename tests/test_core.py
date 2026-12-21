@@ -218,3 +218,22 @@ def test_top_or_tie_reports_tie_instead_of_alphabetical_pick():
     assert top_or_tie({"A": 1.0, "B": 1.0, "C": 0.5}) == "tie"
     assert top_or_tie({"A": 0.9, "B": 1.0, "C": 1.0 - 1e-12}) == "tie"
     assert top_or_tie({"A": 0.9, "B": 1.0, "C": 0.99}) == "B"
+
+
+def test_repair_quotes_plain_scalars_with_colon_space_and_nothing_else():
+    bad = ("semantic_models:\n  - name: t\n    description: Synthetic retail table: t.\n"
+           "    model: ref('t')\n    entities:\n      - name: a\n        description: it's: odd\n")
+    assert not ex.extract(bad, "fenced").ok
+    e = ex.extract(bad, "fenced+repair")
+    assert e.ok and e.repaired == 2
+    sm = e.data["semantic_models"][0]
+    assert sm["description"] == "Synthetic retail table: t." and sm["entities"][0]["description"] == "it's: odd"
+    # already-valid YAML is untouched and parses to exactly the same data as `fenced`
+    assert ex.extract(GOLD, "fenced+repair").data == ex.extract(GOLD, "fenced").data and ex.extract(GOLD, "fenced+repair").repaired == 0
+    # quoted values, flow collections and block scalars are left alone
+    t, n = ex.repair_plain_scalars("a: 'x: y'\nb: {c: d}\ne: |\n  f: g\nh: \"i: j\"")
+    assert n == 0 and t == "a: 'x: y'\nb: {c: d}\ne: |\n  f: g\nh: \"i: j\""
+
+
+def test_post_freeze_extractor_is_not_a_headline_mode():
+    assert "fenced+repair" not in ex.MODES and "fenced+repair" in ex.POST_FREEZE_MODES

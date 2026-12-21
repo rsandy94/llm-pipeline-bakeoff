@@ -15,6 +15,7 @@ from dataclasses import dataclass
 import yaml
 
 MODES = ("strict", "fenced", "lenient")
+POST_FREEZE_MODES = ("fenced+repair",)    # added after freeze-v1 for a free re-score; never the headline extractor
 FENCE = re.compile(r"```[ \t]*(?:ya?ml)?[ \t]*\n(.*?)\n[ \t]*```", re.S | re.I)
 START = re.compile(r"^semantic_models:\s*$", re.M)
 
@@ -26,6 +27,7 @@ class Extraction:
     yaml_text: str | None
     data: dict | None
     error: str | None = None
+    repaired: int = 0          # number of lines `fenced+repair` quoted (0 for every other mode)
 
 
 def _parse(mode, text):
@@ -56,6 +58,25 @@ def _lenient_slice(text):
     return "\n".join(kept)
 
 
+PLAIN_LINE = re.compile(r"^(?P<lead>[ \t]*(?:-[ \t]+)*)(?P<key>[A-Za-z_][\w.\-]*):[ \t]+(?P<val>\S.*?)[ \t]*$")
+NOT_PLAIN_START = set("\"'[{|>&*!%@`#")
+
+
+def repair_plain_scalars(text: str):
+    """Quote any plain scalar VALUE that contains ': ' (an invalid plain scalar in YAML), e.g.
+    `description: Synthetic retail table: carts.` -> `description: 'Synthetic retail table: carts.'`.
+    Lines whose value is already quoted, a flow collection, a block scalar, an anchor/tag or a comment are left alone.
+    Returns (repaired_text, number_of_lines_changed)."""
+    out, n = [], 0
+    for line in text.split("\n"):
+        m = PLAIN_LINE.match(line)
+        if m and ": " in m["val"] and m["val"][0] not in NOT_PLAIN_START:
+            line = f"{m['lead']}{m['key']}: '" + m["val"].replace("'", "''") + "'"
+            n += 1
+        out.append(line)
+    return "\n".join(out), n
+
+
 def extract(text: str, mode: str) -> Extraction:
     text = text or ""
     if mode == "strict":
@@ -65,4 +86,9 @@ def extract(text: str, mode: str) -> Extraction:
         return _parse(mode, fence.group(1) if fence else text)
     if mode == "lenient":
         return _parse(mode, fence.group(1) if fence else _lenient_slice(text))
+    if mode == "fenced+repair":
+        fixed, n = repair_plain_scalars(fence.group(1) if fence else text)
+        e = _parse(mode, fixed)
+        e.repaired = n
+        return e
     raise ValueError(mode)

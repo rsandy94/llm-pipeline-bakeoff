@@ -127,18 +127,20 @@ def score_record(rec: dict, truth: dict) -> list[dict]:
                 output_tokens=parsed["usage"].get("output_tokens"), reasoning_tokens=parsed["usage"].get("reasoning_tokens"),
                 stop_reason_raw=parsed["stop_reason_raw"])
     rows = []
-    for mode in ex.MODES:
+    for mode in ex.MODES + ex.POST_FREEZE_MODES:
         e = ex.extract(parsed["text"], mode)
         perr = None if e.ok else (e.error or "unknown").split("\n")[0][:60]   # first line of the failure reason
         pm = role_map_from_yaml(e.data) if e.ok else {}
         for pp in ("none",) + tuple(postpass.LISTS):
+            if mode in ex.POST_FREEZE_MODES and pp != "none":
+                continue          # the post-freeze extractor is reported without the post-pass only
             pm2 = pm if pp == "none" else postpass.apply(pm, pp)
             for tol in (False, True):
                 s = score_roles(pm2, tcols, tol)
                 c2w = w2c = 0
                 if pp != "none":
                     c2w, w2c = flips(pm, pm2, tcols, tol)
-                rows.append(dict(base, extractor=mode, postpass=pp, tolerant=tol, parsed=e.ok, parse_error=perr,
+                rows.append(dict(base, extractor=mode, postpass=pp, tolerant=tol, parsed=e.ok, parse_error=perr, repaired_lines=e.repaired,
                                  parsed_truncated=bool(e.ok and norm.truncated), c2w=c2w, w2c=w2c, **s))
     return rows
 

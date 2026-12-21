@@ -70,3 +70,14 @@ Selector forms are documented at the top of `src/check_claims.py`. Values were f
 | F4: position-1 share CI high, all judges | 0.5781 | results/f4_position_bias.csv | row[judge=all judges,pair=all pairs].ci_hi |
 | F4: position-1 share, Jopenai | 0.5749 | results/f4_position_bias.csv | row[judge=Jopenai,pair=all pairs].share_position1 |
 | F3 conflict requests: winner at baseline (own prompt) | tie | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=A].winner_baseline |
+| Post-freeze: parse rate with fenced+repair, A | 1.0 | results/f5_repair.csv | row[config=A,table_type=all].parse_rate_repair |
+| Post-freeze: role accuracy with fenced+repair, A | 0.9848 | results/f5_repair.csv | row[config=A,table_type=all].role_acc_repair |
+| Post-freeze: parse rate with fenced+repair, B | 1.0 | results/f5_repair.csv | row[config=B,table_type=all].parse_rate_repair |
+| Post-freeze: role accuracy with fenced+repair, B | 0.9984 | results/f5_repair.csv | row[config=B,table_type=all].role_acc_repair |
+| Post-freeze: parse rate with fenced+repair, Bminus | 1.0 | results/f5_repair.csv | row[config=Bminus,table_type=all].parse_rate_repair |
+| Post-freeze: role accuracy with fenced+repair, Bminus | 0.9871 | results/f5_repair.csv | row[config=Bminus,table_type=all].role_acc_repair |
+| Post-freeze: parse rate with fenced+repair, C | 1.0 | results/f5_repair.csv | row[config=C,table_type=all].parse_rate_repair |
+| Post-freeze: role accuracy with fenced+repair, C | 0.9997 | results/f5_repair.csv | row[config=C,table_type=all].role_acc_repair |
+| Post-freeze: probability winner changes under fenced+repair | 0.9325 | results/f5_repair_compare.csv | row[config=C].p_winner_flip |
+| Post-freeze: winner under fenced+repair (point estimate) | C | results/f5_repair_compare.csv | row[config=C].winner_condition |
+| Post-freeze: C score change with fenced+repair, CI low | 0.2495 | results/f5_repair_compare.csv | row[config=C].ci_lo |
