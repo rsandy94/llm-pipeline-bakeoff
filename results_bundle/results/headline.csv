@@ -1,0 +1,33 @@
+fault,condition,config,baseline,cond_score,delta,ci_lo,ci_hi,p_win_baseline,p_win_condition,n_units,winner_baseline,winner_condition,p_winner_flip,noise_sd,beyond_noise
+F1 shared token cap,shared vs generous (wide tables),A,0.937567,0.955994,0.018427,-0.000872,0.035752,0.000000,0.905000,8,C,A,0.998500,0.015905,False
+F1 shared token cap,shared vs generous (wide tables),B,0.998725,0.513429,-0.485296,-0.844831,-0.125918,0.203500,0.005500,8,C,A,0.998500,0.000632,True
+F1 shared token cap,shared vs generous (wide tables),Bminus,0.944472,0.937516,-0.006957,-0.028294,0.012709,0.000000,0.089500,8,C,A,0.998500,0.011388,False
+F1 shared token cap,shared vs generous (wide tables),C,0.999139,0.000000,-0.999139,-0.999740,-0.998455,0.796500,0.000000,8,C,A,0.998500,0.000401,True
+F2 heuristic post-pass,post-pass narrow list,A,0.943140,0.564477,-0.378662,-0.403723,-0.351102,0.002000,0.003000,48,Bminus,Bminus,0.107000,0.018865,True
+F2 heuristic post-pass,post-pass narrow list,B,0.977565,0.582437,-0.395129,-0.418337,-0.371218,0.240500,0.138000,48,Bminus,Bminus,0.107000,0.019905,True
+F2 heuristic post-pass,post-pass narrow list,Bminus,0.987148,0.590904,-0.396244,-0.414872,-0.377086,0.757500,0.859000,48,Bminus,Bminus,0.107000,0.002246,True
+F2 heuristic post-pass,post-pass narrow list,C,0.666523,0.387441,-0.279082,-0.321632,-0.235918,0.000000,0.000000,48,Bminus,Bminus,0.107000,0.055123,True
+F2 heuristic post-pass,post-pass medium list,A,0.943140,0.610912,-0.332228,-0.359492,-0.303337,0.002000,0.004000,48,Bminus,Bminus,0.085000,0.018865,True
+F2 heuristic post-pass,post-pass medium list,B,0.977565,0.631785,-0.345780,-0.371879,-0.318171,0.240500,0.164500,48,Bminus,Bminus,0.085000,0.019905,True
+F2 heuristic post-pass,post-pass medium list,Bminus,0.987148,0.640062,-0.347086,-0.369966,-0.323642,0.757500,0.831500,48,Bminus,Bminus,0.085000,0.002246,True
+F2 heuristic post-pass,post-pass medium list,C,0.666523,0.423856,-0.242667,-0.282450,-0.203001,0.000000,0.000000,48,Bminus,Bminus,0.085000,0.055123,True
+F2 heuristic post-pass,post-pass broad list,A,0.943140,0.675074,-0.268066,-0.291863,-0.242212,0.002000,0.005500,48,Bminus,Bminus,0.078500,0.018865,True
+F2 heuristic post-pass,post-pass broad list,B,0.977565,0.697752,-0.279814,-0.301786,-0.256486,0.240500,0.170000,48,Bminus,Bminus,0.078500,0.019905,True
+F2 heuristic post-pass,post-pass broad list,Bminus,0.987148,0.706263,-0.280885,-0.301380,-0.258709,0.757500,0.824500,48,Bminus,Bminus,0.078500,0.002246,True
+F2 heuristic post-pass,post-pass broad list,C,0.666523,0.467422,-0.199101,-0.230747,-0.167898,0.000000,0.000000,48,Bminus,Bminus,0.078500,0.055123,True
+F5 output extraction,strict extractor,A,0.943140,0.943140,0.000000,0.000000,0.000000,0.002000,1.000000,48,Bminus,A,0.998000,0.018865,False
+F5 output extraction,strict extractor,B,0.977565,0.000000,-0.977565,-0.998492,-0.951246,0.240500,0.000000,48,Bminus,A,0.998000,0.019905,True
+F5 output extraction,strict extractor,Bminus,0.987148,0.000000,-0.987148,-0.993206,-0.980145,0.757500,0.000000,48,Bminus,A,0.998000,0.002246,True
+F5 output extraction,strict extractor,C,0.666523,0.270790,-0.395733,-0.478955,-0.312454,0.000000,0.000000,48,Bminus,A,0.998000,0.055123,True
+F5 output extraction,lenient extractor,A,0.943140,0.943140,0.000000,0.000000,0.000000,0.002000,0.002000,48,Bminus,Bminus,0.000000,0.018865,False
+F5 output extraction,lenient extractor,B,0.977565,0.977565,0.000000,0.000000,0.000000,0.240500,0.240500,48,Bminus,Bminus,0.000000,0.019905,False
+F5 output extraction,lenient extractor,Bminus,0.987148,0.987148,0.000000,0.000000,0.000000,0.757500,0.757500,48,Bminus,Bminus,0.000000,0.002246,False
+F5 output extraction,lenient extractor,C,0.666523,0.666523,0.000000,0.000000,0.000000,0.000000,0.000000,48,Bminus,Bminus,0.000000,0.055123,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,A,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,B,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,Bminus,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,C,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,A,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,B,1.000000,0.400000,-0.600000,-0.866667,-0.333333,0.000000,0.000000,15,A,A,0.000000,0.000000,True
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,Bminus,1.000000,0.633333,-0.366667,-0.633333,-0.133333,0.000000,0.000000,15,A,A,0.000000,0.000000,True
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,C,1.000000,0.833333,-0.166667,-0.333333,-0.033333,0.000000,0.000000,15,A,A,0.000000,0.000000,True

@@ -57,3 +57,16 @@ Selector forms are documented at the top of `src/check_claims.py`. Values were f
 | Parse failures on ordinary tables (of 120), C | 48.0 | results/parse_failures.csv | row[config=C,wide=False].parse_failures |
 | Accuracy when output parsed, ordinary tables, C | 1.0 | results/parse_failures.csv | row[config=C,wide=False].role_acc_parsed_only |
 | Total cost of full run, USD | 24.676 | results/manifest.json | json.total_cost_usd |
+| F2: share of all correct->wrong changes that are true measures (B, medium list) | 0.8584 | results/f2_by_role.csv | row[config=B,keyword_list=medium,table_type=all,true_role_group=measure].share_of_all_c2w |
+| F2: correct->wrong changes on entity columns (B, medium list) | 0.0 | results/f2_by_role.csv | row[config=B,keyword_list=medium,table_type=all,true_role_group=entity].c2w |
+| F2: correct->wrong changes on time_dim columns (B, medium list) | 0.0 | results/f2_by_role.csv | row[config=B,keyword_list=medium,table_type=all,true_role_group=time_dim].c2w |
+| F2: share of correct measures turned wrong (B, medium list) | 0.6158 | results/f2_by_role.csv | row[config=B,keyword_list=medium,table_type=all,true_role_group=measure].c2w_rate_of_correct |
+| F2: share of correct measures turned wrong (B, narrow list) | 0.7606 | results/f2_by_role.csv | row[config=B,keyword_list=narrow,table_type=all,true_role_group=measure].c2w_rate_of_correct |
+| F2: share of correct measures turned wrong (B, broad list) | 0.4323 | results/f2_by_role.csv | row[config=B,keyword_list=broad,table_type=all,true_role_group=measure].c2w_rate_of_correct |
+| B estimated thinking tokens per wide table, generous cap | 9043.25 | results/f1_truncation.csv | row[config=B,cap=generous].est_thinking_tokens |
+| B estimated thinking tokens per wide table, shared cap (lower bound) | 6348.4167 | results/f1_truncation.csv | row[config=B,cap=shared].est_thinking_tokens |
+| F4: share of decisive verdicts that picked position 1, all judges | 0.5393 | results/f4_position_bias.csv | row[judge=all judges,pair=all pairs].share_position1 |
+| F4: position-1 share CI low, all judges | 0.5001 | results/f4_position_bias.csv | row[judge=all judges,pair=all pairs].ci_lo |
+| F4: position-1 share CI high, all judges | 0.5781 | results/f4_position_bias.csv | row[judge=all judges,pair=all pairs].ci_hi |
+| F4: position-1 share, Jopenai | 0.5749 | results/f4_position_bias.csv | row[judge=Jopenai,pair=all pairs].share_position1 |
+| F3 conflict requests: winner at baseline (own prompt) | tie | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=A].winner_baseline |

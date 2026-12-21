@@ -1,0 +1,5 @@
+pair,cap,truncated_a,truncated_b,coverage_a,coverage_b,score_a,score_b
+B vs Bminus,generous,0.000000,0.000000,0.998725,0.953144,0.998725,0.944472
+B vs Bminus,shared,0.500000,0.000000,0.513429,0.951708,0.513429,0.937516
+Aplus vs A,generous,0.000000,0.083333,0.964836,0.945130,0.962212,0.937567
+Aplus vs A,shared,0.000000,0.041667,0.965902,0.959380,0.963569,0.955994

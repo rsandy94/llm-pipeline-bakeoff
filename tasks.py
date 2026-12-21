@@ -46,6 +46,7 @@ def run_dir(opts):
 
 def all_(opts, cwd=ROOT):
     rd = Path(cwd) / "runs" / opts.get("run", "full")
+    py("post_freeze.py", rd, cwd=cwd)    # before analyze, so summary.md can include its tables
     py("analyze.py", rd, cwd=cwd)
     py("figures.py", cwd=cwd)
     py("manifest.py", rd, cwd=cwd)

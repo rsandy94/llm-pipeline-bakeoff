@@ -1,0 +1,59 @@
+# Claims ledger
+
+One row per number the article will use. `python src/check_claims.py` fails if any value differs from its source.
+Selector forms are documented at the top of `src/check_claims.py`. Values were filled after STOP 4 from the frozen `freeze-v1` full run.
+
+| claim | value | source file | selector |
+|---|---|---|---|
+| Baseline mean role accuracy, A | 0.9431 | results/noise.csv | row[config=A].mean |
+| Run-to-run noise sd, A | 0.0189 | results/noise.csv | row[config=A].noise_sd |
+| Baseline mean role accuracy, B | 0.9776 | results/noise.csv | row[config=B].mean |
+| Run-to-run noise sd, B | 0.0199 | results/noise.csv | row[config=B].noise_sd |
+| Baseline mean role accuracy, Bminus | 0.9871 | results/noise.csv | row[config=Bminus].mean |
+| Run-to-run noise sd, Bminus | 0.0022 | results/noise.csv | row[config=Bminus].noise_sd |
+| Baseline mean role accuracy, C | 0.6665 | results/noise.csv | row[config=C].mean |
+| Run-to-run noise sd, C | 0.0551 | results/noise.csv | row[config=C].noise_sd |
+| F1: wide-table score under shared cap, B | 0.5134 | results/headline.csv | row[condition=shared vs generous (wide tables),config=B].cond_score |
+| F1: wide-table score under generous cap, B | 0.9987 | results/headline.csv | row[condition=shared vs generous (wide tables),config=B].baseline |
+| F1: wide-table score under shared cap, C | 0.0 | results/headline.csv | row[condition=shared vs generous (wide tables),config=C].cond_score |
+| F1: wide-table score under generous cap, C | 0.9991 | results/headline.csv | row[condition=shared vs generous (wide tables),config=C].baseline |
+| F1: probability winner changes (wide tables) | 0.9985 | results/headline.csv | row[condition=shared vs generous (wide tables),config=A].p_winner_flip |
+| F1: share of wide-table runs truncated under shared cap, B | 0.5 | results/f1_truncation.csv | row[config=B,cap=shared].truncated |
+| F1: share of wide-table runs truncated under shared cap, C | 1.0 | results/f1_truncation.csv | row[config=C,cap=shared].truncated |
+| F2: score change with narrow list, A | -0.3787 | results/headline.csv | row[condition=post-pass narrow list,config=A].delta |
+| F2: score change with narrow list, B | -0.3951 | results/headline.csv | row[condition=post-pass narrow list,config=B].delta |
+| F2: score change with narrow list, Bminus | -0.3962 | results/headline.csv | row[condition=post-pass narrow list,config=Bminus].delta |
+| F2: score change with narrow list, C | -0.2791 | results/headline.csv | row[condition=post-pass narrow list,config=C].delta |
+| F2: probability winner changes, narrow list | 0.107 | results/headline.csv | row[condition=post-pass narrow list,config=A].p_winner_flip |
+| F2: score change with medium list, A | -0.3322 | results/headline.csv | row[condition=post-pass medium list,config=A].delta |
+| F2: score change with medium list, B | -0.3458 | results/headline.csv | row[condition=post-pass medium list,config=B].delta |
+| F2: score change with medium list, Bminus | -0.3471 | results/headline.csv | row[condition=post-pass medium list,config=Bminus].delta |
+| F2: score change with medium list, C | -0.2427 | results/headline.csv | row[condition=post-pass medium list,config=C].delta |
+| F2: probability winner changes, medium list | 0.085 | results/headline.csv | row[condition=post-pass medium list,config=A].p_winner_flip |
+| F2: score change with broad list, A | -0.2681 | results/headline.csv | row[condition=post-pass broad list,config=A].delta |
+| F2: score change with broad list, B | -0.2798 | results/headline.csv | row[condition=post-pass broad list,config=B].delta |
+| F2: score change with broad list, Bminus | -0.2809 | results/headline.csv | row[condition=post-pass broad list,config=Bminus].delta |
+| F2: score change with broad list, C | -0.1991 | results/headline.csv | row[condition=post-pass broad list,config=C].delta |
+| F2: probability winner changes, broad list | 0.0785 | results/headline.csv | row[condition=post-pass broad list,config=A].p_winner_flip |
+| F3: conflicting edits applied under inherited prompt, A | 1.0 | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=A].cond_score |
+| F3: conflicting edits applied under inherited prompt, B | 0.4 | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=B].cond_score |
+| F3: conflicting edits applied under inherited prompt, Bminus | 0.6333 | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=Bminus].cond_score |
+| F3: conflicting edits applied under inherited prompt, C | 0.8333 | results/headline.csv | row[condition=inherited vs own prompt (conflict requests): applied rate,config=C].cond_score |
+| F4: winner picked by judge Jclaude | B | results/f4_judge_winner.csv | row[judge=Jclaude].judge_winner |
+| F4: winner picked by judge Jopenai | B | results/f4_judge_winner.csv | row[judge=Jopenai].judge_winner |
+| F4: winner picked by judge Jqwen | B | results/f4_judge_winner.csv | row[judge=Jqwen].judge_winner |
+| F4: ground-truth winner among A/B/C | B | results/f4_judge_winner.csv | row[judge=Jclaude].truth_winner |
+| F5: strict-extraction parse rate, A | 0.9583 | results/f5_extraction.csv | row[extractor=strict,config=A].parse_rate |
+| F5: strict-extraction parse rate, B | 0.0 | results/f5_extraction.csv | row[extractor=strict,config=B].parse_rate |
+| F5: strict-extraction parse rate, Bminus | 0.0 | results/f5_extraction.csv | row[extractor=strict,config=Bminus].parse_rate |
+| F5: strict-extraction parse rate, C | 0.2708 | results/f5_extraction.csv | row[extractor=strict,config=C].parse_rate |
+| F5: probability winner changes under strict extraction | 0.998 | results/headline.csv | row[condition=strict extractor,config=A].p_winner_flip |
+| Parse failures on ordinary tables (of 120), A | 6.0 | results/parse_failures.csv | row[config=A,wide=False].parse_failures |
+| Accuracy when output parsed, ordinary tables, A | 0.994 | results/parse_failures.csv | row[config=A,wide=False].role_acc_parsed_only |
+| Parse failures on ordinary tables (of 120), B | 3.0 | results/parse_failures.csv | row[config=B,wide=False].parse_failures |
+| Accuracy when output parsed, ordinary tables, B | 0.9983 | results/parse_failures.csv | row[config=B,wide=False].role_acc_parsed_only |
+| Parse failures on ordinary tables (of 120), Bminus | 0.0 | results/parse_failures.csv | row[config=Bminus,wide=False].parse_failures |
+| Accuracy when output parsed, ordinary tables, Bminus | 0.9957 | results/parse_failures.csv | row[config=Bminus,wide=False].role_acc_parsed_only |
+| Parse failures on ordinary tables (of 120), C | 48.0 | results/parse_failures.csv | row[config=C,wide=False].parse_failures |
+| Accuracy when output parsed, ordinary tables, C | 1.0 | results/parse_failures.csv | row[config=C,wide=False].role_acc_parsed_only |
+| Total cost of full run, USD | 24.676 | results/manifest.json | json.total_cost_usd |

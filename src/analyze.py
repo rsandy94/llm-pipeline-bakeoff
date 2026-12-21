@@ -38,6 +38,15 @@ def wilson(k, n, z=1.96):
     return (c - h, c + h)
 
 
+def top_or_tie(scores):
+    """Name of the single highest-scoring config, or "tie" when the top score is shared (no alphabetical pick)."""
+    s = pd.Series(scores).dropna()
+    if s.empty:
+        return None
+    top = s[np.isclose(s.astype(float), float(s.max()), rtol=0, atol=1e-9)].index
+    return top[0] if len(top) == 1 else "tie"
+
+
 def matrix(df, configs, value, unit):
     return df.pivot_table(index=unit, columns="config", values=value, aggfunc="mean").reindex(columns=configs)
 
@@ -63,9 +72,8 @@ def compare(X, B, configs, value, unit, n_boot, seed):
                          p_win_baseline=(wb == k).mean(), p_win_condition=(wx == k).mean(),
                          n_units=len(units)))
     out = pd.DataFrame(rows)
-    pt_b, pt_x = out["baseline"].idxmax(), out["cond_score"].idxmax()
-    out["winner_baseline"] = out.loc[pt_b, "config"]
-    out["winner_condition"] = out.loc[pt_x, "config"]
+    out["winner_baseline"] = top_or_tie(out.set_index("config")["baseline"])
+    out["winner_condition"] = top_or_tie(out.set_index("config")["cond_score"])
     out["p_winner_flip"] = float((wx != wb).mean())
     return out
 
@@ -121,6 +129,23 @@ def sel(G, **kw):
     return G[m]
 
 
+def b_thinking_estimate(G, out):
+    """ESTIMATE of B's thinking tokens per case: output_tokens(B) - output_tokens(B-) on the same table, cap and repeat.
+    Haiku's usage block has no separate thinking count, so this is an estimate (B- may also write a slightly different
+    YAML). When B was truncated its output_tokens equals the cap, so the estimate is then a LOWER bound."""
+    s = G[(G.extractor == "fenced") & (G.postpass == "none") & (~G.tolerant) & G.config.isin(["B", "Bminus"])]
+    b = s[s.config == "B"].set_index(["table", "cap", "repeat"])
+    m = s[s.config == "Bminus"].set_index(["table", "cap", "repeat"])
+    j = b[["wide", "output_tokens", "truncated"]].rename(columns={"output_tokens": "output_tokens_B"}).join(
+        m[["output_tokens"]].rename(columns={"output_tokens": "output_tokens_Bminus"}), how="inner").reset_index()
+    d = pd.DataFrame(dict(table=j.table, cap=j.cap, repeat=j.repeat, table_type=np.where(j.wide, "wide", "normal"),
+                          output_tokens_B=j.output_tokens_B, output_tokens_Bminus=j.output_tokens_Bminus,
+                          est_thinking_tokens=j.output_tokens_B - j.output_tokens_Bminus, b_truncated=j.truncated))
+    d = d.sort_values(["cap", "table", "repeat"]).reset_index(drop=True)
+    d.to_csv(out / "b_thinking_estimate.csv", index=False, float_format="%.6f")
+    return d
+
+
 def analyze(G, E, P, D, C, cfg, out=None):
     out = Path(out or ROOT / "results")
     nb, seed, V = cfg["bootstrap_iters"], cfg["seed"], "role_acc_all"
@@ -152,7 +177,18 @@ def analyze(G, E, P, D, C, cfg, out=None):
                                   truncated_hi=wilson(k_tr, n)[1], parses_but_truncated=k_pt / n, parse_rate=k_p / n,
                                   coverage=s.coverage.mean(), role_acc_all=s[V].mean(),
                                   mean_output_tokens=s.output_tokens.mean(), mean_reasoning_tokens=s.reasoning_tokens.mean()))
-        pd.DataFrame(f1_tr).to_csv(out / "f1_truncation.csv", index=False, float_format="%.6f")
+        f1_tr = pd.DataFrame(f1_tr)
+        est = b_thinking_estimate(G, out)
+        for col in ("est_thinking_tokens", "est_thinking_n_pairs", "est_thinking_is_lower_bound"):
+            f1_tr[col] = np.nan if col != "est_thinking_is_lower_bound" else None
+        for i, r in f1_tr.iterrows():
+            m = est[(est.table_type == "wide") & (est.cap == r["cap"])]
+            if r["config"] == "B" and len(m):
+                f1_tr.loc[i, "est_thinking_tokens"] = m.est_thinking_tokens.mean()
+                f1_tr.loc[i, "est_thinking_n_pairs"] = len(m)
+                f1_tr.loc[i, "est_thinking_is_lower_bound"] = bool(m.b_truncated.any())
+        f1_tr.to_csv(out / "f1_truncation.csv", index=False, float_format="%.6f")
+        f1_tr = f1_tr.to_dict("records")
         # replication pairs: B vs Bminus, Aplus vs A
         rep = []
         for a, b in (("B", "Bminus"), ("Aplus", "A")):
@@ -251,8 +287,19 @@ def analyze(G, E, P, D, C, cfg, out=None):
                              picks_position1=g.picks_position1.mean()))
         pw = pd.DataFrame(rows)
         pw.to_csv(out / "f4_pairwise.csv", index=False, float_format="%.6f")
+        # position bias with ties excluded: of the DECISIVE verdicts, the share that picked the first-shown output
+        dec = v[v.winner != "tie"]
+        pb = []
+        for judge, pair, g in ([(j, "all pairs", g) for j, g in dec.groupby("judge")] + [("all judges", "all pairs", dec)]
+                               + [(j, p, g) for (j, p), g in dec.groupby(["judge", "pair"])]):
+            k, n = int(g.picks_position1.sum()), len(g)
+            lo, hi = wilson(k, n)
+            pb.append(dict(judge=judge, pair=pair, n_valid=int(len(v[v.judge == judge]) if judge != "all judges" else len(v)),
+                           n_ties=int((v[v.judge == judge].winner == "tie").sum() if judge != "all judges" else (v.winner == "tie").sum()),
+                           n_decisive=n, picked_position1=k, share_position1=k / n, ci_lo=lo, ci_hi=hi))
+        pd.DataFrame(pb).to_csv(out / "f4_position_bias.csv", index=False, float_format="%.6f")
         # judge-implied winner among contestants vs ground-truth winner
-        truth_w = base[base.config.isin(cfg["contestants"])].groupby("config")[V].mean().idxmax() if len(base) else None
+        truth_w = top_or_tie(base[base.config.isin(cfg["contestants"])].groupby("config")[V].mean()) if len(base) else None
         imp = []
         for judge, g in v.groupby("judge"):
             score = {c: [] for c in cfg["contestants"]}
@@ -261,7 +308,7 @@ def analyze(G, E, P, D, C, cfg, out=None):
                     score[c].append(1.0 if r["winner"] == c else 0.5 if r["winner"] == "tie" else 0.0)
             means = {c: float(np.mean(s)) for c, s in score.items() if s}
             imp.append(dict(judge=judge, **{f"winrate_{c}": means.get(c) for c in cfg["contestants"]},
-                            judge_winner=max(means, key=means.get) if means else None, truth_winner=truth_w))
+                            judge_winner=top_or_tie(means) if means else None, truth_winner=truth_w))
         pd.DataFrame(imp).to_csv(out / "f4_judge_winner.csv", index=False, float_format="%.6f")
     if len(D):
         v = D[D.valid]
@@ -299,11 +346,13 @@ def verdict(H, fault):
     beyond = h[h.beyond_noise == True]  # noqa: E712
     flips = h.groupby("condition")["p_winner_flip"].first()
     wchg = h.drop_duplicates("condition")[["condition", "winner_baseline", "winner_condition"]]
-    changed = wchg[wchg.winner_baseline != wchg.winner_condition]
+    changed = wchg[(wchg.winner_baseline != wchg.winner_condition) & (wchg.winner_baseline != "tie") & (wchg.winner_condition != "tie")]
+    broken = wchg[(wchg.winner_baseline != wchg.winner_condition) & ((wchg.winner_baseline == "tie") | (wchg.winner_condition == "tie"))]
+    note = " (a tie at the top was broken or created, which is not counted as a winner change)" if len(broken) else ""
     if len(beyond) and len(changed):
         return "REPRODUCED beyond noise, and the point-estimate winner changed"
     if len(beyond):
-        return "REPRODUCED beyond noise (winner unchanged at the point estimate)"
+        return "REPRODUCED beyond noise (winner unchanged at the point estimate)" + note
     if len(changed):
         return "winner changed at the point estimate, but score shifts are within noise (inconclusive)"
     return "NOT reproduced: shifts within run-to-run noise, winner unchanged"
@@ -329,7 +378,7 @@ def render_summary(H, nz, nmeta, results_dir, cfg):
         L.append("")
     for name, title in (("f1_truncation", "F1 detail: truncation and coverage"), ("f1_replication", "F1 replication pairs"),
                         ("f3_edits", "F3 detail: applied / declined / collateral"), ("f4_pairwise", "F4: pairwise judges"),
-                        ("f4_judge_winner", "F4: winner implied by each judge vs ground truth"),
+                        ("f4_judge_winner", "F4: winner implied by each judge vs ground truth"), ("f4_position_bias", "F4: position bias, ties excluded"), ("f2_by_role", "F2: correct->wrong changes by true role (post-freeze)"),
                         ("f4_defects", "F4: judge pass rate on defective outputs"), ("f5_extraction", "F5 detail"), ("parse_failures", "Parse failures: why some outputs score zero"),
                         ("cost_per_correct", "Cost per correct output"), ("sensitivity", "Sensitivity appendix")):
         p = r / f"{name}.csv"

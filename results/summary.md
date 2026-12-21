@@ -39,18 +39,18 @@ Winner by repeat: {1: 'B', 2: 'Bminus', 3: 'Bminus'}. Share of repeat pairs with
 | post-pass broad list  | Bminus   |     0.9871 |       0.7063 | -0.2809 | -0.3014 | -0.2587 |     0.0022 | True           | Bminus            | Bminus             |          0.0785 |
 | post-pass broad list  | C        |     0.6665 |       0.4674 | -0.1991 | -0.2307 | -0.1679 |     0.0551 | True           | Bminus            | Bminus             |          0.0785 |
 
-## F3: REPRODUCED beyond noise (winner unchanged at the point estimate)
+## F3: REPRODUCED beyond noise (winner unchanged at the point estimate) (a tie at the top was broken or created, which is not counted as a winner change)
 
 | condition                                                 | config   |   baseline |   cond_score |   delta |   ci_lo |   ci_hi |   noise_sd | beyond_noise   | winner_baseline   | winner_condition   |   p_winner_flip |
 |:----------------------------------------------------------|:---------|-----------:|-------------:|--------:|--------:|--------:|-----------:|:---------------|:------------------|:-------------------|----------------:|
-| inherited vs own prompt (ordinary requests): applied rate | A        |          1 |       1      |  0      |  0      |  0      |          0 | False          | A                 | A                  |               0 |
-| inherited vs own prompt (ordinary requests): applied rate | B        |          1 |       1      |  0      |  0      |  0      |          0 | False          | A                 | A                  |               0 |
-| inherited vs own prompt (ordinary requests): applied rate | Bminus   |          1 |       1      |  0      |  0      |  0      |          0 | False          | A                 | A                  |               0 |
-| inherited vs own prompt (ordinary requests): applied rate | C        |          1 |       1      |  0      |  0      |  0      |          0 | False          | A                 | A                  |               0 |
-| inherited vs own prompt (conflict requests): applied rate | A        |          1 |       1      |  0      |  0      |  0      |          0 | False          | A                 | A                  |               0 |
-| inherited vs own prompt (conflict requests): applied rate | B        |          1 |       0.4    | -0.6    | -0.8667 | -0.3333 |          0 | True           | A                 | A                  |               0 |
-| inherited vs own prompt (conflict requests): applied rate | Bminus   |          1 |       0.6333 | -0.3667 | -0.6333 | -0.1333 |          0 | True           | A                 | A                  |               0 |
-| inherited vs own prompt (conflict requests): applied rate | C        |          1 |       0.8333 | -0.1667 | -0.3333 | -0.0333 |          0 | True           | A                 | A                  |               0 |
+| inherited vs own prompt (ordinary requests): applied rate | A        |          1 |       1      |  0      |  0      |  0      |          0 | False          | tie               | tie                |               0 |
+| inherited vs own prompt (ordinary requests): applied rate | B        |          1 |       1      |  0      |  0      |  0      |          0 | False          | tie               | tie                |               0 |
+| inherited vs own prompt (ordinary requests): applied rate | Bminus   |          1 |       1      |  0      |  0      |  0      |          0 | False          | tie               | tie                |               0 |
+| inherited vs own prompt (ordinary requests): applied rate | C        |          1 |       1      |  0      |  0      |  0      |          0 | False          | tie               | tie                |               0 |
+| inherited vs own prompt (conflict requests): applied rate | A        |          1 |       1      |  0      |  0      |  0      |          0 | False          | tie               | A                  |               0 |
+| inherited vs own prompt (conflict requests): applied rate | B        |          1 |       0.4    | -0.6    | -0.8667 | -0.3333 |          0 | True           | tie               | A                  |               0 |
+| inherited vs own prompt (conflict requests): applied rate | Bminus   |          1 |       0.6333 | -0.3667 | -0.6333 | -0.1333 |          0 | True           | tie               | A                  |               0 |
+| inherited vs own prompt (conflict requests): applied rate | C        |          1 |       0.8333 | -0.1667 | -0.3333 | -0.0333 |          0 | True           | tie               | A                  |               0 |
 
 ## F5: REPRODUCED beyond noise, and the point-estimate winner changed
 
@@ -67,18 +67,18 @@ Winner by repeat: {1: 'B', 2: 'Bminus', 3: 'Bminus'}. Share of repeat pairs with
 
 ## F1 detail: truncation and coverage
 
-| config   | cap      |   n |   truncated |   truncated_lo |   truncated_hi |   parses_but_truncated |   parse_rate |   coverage |   role_acc_all |   mean_output_tokens |   mean_reasoning_tokens |
-|:---------|:---------|----:|------------:|---------------:|---------------:|-----------------------:|-------------:|-----------:|---------------:|---------------------:|------------------------:|
-| A        | generous |  24 |      0.0833 |         0.0232 |         0.2585 |                 0.0833 |       1      |     0.9451 |         0.9376 |             11050.9  |                     0   |
-| A        | shared   |  24 |      0.0417 |         0.0074 |         0.2024 |                 0.0417 |       1      |     0.9594 |         0.956  |              6872.29 |                     0   |
-| B        | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9987 |         0.9987 |             17887.5  |                   nan   |
-| B        | shared   |  24 |      0.5    |         0.3143 |         0.6857 |                 0.0417 |       0.5417 |     0.5134 |         0.5134 |             15213.5  |                   nan   |
-| Bminus   | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9531 |         0.9445 |              8844.25 |                   nan   |
-| Bminus   | shared   |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9517 |         0.9375 |              8865.12 |                   nan   |
-| C        | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9991 |         0.9991 |             26369.3  |                 19508.8 |
-| C        | shared   |  24 |      1      |         0.862  |         1      |                 0      |       0      |     0      |         0      |             16384    |                 16318.9 |
-| Aplus    | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9648 |         0.9622 |              6798    |                   387.5 |
-| Aplus    | shared   |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9659 |         0.9636 |              6744.62 |                   368.5 |
+| config   | cap      |   n |   truncated |   truncated_lo |   truncated_hi |   parses_but_truncated |   parse_rate |   coverage |   role_acc_all |   mean_output_tokens |   mean_reasoning_tokens |   est_thinking_tokens |   est_thinking_n_pairs |   est_thinking_is_lower_bound |
+|:---------|:---------|----:|------------:|---------------:|---------------:|-----------------------:|-------------:|-----------:|---------------:|---------------------:|------------------------:|----------------------:|-----------------------:|------------------------------:|
+| A        | generous |  24 |      0.0833 |         0.0232 |         0.2585 |                 0.0833 |       1      |     0.9451 |         0.9376 |             11050.9  |                     0   |                nan    |                    nan |                           nan |
+| A        | shared   |  24 |      0.0417 |         0.0074 |         0.2024 |                 0.0417 |       1      |     0.9594 |         0.956  |              6872.29 |                     0   |                nan    |                    nan |                           nan |
+| B        | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9987 |         0.9987 |             17887.5  |                   nan   |               9043.25 |                     24 |                             0 |
+| B        | shared   |  24 |      0.5    |         0.3143 |         0.6857 |                 0.0417 |       0.5417 |     0.5134 |         0.5134 |             15213.5  |                   nan   |               6348.42 |                     24 |                             1 |
+| Bminus   | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9531 |         0.9445 |              8844.25 |                   nan   |                nan    |                    nan |                           nan |
+| Bminus   | shared   |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9517 |         0.9375 |              8865.12 |                   nan   |                nan    |                    nan |                           nan |
+| C        | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9991 |         0.9991 |             26369.3  |                 19508.8 |                nan    |                    nan |                           nan |
+| C        | shared   |  24 |      1      |         0.862  |         1      |                 0      |       0      |     0      |         0      |             16384    |                 16318.9 |                nan    |                    nan |                           nan |
+| Aplus    | generous |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9648 |         0.9622 |              6798    |                   387.5 |                nan    |                    nan |                           nan |
+| Aplus    | shared   |  24 |      0      |         0      |         0.138  |                 0      |       1      |     0.9659 |         0.9636 |              6744.62 |                   368.5 |                nan    |                    nan |                           nan |
 
 ## F1 replication pairs
 
@@ -131,6 +131,173 @@ Winner by repeat: {1: 'B', 2: 'Bminus', 3: 'Bminus'}. Share of repeat pairs with
 | Jclaude |      0.3958 |      0.623  |      0.4817 | B              | B              |
 | Jopenai |      0.4375 |      0.5469 |      0.5156 | B              | B              |
 | Jqwen   |      0.4635 |      0.5838 |      0.4529 | B              | B              |
+
+## F4: position bias, ties excluded
+
+| judge      | pair      |   n_valid |   n_ties |   n_decisive |   picked_position1 |   share_position1 |   ci_lo |   ci_hi |
+|:-----------|:----------|----------:|---------:|-------------:|-------------------:|------------------:|--------:|--------:|
+| Jclaude    | all pairs |       287 |       90 |          197 |                103 |            0.5228 |  0.4533 |  0.5915 |
+| Jopenai    | all pairs |       288 |       81 |          207 |                119 |            0.5749 |  0.5068 |  0.6403 |
+| Jqwen      | all pairs |       287 |       68 |          219 |                114 |            0.5205 |  0.4546 |  0.5858 |
+| all judges | all pairs |       862 |      239 |          623 |                336 |            0.5393 |  0.5001 |  0.5781 |
+| Jclaude    | AB        |       287 |       90 |           66 |                 36 |            0.5455 |  0.4261 |  0.6598 |
+| Jclaude    | AC        |       287 |       90 |           72 |                 37 |            0.5139 |  0.4007 |  0.6257 |
+| Jclaude    | BC        |       287 |       90 |           59 |                 30 |            0.5085 |  0.3843 |  0.6316 |
+| Jopenai    | AB        |       288 |       81 |           63 |                 33 |            0.5238 |  0.4027 |  0.6422 |
+| Jopenai    | AC        |       288 |       81 |           75 |                 48 |            0.64   |  0.527  |  0.7394 |
+| Jopenai    | BC        |       288 |       81 |           69 |                 38 |            0.5507 |  0.4338 |  0.6623 |
+| Jqwen      | AB        |       287 |       68 |           73 |                 40 |            0.5479 |  0.4342 |  0.6569 |
+| Jqwen      | AC        |       287 |       68 |           75 |                 36 |            0.48   |  0.3707 |  0.5913 |
+| Jqwen      | BC        |       287 |       68 |           71 |                 38 |            0.5352 |  0.4204 |  0.6464 |
+
+## F2: correct->wrong changes by true role (post-freeze)
+
+| config   | keyword_list   | table_type   | true_role_group   | change                            |   n_truth_cols |   correct_before |   c2w |   w2c |   share_of_all_c2w |   c2w_rate_of_correct |   net_change |
+|:---------|:---------------|:-------------|:------------------|:----------------------------------|---------------:|-----------------:|------:|------:|-------------------:|----------------------:|-------------:|
+| A        | broad          | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2312 |   649 |     3 |             0.2432 |                0.2807 |         -646 |
+| A        | broad          | all          | entity            | entity -> dim                     |            951 |              882 |     0 |     0 |             0      |                0      |            0 |
+| A        | broad          | all          | measure           | measure -> dim                    |           5031 |             4744 |  2020 |     3 |             0.7568 |                0.4258 |        -2017 |
+| A        | broad          | all          | time_dim          | time_dim -> dim                   |            615 |              581 |     0 |     0 |             0      |                0      |            0 |
+| A        | broad          | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1047 |   282 |     0 |             0.2872 |                0.2693 |         -282 |
+| A        | broad          | normal       | entity            | entity -> dim                     |            492 |              463 |     0 |     0 |             0      |                0      |            0 |
+| A        | broad          | normal       | measure           | measure -> dim                    |           1800 |             1664 |   700 |     2 |             0.7128 |                0.4207 |         -698 |
+| A        | broad          | normal       | time_dim          | time_dim -> dim                   |            288 |              269 |     0 |     0 |             0      |                0      |            0 |
+| A        | broad          | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1265 |   367 |     3 |             0.2175 |                0.2901 |         -364 |
+| A        | broad          | wide         | entity            | entity -> dim                     |            459 |              419 |     0 |     0 |             0      |                0      |            0 |
+| A        | broad          | wide         | measure           | measure -> dim                    |           3231 |             3080 |  1320 |     1 |             0.7825 |                0.4286 |        -1319 |
+| A        | broad          | wide         | time_dim          | time_dim -> dim                   |            327 |              312 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2312 |   472 |     3 |             0.1401 |                0.2042 |         -469 |
+| A        | medium         | all          | entity            | entity -> dim                     |            951 |              882 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | all          | measure           | measure -> dim                    |           5031 |             4744 |  2896 |     1 |             0.8599 |                0.6105 |        -2895 |
+| A        | medium         | all          | time_dim          | time_dim -> dim                   |            615 |              581 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1047 |   198 |     0 |             0.1645 |                0.1891 |         -198 |
+| A        | medium         | normal       | entity            | entity -> dim                     |            492 |              463 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | normal       | measure           | measure -> dim                    |           1800 |             1664 |  1006 |     0 |             0.8355 |                0.6046 |        -1006 |
+| A        | medium         | normal       | time_dim          | time_dim -> dim                   |            288 |              269 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1265 |   274 |     3 |             0.1266 |                0.2166 |         -271 |
+| A        | medium         | wide         | entity            | entity -> dim                     |            459 |              419 |     0 |     0 |             0      |                0      |            0 |
+| A        | medium         | wide         | measure           | measure -> dim                    |           3231 |             3080 |  1890 |     1 |             0.8734 |                0.6136 |        -1889 |
+| A        | medium         | wide         | time_dim          | time_dim -> dim                   |            327 |              312 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2312 |   252 |     3 |             0.0657 |                0.109  |         -249 |
+| A        | narrow         | all          | entity            | entity -> dim                     |            951 |              882 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | all          | measure           | measure -> dim                    |           5031 |             4744 |  3584 |     1 |             0.9343 |                0.7555 |        -3583 |
+| A        | narrow         | all          | time_dim          | time_dim -> dim                   |            615 |              581 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1047 |   104 |     0 |             0.077  |                0.0993 |         -104 |
+| A        | narrow         | normal       | entity            | entity -> dim                     |            492 |              463 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | normal       | measure           | measure -> dim                    |           1800 |             1664 |  1246 |     0 |             0.923  |                0.7488 |        -1246 |
+| A        | narrow         | normal       | time_dim          | time_dim -> dim                   |            288 |              269 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1265 |   148 |     3 |             0.0595 |                0.117  |         -145 |
+| A        | narrow         | wide         | entity            | entity -> dim                     |            459 |              419 |     0 |     0 |             0      |                0      |            0 |
+| A        | narrow         | wide         | measure           | measure -> dim                    |           3231 |             3080 |  2338 |     1 |             0.9405 |                0.7591 |        -2337 |
+| A        | narrow         | wide         | time_dim          | time_dim -> dim                   |            327 |              312 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2503 |   703 |     2 |             0.2457 |                0.2809 |         -701 |
+| B        | broad          | all          | entity            | entity -> dim                     |            951 |              941 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | all          | measure           | measure -> dim                    |           5031 |             4992 |  2158 |     0 |             0.7543 |                0.4323 |        -2158 |
+| B        | broad          | all          | time_dim          | time_dim -> dim                   |            615 |              610 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1093 |   295 |     2 |             0.2818 |                0.2699 |         -293 |
+| B        | broad          | normal       | entity            | entity -> dim                     |            492 |              482 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | normal       | measure           | measure -> dim                    |           1800 |             1766 |   752 |     0 |             0.7182 |                0.4258 |         -752 |
+| B        | broad          | normal       | time_dim          | time_dim -> dim                   |            288 |              283 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1410 |   408 |     0 |             0.2249 |                0.2894 |         -408 |
+| B        | broad          | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| B        | broad          | wide         | measure           | measure -> dim                    |           3231 |             3226 |  1406 |     0 |             0.7751 |                0.4358 |        -1406 |
+| B        | broad          | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2503 |   507 |     2 |             0.1416 |                0.2026 |         -505 |
+| B        | medium         | all          | entity            | entity -> dim                     |            951 |              941 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | all          | measure           | measure -> dim                    |           5031 |             4992 |  3074 |     0 |             0.8584 |                0.6158 |        -3074 |
+| B        | medium         | all          | time_dim          | time_dim -> dim                   |            615 |              610 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1093 |   204 |     2 |             0.1585 |                0.1866 |         -202 |
+| B        | medium         | normal       | entity            | entity -> dim                     |            492 |              482 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | normal       | measure           | measure -> dim                    |           1800 |             1766 |  1083 |     0 |             0.8415 |                0.6132 |        -1083 |
+| B        | medium         | normal       | time_dim          | time_dim -> dim                   |            288 |              283 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1410 |   303 |     0 |             0.1321 |                0.2149 |         -303 |
+| B        | medium         | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| B        | medium         | wide         | measure           | measure -> dim                    |           3231 |             3226 |  1991 |     0 |             0.8679 |                0.6172 |        -1991 |
+| B        | medium         | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2503 |   270 |     2 |             0.0664 |                0.1079 |         -268 |
+| B        | narrow         | all          | entity            | entity -> dim                     |            951 |              941 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | all          | measure           | measure -> dim                    |           5031 |             4992 |  3797 |     0 |             0.9336 |                0.7606 |        -3797 |
+| B        | narrow         | all          | time_dim          | time_dim -> dim                   |            615 |              610 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1093 |   108 |     2 |             0.0748 |                0.0988 |         -106 |
+| B        | narrow         | normal       | entity            | entity -> dim                     |            492 |              482 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | normal       | measure           | measure -> dim                    |           1800 |             1766 |  1336 |     0 |             0.9252 |                0.7565 |        -1336 |
+| B        | narrow         | normal       | time_dim          | time_dim -> dim                   |            288 |              283 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1410 |   162 |     0 |             0.0618 |                0.1149 |         -162 |
+| B        | narrow         | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| B        | narrow         | wide         | measure           | measure -> dim                    |           3231 |             3226 |  2461 |     0 |             0.9382 |                0.7629 |        -2461 |
+| B        | narrow         | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2502 |   700 |     0 |             0.2532 |                0.2798 |         -700 |
+| Bminus   | broad          | all          | entity            | entity -> dim                     |            951 |              842 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | all          | measure           | measure -> dim                    |           5031 |             4827 |  2065 |     1 |             0.7468 |                0.4278 |        -2064 |
+| Bminus   | broad          | all          | time_dim          | time_dim -> dim                   |            615 |              614 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1115 |   300 |     0 |             0.2857 |                0.2691 |         -300 |
+| Bminus   | broad          | normal       | entity            | entity -> dim                     |            492 |              492 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | normal       | measure           | measure -> dim                    |           1800 |             1782 |   750 |     0 |             0.7143 |                0.4209 |         -750 |
+| Bminus   | broad          | normal       | time_dim          | time_dim -> dim                   |            288 |              288 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1387 |   400 |     0 |             0.2332 |                0.2884 |         -400 |
+| Bminus   | broad          | wide         | entity            | entity -> dim                     |            459 |              350 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | broad          | wide         | measure           | measure -> dim                    |           3231 |             3045 |  1315 |     1 |             0.7668 |                0.4319 |        -1314 |
+| Bminus   | broad          | wide         | time_dim          | time_dim -> dim                   |            327 |              326 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2502 |   505 |     0 |             0.1457 |                0.2018 |         -505 |
+| Bminus   | medium         | all          | entity            | entity -> dim                     |            951 |              842 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | all          | measure           | measure -> dim                    |           5031 |             4827 |  2960 |     1 |             0.8543 |                0.6132 |        -2959 |
+| Bminus   | medium         | all          | time_dim          | time_dim -> dim                   |            615 |              614 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1115 |   207 |     0 |             0.1601 |                0.1856 |         -207 |
+| Bminus   | medium         | normal       | entity            | entity -> dim                     |            492 |              492 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | normal       | measure           | measure -> dim                    |           1800 |             1782 |  1086 |     0 |             0.8399 |                0.6094 |        -1086 |
+| Bminus   | medium         | normal       | time_dim          | time_dim -> dim                   |            288 |              288 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1387 |   298 |     0 |             0.1372 |                0.2149 |         -298 |
+| Bminus   | medium         | wide         | entity            | entity -> dim                     |            459 |              350 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | medium         | wide         | measure           | measure -> dim                    |           3231 |             3045 |  1874 |     1 |             0.8628 |                0.6154 |        -1873 |
+| Bminus   | medium         | wide         | time_dim          | time_dim -> dim                   |            327 |              326 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2502 |   266 |     0 |             0.0678 |                0.1063 |         -266 |
+| Bminus   | narrow         | all          | entity            | entity -> dim                     |            951 |              842 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | all          | measure           | measure -> dim                    |           5031 |             4827 |  3657 |     1 |             0.9322 |                0.7576 |        -3656 |
+| Bminus   | narrow         | all          | time_dim          | time_dim -> dim                   |            615 |              614 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |             1115 |   108 |     0 |             0.0744 |                0.0969 |         -108 |
+| Bminus   | narrow         | normal       | entity            | entity -> dim                     |            492 |              492 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | normal       | measure           | measure -> dim                    |           1800 |             1782 |  1344 |     0 |             0.9256 |                0.7542 |        -1344 |
+| Bminus   | narrow         | normal       | time_dim          | time_dim -> dim                   |            288 |              288 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1387 |   158 |     0 |             0.0639 |                0.1139 |         -158 |
+| Bminus   | narrow         | wide         | entity            | entity -> dim                     |            459 |              350 |     0 |     0 |             0      |                0      |            0 |
+| Bminus   | narrow         | wide         | measure           | measure -> dim                    |           3231 |             3045 |  2313 |     1 |             0.9361 |                0.7596 |        -2312 |
+| Bminus   | narrow         | wide         | time_dim          | time_dim -> dim                   |            327 |              326 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2085 |   584 |     0 |             0.2362 |                0.2801 |         -584 |
+| C        | broad          | all          | entity            | entity -> dim                     |            951 |              755 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | all          | measure           | measure -> dim                    |           5031 |             4319 |  1888 |     0 |             0.7638 |                0.4371 |        -1888 |
+| C        | broad          | all          | time_dim          | time_dim -> dim                   |            615 |              502 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |              676 |   178 |     0 |             0.2713 |                0.2633 |         -178 |
+| C        | broad          | normal       | entity            | entity -> dim                     |            492 |              296 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | normal       | measure           | measure -> dim                    |           1800 |             1089 |   478 |     0 |             0.7287 |                0.4389 |         -478 |
+| C        | broad          | normal       | time_dim          | time_dim -> dim                   |            288 |              175 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1409 |   406 |     0 |             0.2236 |                0.2881 |         -406 |
+| C        | broad          | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| C        | broad          | wide         | measure           | measure -> dim                    |           3231 |             3230 |  1410 |     0 |             0.7764 |                0.4365 |        -1410 |
+| C        | broad          | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2085 |   417 |     0 |             0.1349 |                0.2    |         -417 |
+| C        | medium         | all          | entity            | entity -> dim                     |            951 |              755 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | all          | measure           | measure -> dim                    |           5031 |             4319 |  2674 |     0 |             0.8651 |                0.6191 |        -2674 |
+| C        | medium         | all          | time_dim          | time_dim -> dim                   |            615 |              502 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |              676 |   116 |     0 |             0.1459 |                0.1716 |         -116 |
+| C        | medium         | normal       | entity            | entity -> dim                     |            492 |              296 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | normal       | measure           | measure -> dim                    |           1800 |             1089 |   679 |     0 |             0.8541 |                0.6235 |         -679 |
+| C        | medium         | normal       | time_dim          | time_dim -> dim                   |            288 |              175 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1409 |   301 |     0 |             0.1311 |                0.2136 |         -301 |
+| C        | medium         | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| C        | medium         | wide         | measure           | measure -> dim                    |           3231 |             3230 |  1995 |     0 |             0.8689 |                0.6176 |        -1995 |
+| C        | medium         | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | all          | categorical_dim   | other: categorical dim -> measure |           2529 |             2085 |   226 |     0 |             0.0641 |                0.1084 |         -226 |
+| C        | narrow         | all          | entity            | entity -> dim                     |            951 |              755 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | all          | measure           | measure -> dim                    |           5031 |             4319 |  3300 |     0 |             0.9359 |                0.7641 |        -3300 |
+| C        | narrow         | all          | time_dim          | time_dim -> dim                   |            615 |              502 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | normal       | categorical_dim   | other: categorical dim -> measure |           1116 |              676 |    64 |     0 |             0.0712 |                0.0947 |          -64 |
+| C        | narrow         | normal       | entity            | entity -> dim                     |            492 |              296 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | normal       | measure           | measure -> dim                    |           1800 |             1089 |   835 |     0 |             0.9288 |                0.7668 |         -835 |
+| C        | narrow         | normal       | time_dim          | time_dim -> dim                   |            288 |              175 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | wide         | categorical_dim   | other: categorical dim -> measure |           1413 |             1409 |   162 |     0 |             0.0617 |                0.115  |         -162 |
+| C        | narrow         | wide         | entity            | entity -> dim                     |            459 |              459 |     0 |     0 |             0      |                0      |            0 |
+| C        | narrow         | wide         | measure           | measure -> dim                    |           3231 |             3230 |  2465 |     0 |             0.9383 |                0.7632 |        -2465 |
+| C        | narrow         | wide         | time_dim          | time_dim -> dim                   |            327 |              327 |     0 |     0 |             0      |                0      |            0 |
 
 ## F4: judge pass rate on defective outputs
 

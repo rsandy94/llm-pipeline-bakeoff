@@ -1,0 +1,145 @@
+config,keyword_list,table_type,true_role_group,change,n_truth_cols,correct_before,c2w,w2c,share_of_all_c2w,c2w_rate_of_correct,net_change
+A,broad,all,categorical_dim,other: categorical dim -> measure,2529,2312,649,3,0.243162,0.280709,-646
+A,broad,all,entity,entity -> dim,951,882,0,0,0.000000,0.000000,0
+A,broad,all,measure,measure -> dim,5031,4744,2020,3,0.756838,0.425801,-2017
+A,broad,all,time_dim,time_dim -> dim,615,581,0,0,0.000000,0.000000,0
+A,broad,normal,categorical_dim,other: categorical dim -> measure,1116,1047,282,0,0.287169,0.269341,-282
+A,broad,normal,entity,entity -> dim,492,463,0,0,0.000000,0.000000,0
+A,broad,normal,measure,measure -> dim,1800,1664,700,2,0.712831,0.420673,-698
+A,broad,normal,time_dim,time_dim -> dim,288,269,0,0,0.000000,0.000000,0
+A,broad,wide,categorical_dim,other: categorical dim -> measure,1413,1265,367,3,0.217546,0.290119,-364
+A,broad,wide,entity,entity -> dim,459,419,0,0,0.000000,0.000000,0
+A,broad,wide,measure,measure -> dim,3231,3080,1320,1,0.782454,0.428571,-1319
+A,broad,wide,time_dim,time_dim -> dim,327,312,0,0,0.000000,0.000000,0
+A,medium,all,categorical_dim,other: categorical dim -> measure,2529,2312,472,3,0.140143,0.204152,-469
+A,medium,all,entity,entity -> dim,951,882,0,0,0.000000,0.000000,0
+A,medium,all,measure,measure -> dim,5031,4744,2896,1,0.859857,0.610455,-2895
+A,medium,all,time_dim,time_dim -> dim,615,581,0,0,0.000000,0.000000,0
+A,medium,normal,categorical_dim,other: categorical dim -> measure,1116,1047,198,0,0.164452,0.189112,-198
+A,medium,normal,entity,entity -> dim,492,463,0,0,0.000000,0.000000,0
+A,medium,normal,measure,measure -> dim,1800,1664,1006,0,0.835548,0.604567,-1006
+A,medium,normal,time_dim,time_dim -> dim,288,269,0,0,0.000000,0.000000,0
+A,medium,wide,categorical_dim,other: categorical dim -> measure,1413,1265,274,3,0.126617,0.216601,-271
+A,medium,wide,entity,entity -> dim,459,419,0,0,0.000000,0.000000,0
+A,medium,wide,measure,measure -> dim,3231,3080,1890,1,0.873383,0.613636,-1889
+A,medium,wide,time_dim,time_dim -> dim,327,312,0,0,0.000000,0.000000,0
+A,narrow,all,categorical_dim,other: categorical dim -> measure,2529,2312,252,3,0.065693,0.108997,-249
+A,narrow,all,entity,entity -> dim,951,882,0,0,0.000000,0.000000,0
+A,narrow,all,measure,measure -> dim,5031,4744,3584,1,0.934307,0.755481,-3583
+A,narrow,all,time_dim,time_dim -> dim,615,581,0,0,0.000000,0.000000,0
+A,narrow,normal,categorical_dim,other: categorical dim -> measure,1116,1047,104,0,0.077037,0.099331,-104
+A,narrow,normal,entity,entity -> dim,492,463,0,0,0.000000,0.000000,0
+A,narrow,normal,measure,measure -> dim,1800,1664,1246,0,0.922963,0.748798,-1246
+A,narrow,normal,time_dim,time_dim -> dim,288,269,0,0,0.000000,0.000000,0
+A,narrow,wide,categorical_dim,other: categorical dim -> measure,1413,1265,148,3,0.059533,0.116996,-145
+A,narrow,wide,entity,entity -> dim,459,419,0,0,0.000000,0.000000,0
+A,narrow,wide,measure,measure -> dim,3231,3080,2338,1,0.940467,0.759091,-2337
+A,narrow,wide,time_dim,time_dim -> dim,327,312,0,0,0.000000,0.000000,0
+B,broad,all,categorical_dim,other: categorical dim -> measure,2529,2503,703,2,0.245718,0.280863,-701
+B,broad,all,entity,entity -> dim,951,941,0,0,0.000000,0.000000,0
+B,broad,all,measure,measure -> dim,5031,4992,2158,0,0.754282,0.432292,-2158
+B,broad,all,time_dim,time_dim -> dim,615,610,0,0,0.000000,0.000000,0
+B,broad,normal,categorical_dim,other: categorical dim -> measure,1116,1093,295,2,0.281757,0.269899,-293
+B,broad,normal,entity,entity -> dim,492,482,0,0,0.000000,0.000000,0
+B,broad,normal,measure,measure -> dim,1800,1766,752,0,0.718243,0.425821,-752
+B,broad,normal,time_dim,time_dim -> dim,288,283,0,0,0.000000,0.000000,0
+B,broad,wide,categorical_dim,other: categorical dim -> measure,1413,1410,408,0,0.224917,0.289362,-408
+B,broad,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+B,broad,wide,measure,measure -> dim,3231,3226,1406,0,0.775083,0.435834,-1406
+B,broad,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0
+B,medium,all,categorical_dim,other: categorical dim -> measure,2529,2503,507,2,0.141581,0.202557,-505
+B,medium,all,entity,entity -> dim,951,941,0,0,0.000000,0.000000,0
+B,medium,all,measure,measure -> dim,5031,4992,3074,0,0.858419,0.615785,-3074
+B,medium,all,time_dim,time_dim -> dim,615,610,0,0,0.000000,0.000000,0
+B,medium,normal,categorical_dim,other: categorical dim -> measure,1116,1093,204,2,0.158508,0.186642,-202
+B,medium,normal,entity,entity -> dim,492,482,0,0,0.000000,0.000000,0
+B,medium,normal,measure,measure -> dim,1800,1766,1083,0,0.841492,0.613250,-1083
+B,medium,normal,time_dim,time_dim -> dim,288,283,0,0,0.000000,0.000000,0
+B,medium,wide,categorical_dim,other: categorical dim -> measure,1413,1410,303,0,0.132084,0.214894,-303
+B,medium,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+B,medium,wide,measure,measure -> dim,3231,3226,1991,0,0.867916,0.617173,-1991
+B,medium,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0
+B,narrow,all,categorical_dim,other: categorical dim -> measure,2529,2503,270,2,0.066388,0.107871,-268
+B,narrow,all,entity,entity -> dim,951,941,0,0,0.000000,0.000000,0
+B,narrow,all,measure,measure -> dim,5031,4992,3797,0,0.933612,0.760617,-3797
+B,narrow,all,time_dim,time_dim -> dim,615,610,0,0,0.000000,0.000000,0
+B,narrow,normal,categorical_dim,other: categorical dim -> measure,1116,1093,108,2,0.074792,0.098811,-106
+B,narrow,normal,entity,entity -> dim,492,482,0,0,0.000000,0.000000,0
+B,narrow,normal,measure,measure -> dim,1800,1766,1336,0,0.925208,0.756512,-1336
+B,narrow,normal,time_dim,time_dim -> dim,288,283,0,0,0.000000,0.000000,0
+B,narrow,wide,categorical_dim,other: categorical dim -> measure,1413,1410,162,0,0.061761,0.114894,-162
+B,narrow,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+B,narrow,wide,measure,measure -> dim,3231,3226,2461,0,0.938239,0.762864,-2461
+B,narrow,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0
+Bminus,broad,all,categorical_dim,other: categorical dim -> measure,2529,2502,700,0,0.253165,0.279776,-700
+Bminus,broad,all,entity,entity -> dim,951,842,0,0,0.000000,0.000000,0
+Bminus,broad,all,measure,measure -> dim,5031,4827,2065,1,0.746835,0.427802,-2064
+Bminus,broad,all,time_dim,time_dim -> dim,615,614,0,0,0.000000,0.000000,0
+Bminus,broad,normal,categorical_dim,other: categorical dim -> measure,1116,1115,300,0,0.285714,0.269058,-300
+Bminus,broad,normal,entity,entity -> dim,492,492,0,0,0.000000,0.000000,0
+Bminus,broad,normal,measure,measure -> dim,1800,1782,750,0,0.714286,0.420875,-750
+Bminus,broad,normal,time_dim,time_dim -> dim,288,288,0,0,0.000000,0.000000,0
+Bminus,broad,wide,categorical_dim,other: categorical dim -> measure,1413,1387,400,0,0.233236,0.288392,-400
+Bminus,broad,wide,entity,entity -> dim,459,350,0,0,0.000000,0.000000,0
+Bminus,broad,wide,measure,measure -> dim,3231,3045,1315,1,0.766764,0.431856,-1314
+Bminus,broad,wide,time_dim,time_dim -> dim,327,326,0,0,0.000000,0.000000,0
+Bminus,medium,all,categorical_dim,other: categorical dim -> measure,2529,2502,505,0,0.145743,0.201839,-505
+Bminus,medium,all,entity,entity -> dim,951,842,0,0,0.000000,0.000000,0
+Bminus,medium,all,measure,measure -> dim,5031,4827,2960,1,0.854257,0.613217,-2959
+Bminus,medium,all,time_dim,time_dim -> dim,615,614,0,0,0.000000,0.000000,0
+Bminus,medium,normal,categorical_dim,other: categorical dim -> measure,1116,1115,207,0,0.160093,0.185650,-207
+Bminus,medium,normal,entity,entity -> dim,492,492,0,0,0.000000,0.000000,0
+Bminus,medium,normal,measure,measure -> dim,1800,1782,1086,0,0.839907,0.609428,-1086
+Bminus,medium,normal,time_dim,time_dim -> dim,288,288,0,0,0.000000,0.000000,0
+Bminus,medium,wide,categorical_dim,other: categorical dim -> measure,1413,1387,298,0,0.137201,0.214852,-298
+Bminus,medium,wide,entity,entity -> dim,459,350,0,0,0.000000,0.000000,0
+Bminus,medium,wide,measure,measure -> dim,3231,3045,1874,1,0.862799,0.615435,-1873
+Bminus,medium,wide,time_dim,time_dim -> dim,327,326,0,0,0.000000,0.000000,0
+Bminus,narrow,all,categorical_dim,other: categorical dim -> measure,2529,2502,266,0,0.067805,0.106315,-266
+Bminus,narrow,all,entity,entity -> dim,951,842,0,0,0.000000,0.000000,0
+Bminus,narrow,all,measure,measure -> dim,5031,4827,3657,1,0.932195,0.757613,-3656
+Bminus,narrow,all,time_dim,time_dim -> dim,615,614,0,0,0.000000,0.000000,0
+Bminus,narrow,normal,categorical_dim,other: categorical dim -> measure,1116,1115,108,0,0.074380,0.096861,-108
+Bminus,narrow,normal,entity,entity -> dim,492,492,0,0,0.000000,0.000000,0
+Bminus,narrow,normal,measure,measure -> dim,1800,1782,1344,0,0.925620,0.754209,-1344
+Bminus,narrow,normal,time_dim,time_dim -> dim,288,288,0,0,0.000000,0.000000,0
+Bminus,narrow,wide,categorical_dim,other: categorical dim -> measure,1413,1387,158,0,0.063942,0.113915,-158
+Bminus,narrow,wide,entity,entity -> dim,459,350,0,0,0.000000,0.000000,0
+Bminus,narrow,wide,measure,measure -> dim,3231,3045,2313,1,0.936058,0.759606,-2312
+Bminus,narrow,wide,time_dim,time_dim -> dim,327,326,0,0,0.000000,0.000000,0
+C,broad,all,categorical_dim,other: categorical dim -> measure,2529,2085,584,0,0.236246,0.280096,-584
+C,broad,all,entity,entity -> dim,951,755,0,0,0.000000,0.000000,0
+C,broad,all,measure,measure -> dim,5031,4319,1888,0,0.763754,0.437138,-1888
+C,broad,all,time_dim,time_dim -> dim,615,502,0,0,0.000000,0.000000,0
+C,broad,normal,categorical_dim,other: categorical dim -> measure,1116,676,178,0,0.271341,0.263314,-178
+C,broad,normal,entity,entity -> dim,492,296,0,0,0.000000,0.000000,0
+C,broad,normal,measure,measure -> dim,1800,1089,478,0,0.728659,0.438935,-478
+C,broad,normal,time_dim,time_dim -> dim,288,175,0,0,0.000000,0.000000,0
+C,broad,wide,categorical_dim,other: categorical dim -> measure,1413,1409,406,0,0.223568,0.288148,-406
+C,broad,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+C,broad,wide,measure,measure -> dim,3231,3230,1410,0,0.776432,0.436533,-1410
+C,broad,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0
+C,medium,all,categorical_dim,other: categorical dim -> measure,2529,2085,417,0,0.134908,0.200000,-417
+C,medium,all,entity,entity -> dim,951,755,0,0,0.000000,0.000000,0
+C,medium,all,measure,measure -> dim,5031,4319,2674,0,0.865092,0.619125,-2674
+C,medium,all,time_dim,time_dim -> dim,615,502,0,0,0.000000,0.000000,0
+C,medium,normal,categorical_dim,other: categorical dim -> measure,1116,676,116,0,0.145912,0.171598,-116
+C,medium,normal,entity,entity -> dim,492,296,0,0,0.000000,0.000000,0
+C,medium,normal,measure,measure -> dim,1800,1089,679,0,0.854088,0.623508,-679
+C,medium,normal,time_dim,time_dim -> dim,288,175,0,0,0.000000,0.000000,0
+C,medium,wide,categorical_dim,other: categorical dim -> measure,1413,1409,301,0,0.131098,0.213627,-301
+C,medium,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+C,medium,wide,measure,measure -> dim,3231,3230,1995,0,0.868902,0.617647,-1995
+C,medium,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0
+C,narrow,all,categorical_dim,other: categorical dim -> measure,2529,2085,226,0,0.064095,0.108393,-226
+C,narrow,all,entity,entity -> dim,951,755,0,0,0.000000,0.000000,0
+C,narrow,all,measure,measure -> dim,5031,4319,3300,0,0.935905,0.764066,-3300
+C,narrow,all,time_dim,time_dim -> dim,615,502,0,0,0.000000,0.000000,0
+C,narrow,normal,categorical_dim,other: categorical dim -> measure,1116,676,64,0,0.071190,0.094675,-64
+C,narrow,normal,entity,entity -> dim,492,296,0,0,0.000000,0.000000,0
+C,narrow,normal,measure,measure -> dim,1800,1089,835,0,0.928810,0.766758,-835
+C,narrow,normal,time_dim,time_dim -> dim,288,175,0,0,0.000000,0.000000,0
+C,narrow,wide,categorical_dim,other: categorical dim -> measure,1413,1409,162,0,0.061667,0.114975,-162
+C,narrow,wide,entity,entity -> dim,459,459,0,0,0.000000,0.000000,0
+C,narrow,wide,measure,measure -> dim,3231,3230,2465,0,0.938333,0.763158,-2465
+C,narrow,wide,time_dim,time_dim -> dim,327,327,0,0,0.000000,0.000000,0

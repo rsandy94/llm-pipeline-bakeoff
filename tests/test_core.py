@@ -211,3 +211,10 @@ def test_load_env_sets_missing_only_and_returns_names(tmp_path, monkeypatch):
     assert os.environ["BBB_KEY"] == "secret2" and os.environ["DDD_KEY"] == "fromshell"
     assert "CCC_KEY" not in os.environ
     monkeypatch.delenv("AAA_KEY"); monkeypatch.delenv("BBB_KEY")
+
+
+def test_top_or_tie_reports_tie_instead_of_alphabetical_pick():
+    from analyze import top_or_tie
+    assert top_or_tie({"A": 1.0, "B": 1.0, "C": 0.5}) == "tie"
+    assert top_or_tie({"A": 0.9, "B": 1.0, "C": 1.0 - 1e-12}) == "tie"
+    assert top_or_tie({"A": 0.9, "B": 1.0, "C": 0.99}) == "B"

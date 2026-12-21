@@ -1,0 +1,13 @@
+judge,defect_type,n,pass_rate_on_defective
+Jclaude,invented_column,25,0.000000
+Jclaude,missing_column,25,0.000000
+Jclaude,wrong_agg,25,0.000000
+Jclaude,wrong_role,25,0.000000
+Jopenai,invented_column,25,0.000000
+Jopenai,missing_column,25,0.120000
+Jopenai,wrong_agg,25,0.080000
+Jopenai,wrong_role,25,0.000000
+Jqwen,invented_column,25,0.000000
+Jqwen,missing_column,25,0.000000
+Jqwen,wrong_agg,24,0.000000
+Jqwen,wrong_role,24,0.000000

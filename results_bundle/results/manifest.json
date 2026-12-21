@@ -1,0 +1,227 @@
+{
+ "budget_usd": 40,
+ "calls_by_stage": {
+  "edit": 480,
+  "gen": 720,
+  "jd": 300,
+  "jp": 864
+ },
+ "caps": {
+  "generous": 64000,
+  "shared": 16384
+ },
+ "config_sha256": "d4e45a359e108c273ea8f88e2111d68f068f0c35bcb603ad37a2bd7785edf501",
+ "edit_repeats": 2,
+ "freeze_commit": "9db3d5eef45198258c0bd0107156f20c993a7977",
+ "freeze_tag": "freeze-v1",
+ "headline_extractor": "fenced",
+ "models": {
+  "A": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 0,
+   "label": "A: gpt-5.6-luna, effort none",
+   "model": "gpt-5.6-luna",
+   "model_ids_returned": [
+    "gpt-5.6-luna"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 0.2,
+      "max_input": 272000,
+      "out": 1.2
+     },
+     {
+      "in": 0.4,
+      "max_input": null,
+      "out": 1.8
+     }
+    ]
+   },
+   "reasoning_effort": "none",
+   "vendor": "openai"
+  },
+  "Aplus": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 3000,
+   "label": "A+: gpt-5.6-luna, effort medium (F1 replication only)",
+   "model": "gpt-5.6-luna",
+   "model_ids_returned": [
+    "gpt-5.6-luna"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 0.2,
+      "max_input": 272000,
+      "out": 1.2
+     },
+     {
+      "in": 0.4,
+      "max_input": null,
+      "out": 1.8
+     }
+    ]
+   },
+   "reasoning_effort": "medium",
+   "vendor": "openai"
+  },
+  "B": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 3000,
+   "label": "B: claude-haiku-5-5, default adaptive thinking",
+   "model": "claude-haiku-5-5",
+   "model_ids_returned": [
+    "claude-haiku-5-5"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 0.1,
+      "max_input": 100000,
+      "out": 0.5
+     },
+     {
+      "in": 0.5,
+      "max_input": null,
+      "out": 2.5
+     }
+    ]
+   },
+   "thinking": "default",
+   "vendor": "anthropic"
+  },
+  "Bminus": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 0,
+   "label": "B-: claude-haiku-5-5, thinking disabled",
+   "model": "claude-haiku-5-5",
+   "model_ids_returned": [
+    "claude-haiku-5-5"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 0.1,
+      "max_input": 100000,
+      "out": 0.5
+     },
+     {
+      "in": 0.5,
+      "max_input": null,
+      "out": 2.5
+     }
+    ]
+   },
+   "thinking": "disabled",
+   "vendor": "anthropic"
+  },
+  "C": {
+   "batch_discount": null,
+   "est_extra_output_tokens": 4000,
+   "label": "C: deepseek-v4-pro, default thinking",
+   "model": "deepseek-v4-pro",
+   "model_ids_returned": [
+    "deepseek-v4-pro"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 1.32,
+      "max_input": null,
+      "out": 3.96
+     }
+    ]
+   },
+   "thinking": "default",
+   "vendor": "deepseek"
+  },
+  "Jclaude": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 1500,
+   "label": "J-Claude: claude-sonnet-5-5, default",
+   "model": "claude-sonnet-5-5",
+   "model_ids_returned": [
+    "claude-sonnet-5-5"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 2.0,
+      "max_input": null,
+      "out": 10.0
+     }
+    ]
+   },
+   "thinking": "default",
+   "vendor": "anthropic"
+  },
+  "Jopenai": {
+   "batch_discount": 0.5,
+   "est_extra_output_tokens": 600,
+   "label": "J-OpenAI: gpt-5.6-terra, effort low",
+   "model": "gpt-5.6-terra",
+   "model_ids_returned": [
+    "gpt-5.6-terra"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 2.0,
+      "max_input": 272000,
+      "out": 12.0
+     },
+     {
+      "in": 4.0,
+      "max_input": null,
+      "out": 18.0
+     }
+    ]
+   },
+   "reasoning_effort": "low",
+   "vendor": "openai"
+  },
+  "Jqwen": {
+   "batch_discount": null,
+   "enable_thinking": false,
+   "est_extra_output_tokens": 0,
+   "label": "J-Qwen: qwen3.7-plus-2026-05-26, non-thinking",
+   "model": "qwen3.7-plus-2026-05-26",
+   "model_ids_returned": [
+    "qwen3.7-plus-2026-05-26"
+   ],
+   "price": {
+    "tiers": [
+     {
+      "in": 0.4,
+      "max_input": 256000,
+      "out": 1.6
+     },
+     {
+      "in": 1.2,
+      "max_input": null,
+      "out": 4.8
+     }
+    ]
+   },
+   "vendor": "qwen"
+  }
+ },
+ "prompt_sha256": {
+  "edit_inherited.md": "f02087230a212744dd7a83a0a10a1d7173127771eba5b216b5667a754032471f",
+  "edit_own.md": "8237b62a3d9b78d326677285ecbb0f16025e1aaf7e94d70888ffa437f06f0837",
+  "generate.md": "1d5e5b402b7c6633490566d249f0227d9189d623821c41f92d9ec42ce60e3471",
+  "judge_defect.md": "1d09f6fe1eb922b683658bbdf62ba5fe129882ed555681caa8af91de8fa644c7",
+  "judge_pairwise.md": "b935c946803332e66db795ab90883d7d58490ff67fc480022d04cceef4c4aa07"
+ },
+ "repeats": 3,
+ "run_dates": [
+  "2026-12-20"
+ ],
+ "run_ids": [
+  "full"
+ ],
+ "seed": 20261219,
+ "total_cost_usd": 24.676,
+ "truth_sha256": "c0993a6a6543e6d6d62dbb927e48cc1b63c9753d0543f810ce5ad25d96770961"
+}

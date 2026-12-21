@@ -1,0 +1,10 @@
+judge,pair,n_valid,n_invalid,first_config,wins_first,wins_second,ties,winrate_first,picks_position1
+Jclaude,AB,96,0,A,19,47,30,0.354167,0.375000
+Jclaude,AC,96,0,A,30,42,24,0.437500,0.385417
+Jclaude,BC,95,1,B,39,20,36,0.600000,0.315789
+Jopenai,AB,96,0,A,23,40,33,0.411458,0.343750
+Jopenai,AC,96,0,A,34,41,21,0.463542,0.500000
+Jopenai,BC,96,0,B,35,34,27,0.505208,0.395833
+Jqwen,AB,96,0,A,29,44,23,0.421875,0.416667
+Jqwen,AC,96,0,A,38,37,21,0.505208,0.375000
+Jqwen,BC,95,1,B,44,27,24,0.589474,0.400000

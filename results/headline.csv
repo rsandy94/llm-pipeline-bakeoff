@@ -23,11 +23,11 @@ F5 output extraction,lenient extractor,A,0.943140,0.943140,0.000000,0.000000,0.0
 F5 output extraction,lenient extractor,B,0.977565,0.977565,0.000000,0.000000,0.000000,0.240500,0.240500,48,Bminus,Bminus,0.000000,0.019905,False
 F5 output extraction,lenient extractor,Bminus,0.987148,0.987148,0.000000,0.000000,0.000000,0.757500,0.757500,48,Bminus,Bminus,0.000000,0.002246,False
 F5 output extraction,lenient extractor,C,0.666523,0.666523,0.000000,0.000000,0.000000,0.000000,0.000000,48,Bminus,Bminus,0.000000,0.055123,False
-F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,A,A,0.000000,0.000000,False
-F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,B,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
-F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,Bminus,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
-F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,C,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,A,A,0.000000,0.000000,False
-F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,A,A,0.000000,0.000000,False
-F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,B,1.000000,0.400000,-0.600000,-0.866667,-0.333333,0.000000,0.000000,15,A,A,0.000000,0.000000,True
-F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,Bminus,1.000000,0.633333,-0.366667,-0.633333,-0.133333,0.000000,0.000000,15,A,A,0.000000,0.000000,True
-F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,C,1.000000,0.833333,-0.166667,-0.333333,-0.033333,0.000000,0.000000,15,A,A,0.000000,0.000000,True
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,tie,tie,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,B,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,tie,tie,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,Bminus,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,tie,tie,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (ordinary requests): applied rate,C,1.000000,1.000000,0.000000,0.000000,0.000000,0.000000,0.000000,15,tie,tie,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,A,1.000000,1.000000,0.000000,0.000000,0.000000,1.000000,1.000000,15,tie,A,0.000000,0.000000,False
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,B,1.000000,0.400000,-0.600000,-0.866667,-0.333333,0.000000,0.000000,15,tie,A,0.000000,0.000000,True
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,Bminus,1.000000,0.633333,-0.366667,-0.633333,-0.133333,0.000000,0.000000,15,tie,A,0.000000,0.000000,True
+F3 inherited prompt rules,inherited vs own prompt (conflict requests): applied rate,C,1.000000,0.833333,-0.166667,-0.333333,-0.033333,0.000000,0.000000,15,tie,A,0.000000,0.000000,True
