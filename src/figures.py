@@ -19,8 +19,8 @@ R, F = ROOT / "results", ROOT / "figures"
 DPI, MIN_WIDTH_PX = 150, 1600
 STYLE = {"A": ("o", "-", "0.1"), "B": ("s", "--", "0.35"), "Bminus": ("^", "-.", "0.55"), "C": ("D", ":", "0.0"),
          "Aplus": ("v", "-", "0.45")}
-LABEL = {"A": "A luna (no reasoning)", "B": "B haiku (thinking)", "Bminus": "B- haiku (thinking off)",
-         "C": "C deepseek-v4-pro", "Aplus": "A+ luna (medium)"}
+LABEL = {"A": "Luna", "B": "Haiku, thinking", "Bminus": "Haiku, no thinking",
+         "C": "DeepSeek", "Aplus": "Luna, medium reasoning"}
 SHORT = {"A": "Luna", "B": "Haiku (thinking on)", "Bminus": "Haiku (thinking off)", "C": "DeepSeek", "Aplus": "Luna (medium)"}
 FAMILY_LABEL = {"gold": "reference YAML"}      # display name only; the CSV keeps its own column values
 
@@ -40,7 +40,7 @@ def _export(fig, name, title, subtitle, rect):
     fig.text(0.5, 1 - (0.08 + t_h + 0.06) / h_in, s, fontsize=12.5, color="0.25", ha="center", va="top")
     fig.tight_layout(rect=(rect[0], rect[1], rect[2], 1 - (0.08 + t_h + 0.06 + s_h + 0.12) / h_in))
     png = F / f"{name}.png"
-    fig.savefig(png, dpi=DPI)
+    fig.savefig(png, dpi=DPI, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
     Image.open(png).convert("RGB").save(F / f"{name}.jpg", "JPEG", quality=92, optimize=True)
 
@@ -98,7 +98,7 @@ def fig1():
             if top_cfg in nz.index:
                 sd = nz.loc[top_cfg, "noise_sd"]
                 ax.axhspan(bs.max() - 2 * sd, bs.max() + 2 * sd, color="0.85", zorder=0,
-                           label=f"±2 SD run-to-run noise of top model ({LABEL.get(top_cfg, top_cfg).split()[0]})")
+                           label=f"±2 SD run-to-run noise of top model ({LABEL.get(top_cfg, top_cfg)})")
         # who is first in each column (computed from the plotted values; a shared top spot counts for each)
         wins = {c: 0 for c in cfgs}
         for _, scores in cols:
@@ -120,10 +120,11 @@ def fig1():
                     + (f". Never first: {', '.join(zero)}." if zero else "."))
         ax.set_xticks(range(len(xs)))
         ax.set_xticklabels(xs, rotation=30, ha="right")
-        ax.set_ylabel("role accuracy (all truth columns)")
+        ax.set_ylabel("role accuracy (%)")
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v * 100:.0f}")
         ax.set_ylim(-0.06, 1.05)
         ax.grid(axis="y", color="0.9")
-        ax.legend(loc="lower left", framealpha=1)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.47), ncol=3, framealpha=1)
     ax.set_title("Score per model under each pipeline setting")
     if has_f3:
         f3 = pd.read_csv(f3p)
@@ -133,15 +134,17 @@ def fig1():
         for i, (which, hatch, shade) in enumerate((("edit_own", "", "0.75"), ("edit_inherited", "//", "0.35"))):
             v = [f3[(f3.config == c) & (f3.kind == "conflict") & (f3.prompt == which)].applied.mean() for c in cfgs3]
             ax2.bar(np.arange(len(cfgs3)) + i * w, v, w, color=shade, hatch=hatch, edgecolor="black",
-                    label={"edit_own": "own rules", "edit_inherited": "inherited rules"}[which])
+                    label={"edit_own": "editing prompt", "edit_inherited": "copied generation rules"}[which])
         ax2.set_xticks(np.arange(len(cfgs3)) + w / 2)
-        ax2.set_xticklabels([c for c in cfgs3])
-        ax2.set_ylim(0, 1.3)
+        ax2.set_xticklabels([LABEL[c].replace(", ", ",\n") for c in cfgs3])
+        ax2.set_ylim(0, 1.05)
         ax2.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
-        ax2.set_ylabel("share of requests applied")
-        ax2.set_title("F3: conflicting edit requests")
-        ax2.legend(loc="upper center", framealpha=1, ncol=1)
-    _export(fig, "fig1_ranking_vs_noise", "Every model wins under some pipeline setting", subtitle, (0, 0, 1, 1))
+        ax2.set_ylabel("requests completed (%)")
+        ax2.yaxis.set_major_formatter(lambda v, _: f"{v * 100:.0f}")
+        ax2.set_title("F3: conflicting edits (n = 30 per bar)")
+        ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), framealpha=1, ncol=1)
+    _export(fig, "fig1_ranking_vs_noise", "First place changes with the pipeline setting",
+            "n = 144 outputs per setup; 24 on wide tables. DeepSeek and Haiku (thinking) tie under the generous cap.", (0, 0, 1, 1))
 
 
 # ---------------------------------------------------------------- fig2

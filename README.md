@@ -29,7 +29,7 @@ Keys are read from environment variables only: `OPENAI_API_KEY`, `ANTHROPIC_API_
 is gitignored. Contestant calls go directly to each vendor's own API; no aggregator.
 
 ## Cost of a full run
-About 2,400 calls. Estimated $20-35 at list price, about $12-20 with `--batch` (OpenAI and Anthropic batch APIs, 50% off).
+The full run made 2,364 calls, run synchronously at list price (no batch), for $24.68 in total. A `--batch` mode exists but was not used, and the OpenAI batch discount is unverified.
 A hard budget (`budget_usd`, default 40) stops new calls. The ledger is `runs/<run>/costs.jsonl`.
 
 ## Models and run dates

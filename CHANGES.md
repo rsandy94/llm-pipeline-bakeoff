@@ -53,3 +53,12 @@ Everything below is computed from cached responses. No scored generation number 
   fig1 keeps "Every model wins under some pipeline setting" and its subtitle counts Haiku as one model: Haiku wins 5 of 8 columns,
   always with thinking off; Haiku with thinking on is never first.
 - The `freeze-v2` rerun with a reworded description was considered and skipped by decision of the user.
+
+## Author edits to figures.py and added judge_intervals.py
+- `src/figures.py` replaced with the author's revision: plain model labels (Luna, Haiku thinking / no thinking, DeepSeek),
+  fig1 retitled "First place changes with the pipeline setting" with a fixed subtitle, percent axes, legends moved below plots.
+  Presentation only, regenerated from CSV, no frozen inputs or scores changed. The fig1 subtitle text ("n = 144 outputs per
+  setup; 24 on wide tables") is hard-coded, not computed from the CSVs.
+- `src/judge_intervals.py` added: prints judge preference and agreement with bootstrap/Wilson intervals, split by tables where
+  C's output failed to parse vs not. Reads `results/*.csv` only, writes nothing, not part of `tasks.py all`.
+- README cost section corrected to the actual run: 2,364 calls, synchronous at list price, $24.68, batch not used.
